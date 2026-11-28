@@ -1,37 +1,254 @@
-export class RoyaleSound{
- private context:AudioContext|null=null;private timer:ReturnType<typeof setInterval>|null=null;private last=0;muted=true;volume=.25;music=0;
- unlock(){if(this.muted)return;try{this.context??=new AudioContext();void this.context.resume().catch(()=>undefined);}catch{/* The game works without Web Audio. */}}
- async interfaceCue(kind:'menu'|'select'){
-  if(this.muted)return;
-  this.unlock();
-  await this.context?.resume().catch(()=>undefined);
-  this.play(kind);
- }
- play(kind:'hit'|'spawn'|'collapse'|'fire'|'correct'|'wrong'|'win'|'loss'|'select'|'start'|'menu'){
-  const ctx=this.context;
-  if(this.muted||!ctx||ctx.state!=='running'||this.volume<=0)return;
-  const now=ctx.currentTime;
-  if(now-this.last<.035&&['hit','spawn'].includes(kind))return;
-  this.last=now;
-  const chords:Partial<Record<typeof kind,number[]>>={
-   correct:[587.33,739.99,880],win:[392,523.25,659.25,783.99],start:[261.63,392,523.25],menu:[369.99,554.37],
+import { soundtrack, soundtrackPath, type Track } from './soundtrack';
+
+const transition = 1.75;
+type Effect = 'hit' | 'spawn' | 'collapse' | 'fire' | 'correct' | 'wrong' | 'select' | 'start' | 'menu';
+type Voice = { track: Track; source: AudioBufferSourceNode; gain: GainNode; start: number; offset: number; fadeIn: number; fadeOut?: { start: number; end: number; gain: number } };
+const loops = (track: Track) => track === 'menu' || track === 'arena';
+
+export class RoyaleSound {
+  private context?: AudioContext;
+  private musicBus?: GainNode;
+  private effectsBus?: GainNode;
+  private compressor?: DynamicsCompressorNode;
+  private buffers = new Map<Track, Promise<AudioBuffer>>();
+  private voices = new Set<Voice>();
+  private voice?: Voice;
+  private desired?: Track;
+  private menuOffset = 0;
+  private muted = true;
+  private music = .45;
+  private volume = .25;
+  private ducked = false;
+  private lastEffect = -1;
+  private playedResult = false;
+  private noise?: AudioBuffer;
+
+  private get playable() {
+    return !this.muted && this.music > 0;
+  }
+
+  configure(sound: boolean, volume: number, music: number) {
+    const wasPlayable = this.playable;
+    this.muted = !sound;
+    this.volume = volume;
+    this.music = music;
+    this.updateVolume();
+    if (!this.playable && wasPlayable && this.voice) {
+      if (this.voice.track === 'menu') this.rememberMenu(this.voice);
+      this.fade(this.voice, this.context!.currentTime, .06);
+      this.voice = undefined;
+    }
+    void this.sync();
+  }
+
+  unlock = () => {
+    if (this.muted || (this.music <= 0 && this.volume <= 0)) return;
+    try {
+      if (!this.context) {
+        const context = new AudioContext();
+        this.context = context;
+        this.musicBus = context.createGain();
+        this.effectsBus = context.createGain();
+        this.compressor = context.createDynamicsCompressor();
+        this.musicBus.gain.value = this.music * (this.ducked ? .2 : 1);
+        this.effectsBus.gain.value = this.volume;
+        this.musicBus.connect(context.destination);
+        this.effectsBus.connect(this.compressor).connect(context.destination);
+      }
+      const context = this.context;
+      const resume = context.state === 'running' ? Promise.resolve() : context.resume();
+      void resume.then(() => {
+        if (this.context === context) void this.sync();
+      }).catch(() => undefined);
+    } catch {
+      // Audio is optional on devices without Web Audio.
+    }
   };
-  const frequencies=chords[kind]??[{hit:170,spawn:390,collapse:85,fire:120,wrong:150,loss:180,select:334}[kind as 'hit'|'spawn'|'collapse'|'fire'|'wrong'|'loss'|'select']];
-  frequencies.forEach((frequency,index)=>{
-   const start=now+index*.061;
-   const length=kind==='win'?.37:kind==='correct'?.24:.16;
-   const oscillator=ctx.createOscillator(),gain=ctx.createGain();
-   oscillator.type=kind==='collapse'||kind==='fire'?'triangle':'sine';
-   oscillator.frequency.setValueAtTime(frequency,start);
-   if(!chords[kind])oscillator.frequency.exponentialRampToValueAtTime(frequency*.64,start+length*.70);
-   gain.gain.setValueAtTime(.0001,start);
-   gain.gain.exponentialRampToValueAtTime(Math.max(.0002,this.volume*(index===0?.15:.105)),start+.012);
-   gain.gain.exponentialRampToValueAtTime(.0001,start+length);
-   oscillator.connect(gain);gain.connect(ctx.destination);
-   oscillator.start(start);oscillator.stop(start+length+.012);
-  });
- }
- startMusic(){if(this.timer||this.muted||this.music<=0)return;let note=0;const melody=[220,277.18,329.63,277.18,246.94,329.63,369.99,329.63];this.timer=setInterval(()=>{if(!this.context||this.muted||this.music<=0)return;const t=this.context.currentTime,o=this.context.createOscillator(),g=this.context.createGain();o.type='sine';o.frequency.value=melody[note++%melody.length];g.gain.setValueAtTime(this.volume*this.music*.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(this.context.destination);o.start(t);o.stop(t+.75);},650);}
- stopMusic(){if(this.timer)clearInterval(this.timer);this.timer=null;}
- dispose(){this.stopMusic();void this.context?.close().catch(()=>undefined);this.context=null;}
+
+  scene(track?: Track) {
+    if (this.desired === track) return;
+    this.desired = track;
+    this.playedResult = false;
+    if (!track && this.voice && this.context) {
+      for (const voice of this.voices) this.fade(voice, this.context.currentTime, .3);
+      this.voice = undefined;
+    }
+    void this.sync();
+  }
+
+  duck(open: boolean) {
+    if (this.ducked === open) return;
+    this.ducked = open;
+    this.updateVolume();
+  }
+
+  private updateVolume() {
+    if (!this.context || !this.musicBus || !this.effectsBus) return;
+    const now = this.context.currentTime;
+    this.musicBus.gain.setTargetAtTime(this.playable ? this.music * (this.ducked ? .2 : 1) : 0, now, .06);
+    this.effectsBus.gain.setTargetAtTime(this.muted ? 0 : this.volume, now, .025);
+  }
+
+  private load(track: Track, context: AudioContext) {
+    const cached = this.buffers.get(track);
+    if (cached) return cached;
+    const pending = fetch(soundtrackPath + soundtrack[track].file)
+      .then(response => {
+        if (!response.ok) throw new Error('Soundtrack unavailable');
+        return response.arrayBuffer();
+      }).then(bytes => context.decodeAudioData(bytes)).then(buffer => {
+        if (loops(track)) this.smoothLoopBoundary(buffer);
+        return buffer;
+      }).catch(error => {
+        if (this.buffers.get(track) === pending) this.buffers.delete(track);
+        throw error;
+      });
+    this.buffers.set(track, pending);
+    return pending;
+  }
+
+  private smoothLoopBoundary(buffer: AudioBuffer) {
+    // Smooth the codec/source discontinuity without changing the loop length.
+    const count = Math.min(Math.round(buffer.sampleRate * .004), buffer.length - 1);
+    for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+      const samples = buffer.getChannelData(channel);
+      const correction = samples[0] - samples[samples.length - 1];
+      for (let i = 1; i <= count; i++) {
+        const weight = (count - i + 1) / count;
+        samples[samples.length - i] += correction * weight * weight;
+      }
+    }
+  }
+
+  private rememberMenu(voice: Voice) {
+    const elapsed = Math.max(0, this.context!.currentTime - voice.start);
+    this.menuOffset = (voice.offset + elapsed) % voice.source.buffer!.duration;
+  }
+
+  private fade(voice: Voice, start: number, duration: number) {
+    const parameter = voice.gain.gain;
+    const previous = voice.fadeOut;
+    if (previous && previous.end <= start + duration) return;
+    const gain = previous
+      ? previous.gain * Math.max(0, (previous.end - start) / (previous.end - previous.start))
+      : Math.max(0, Math.min(1, (start - voice.start) / voice.fadeIn));
+    parameter.cancelScheduledValues(start);
+    parameter.setValueAtTime(gain, start);
+    parameter.linearRampToValueAtTime(0, start + duration);
+    voice.fadeOut = { start, end: start + duration, gain };
+    voice.source.stop(start + duration);
+  }
+
+  private async sync() {
+    const context = this.context;
+    const track = this.desired;
+    if (!context || context.state !== 'running' || !this.musicBus || !track || !this.playable ||
+        this.voice?.track === track || (!loops(track) && this.playedResult)) return;
+    try {
+      const buffer = await this.load(track, context);
+      if (this.context !== context || this.desired !== track || !this.musicBus || !this.playable ||
+          this.voice?.track === track || (!loops(track) && this.playedResult)) return;
+
+      const previous = this.voice;
+      const now = context.currentTime;
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = buffer;
+      source.loop = loops(track);
+      source.connect(gain).connect(this.musicBus);
+
+      // Briefly release the arena before the first note so the result cue
+      // lands with the crown, with no arena music underneath the fanfare.
+      const result = !source.loop;
+      const crossfade = previous !== undefined && loops(previous.track) && !result;
+      const start = now + (previous && !crossfade ? .06 : 0);
+      if (previous?.track === 'menu') this.rememberMenu(previous);
+      for (const voice of this.voices) {
+        if (voice !== previous) this.fade(voice, now, 0);
+        else this.fade(voice, now, crossfade ? transition : .06);
+      }
+      const offset = track === 'menu' ? this.menuOffset : 0;
+      const fadeIn = result ? .02 : crossfade ? transition : .25;
+      const voice: Voice = { track, source, gain, start, offset, fadeIn };
+      this.voices.add(voice);
+      this.voice = voice;
+      if (result) this.playedResult = true;
+      source.onended = () => {
+        this.voices.delete(voice);
+        if (this.voice === voice) this.voice = undefined;
+        source.disconnect();
+        gain.disconnect();
+      };
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(1, start + fadeIn);
+      source.start(start, offset);
+
+      if (track === 'menu' || track === 'arena') {
+        const upcoming: Track[] = track === 'menu' ? ['arena', 'win', 'loss'] : ['win', 'loss'];
+        for (const next of upcoming) void this.load(next, context).catch(() => undefined);
+      }
+    } catch {
+      // A transient audio download failure leaves gameplay available.
+    }
+  }
+
+  play(kind: Effect) {
+    const ctx = this.context;
+    if (this.muted || !ctx || ctx.state !== 'running' || !this.effectsBus || this.volume <= 0) return;
+    const now = ctx.currentTime;
+    if (now - this.lastEffect < .055 && (kind === 'hit' || kind === 'spawn')) return;
+    this.lastEffect = now;
+
+    const tones: Record<Effect, [number, number, number]> = {
+      hit: [133, 75, .09], spawn: [330, 510, .14], collapse: [108, 39, .32],
+      fire: [420, 64, .21], correct: [480, 820, .22], wrong: [200, 98, .16],
+      select: [415, 290, .07], start: [220, 360, .20], menu: [370, 470, .08],
+    };
+    const [from, to, length] = tones[kind];
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.type = kind === 'fire' || kind === 'collapse' ? 'triangle' : 'sine';
+    oscillator.frequency.setValueAtTime(from, now);
+    oscillator.frequency.exponentialRampToValueAtTime(to, now + length * .8);
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.exponentialRampToValueAtTime(.33, now + .009);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + length);
+    oscillator.connect(gain).connect(this.effectsBus);
+    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    oscillator.start(now);
+    oscillator.stop(now + length);
+
+    if (kind === 'hit' || kind === 'fire' || kind === 'collapse') {
+      if (!this.noise) {
+        this.noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .33), ctx.sampleRate);
+        const samples = this.noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      }
+      const noise = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const envelope = ctx.createGain();
+      noise.buffer = this.noise;
+      filter.type = 'lowpass';
+      filter.frequency.value = kind === 'hit' ? 1800 : 620;
+      envelope.gain.setValueAtTime(.15, now);
+      envelope.gain.exponentialRampToValueAtTime(.0001, now + length);
+      noise.connect(filter).connect(envelope).connect(this.effectsBus);
+      noise.onended = () => { noise.disconnect(); filter.disconnect(); envelope.disconnect(); };
+      noise.start(now);
+      noise.stop(now + length);
+    }
+  }
+
+  dispose() {
+    const context = this.context;
+    this.context = undefined;
+    this.musicBus = undefined;
+    this.effectsBus = undefined;
+    this.compressor = undefined;
+    this.buffers.clear();
+    this.voices.clear();
+    this.voice = undefined;
+    this.noise = undefined;
+    if (context) void context.close().catch(() => undefined);
+  }
 }

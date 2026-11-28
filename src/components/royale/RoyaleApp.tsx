@@ -24,20 +24,29 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
  const {preferences,update:updatePreferences,ready:preferencesReady}=useRoyalePreferences();
  const [loadRevision,setLoadRevision]=useState(0);
  const [checkedAt,setCheckedAt]=useState(()=>Date.now());useEffect(()=>{const timer=setInterval(()=>setCheckedAt(Date.now()),30000);return()=>clearInterval(timer);},[]);
- const menuAudio=useRef<RoyaleSound|null>(null);
+ const [audio]=useState(()=>new RoyaleSound());
+ const sound=preferences.sound, volume=preferences.volume, music=preferences.music;
+ useEffect(()=>()=>audio.dispose(),[audio]);
  useEffect(()=>{
-  const audio=new RoyaleSound();
-  menuAudio.current=audio;
-  return()=>{menuAudio.current=null;audio.dispose();};
- },[]);
+  if(!preferencesReady)return;
+  audio.configure(sound,volume,music);
+ },[audio,preferencesReady,sound,volume,music]);
  useEffect(()=>{
-  const audio=menuAudio.current;
-  if(!audio)return;
-  audio.muted=!preferences.sound;
-  audio.volume=preferences.volume;
-  audio.music=preferences.music;
-  if(run||!preferences.sound||!preferences.music)audio.stopMusic();
- },[preferences,run]);
+  if(!preferencesReady)return;
+  // Safari grants Web Audio playback from an actual touch or keyboard gesture.
+  window.addEventListener('click',audio.unlock,true);
+  window.addEventListener('keydown',audio.unlock,true);
+  return()=>{
+   window.removeEventListener('click',audio.unlock,true);
+   window.removeEventListener('keydown',audio.unlock,true);
+  };
+ },[audio,preferencesReady]);
+ useEffect(()=>{if(!run){audio.duck(false);audio.scene('menu');}},[audio,run]);
+ function changePreferences(patch:Partial<typeof preferences>){
+  audio.configure(patch.sound??sound,patch.volume??volume,patch.music??music);
+  audio.unlock();
+  updatePreferences(patch);
+ }
  const operations=useRef(new Map<string,string>());
  const accountKey=practice?`practice:${user?.uid||'guest'}`:user!.uid,storageKey=`royale-run:${accountKey}`,profileKey=`royale-profile:${accountKey}`;
  useEffect(()=>{const controller=new AbortController();let alive=true;
@@ -54,13 +63,11 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
  async function closeActive(){if(!active||!confirm('Закрыть незавершённый матч без наград?'))return;setBusy(true);try{await royaleRequest(user,{action:'abandon',matchId:active.id});await writeLocalRecord(storageKey,null);setActive(null);setSaved(null);setNotice('Незавершённый матч закрыт без начислений.');}catch(problem){setError(problem instanceof Error?problem.message:'Не удалось закрыть матч.');}finally{setBusy(false);}}
  async function collection(action:'upgrade'|'deck',card?:CardId){if(!profile||busy)return;if(action==='deck'&&(!validDeck(deck)||!deck.every(id=>availableCards(profile.xp).includes(id)))){setError('Выберите восемь разных открытых карт.');return;}setBusy(true);setError('');try{let next:RoyaleProfile;const operationKey=`upgrade:${card}`;if(action==='upgrade'&&!operations.current.has(operationKey))operations.current.set(operationKey,crypto.randomUUID());if(practice){next=await updateLocalRecord<RoyaleProfile>(profileKey,current=>{const data=normalizeProfile(current);return action==='upgrade'?upgradeProfile(data,card!):{...data,deck:[...deck]};});}else next=(await royaleRequest<{profile:RoyaleProfile}>(user,{action,card,deck,operationId:operations.current.get(operationKey)})).profile;operations.current.delete(operationKey);setProfile(next);if(action==='deck')setDeck(next.deck);setNotice(action==='upgrade'?'Карта улучшена. Бонус характеристик — 4% за уровень.':'Колода сохранена. Первые четыре карты будут в стартовой руке.');}catch(problem){setError(problem instanceof Error?problem.message:'Не удалось сохранить коллекцию.');}finally{setBusy(false);}}
  function returnMenu(tab:'home'|'stats'|'progress'='home'){setRun(null);setTab(tab);setEditDeck(false);setActive(null);void readLocalRecord<SavedRun|null>(storageKey,null).then(setSaved);if(!practice)void royaleRequest<{active:MatchDescriptor|null}>(user,undefined,'?view=active').then(result=>setActive(result.active)).catch(()=>undefined);}
- if(run&&profile&&catalog)return<Suspense fallback={<main className={k.arenaLoading} role="status"><RoyaleIcon name="swords"/><span>Открываем 3D-арену…</span></main>}><RoyaleGame preferences={preferences} updatePreferences={updatePreferences} key={run.match.id} user={user} match={run.match} draft={run.draft} catalog={catalog.questions} settings={settings} profile={profile} storageKey={storageKey} profileKey={profileKey} onProfile={setProfile} onReturn={returnMenu} onRematch={()=>{setRun(null);void start();}} onDeck={()=>{returnMenu();setEditDeck(true);setTab('collection');}}/></Suspense>;
+ if(run&&profile&&catalog)return<Suspense fallback={<main className={k.arenaLoading} role="status"><RoyaleIcon name="swords"/><span>Открываем 3D-арену…</span></main>}><RoyaleGame audio={audio} preferences={preferences} updatePreferences={changePreferences} key={run.match.id} user={user} match={run.match} draft={run.draft} catalog={catalog.questions} settings={settings} profile={profile} storageKey={storageKey} profileKey={profileKey} onProfile={setProfile} onReturn={returnMenu} onRematch={()=>{setRun(null);void start();}} onDeck={()=>{returnMenu();setEditDeck(true);setTab('collection');}}/></Suspense>;
  const activeValid=active&&(!active.expiresAt||active.expiresAt>checkedAt)&&(!active.version||active.version===balance.version)&&(!active.bankVersion||active.bankVersion===catalog?.version);const canResume=saved&&((practice&&saved.match.practice&&saved.match.version===balance.version)||(!practice&&activeValid&&active?.id===saved.match.id));
 
  function navigate(next:KingdomTab){
-  const audio=menuAudio.current;
-  void audio?.interfaceCue('menu');
-  if(preferences.sound&&preferences.music>0)audio?.startMusic();
+  audio.play('menu');
   setEditDeck(false);setTab(next);
  }
  function resume(){
@@ -94,7 +101,7 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
    catalog={catalog?.questions??[]} user={practice?null:user}/></Suspense>}
   {settingsOpen&&<KingdomDialog title="Настройки Physics Royale" onClose={()=>setSettingsOpen(false)} kind="settings">
    <header className={k.dialogHead}><h2>Настройки</h2><button className={k.iconButton} onClick={()=>setSettingsOpen(false)} aria-label="Закрыть настройки">×</button></header>
-   <RoyalePreferences preferences={preferences} update={updatePreferences}/>
+   <RoyalePreferences preferences={preferences} update={changePreferences}/>
    {practice&&user&&<button type="button" className={k.subButton} onClick={onCloud}>Вернуться к облачному профилю</button>}
    {practice&&!user&&<Link className={k.subButton} href="/#login">Войти в аккаунт</Link>}
    <Link className={k.subButton} href="/teacher/royale">Задачи · преподавателю</Link>
