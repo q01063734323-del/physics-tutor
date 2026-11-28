@@ -3,6 +3,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { PDFDocument, PDFDict, PDFArray, PDFName, rgb, LineCapStyle } from "pdf-lib";
 import { LibraryError, grantId, type LibraryActor } from "./access";
 import { emptyPresentation, isLibraryId, libraryLimits, libraryName, type LibraryDocument, type PresentationState } from "./model";
+import { validatePresentation } from "./presentation-file";
 import type { ClassroomStroke } from "../classroom";
 export async function validatePdf(bytes:Uint8Array){
   if(!bytes.length || bytes.length>libraryLimits.fileBytes || !Buffer.from(bytes.subarray(0,5)).equals(Buffer.from("%PDF-")))throw new LibraryError("Нужен PDF размером до 8 МБ.");
@@ -26,6 +27,7 @@ export async function ownedDocument(actor:LibraryActor,id:unknown){
 export async function readableDocument(actor:LibraryActor,id:unknown){
   const doc=await ownedDocument(actor,id);
   if(actor.teacher && doc.ownerId===actor.ownerId)return doc;
+  if(doc.format==="pptx")throw new LibraryError("Оригинал презентации доступен владельцу.",403);
   if(actor.roomId){const session=await actor.db.doc(`librarySessions/${actor.guest?"guest-":""}${actor.roomId}`).get();if(session.get("documentId")===doc.id && session.get("ownerId")===doc.ownerId && session.get("active"))return doc;}
   if(!actor.guest && (await actor.db.doc(`libraryGrants/${grantId(doc.id,actor.id)}`).get()).get("active")===true)return doc;
   throw new LibraryError("Преподаватель не открыл доступ к этому материалу.",403);
@@ -35,14 +37,15 @@ export async function documentBytes(actor:LibraryActor,doc:LibraryDocument){
   if(chunks.some(chunk=>!chunk.exists))throw new LibraryError("Файл сохранён не полностью.",503);
   const bytes=Buffer.concat(chunks.map(chunk=>Buffer.from(chunk.get("bytes"))));if(bytes.length!==doc.bytes)throw new LibraryError("Повреждённый файл.",503);return bytes;
 }
-export async function storeDocument(actor:LibraryActor,bytes:Uint8Array,name:string,folderId:string,derivedFrom?:string){
-  const pdf=await validatePdf(bytes);await purgeExpiredGuestDocuments(actor).catch(()=>undefined);const id=randomUUID();const document:LibraryDocument={id,ownerId:actor.ownerId,name:libraryName(name),folderId,bytes:bytes.length,pages:pdf.getPageCount(),createdAt:new Date().toISOString(),status:"ready",kind:derivedFrom?"annotated":"original",...(derivedFrom?{derivedFrom}:{}),...(actor.guest?{expiresAt:actor.expiresAt}:{})};
+export async function storeDocument(actor:LibraryActor,bytes:Uint8Array,name:string,folderId:string,derivedFrom?:string,format:"pdf"|"pptx"="pdf"){
+  if (format === "pptx") validatePresentation(bytes);
+  const pages = format === "pdf" ? (await validatePdf(bytes)).getPageCount() : 0;await purgeExpiredGuestDocuments(actor).catch(()=>undefined);const id=randomUUID();const document:LibraryDocument={id,ownerId:actor.ownerId,name:libraryName(name),folderId,bytes:bytes.length,pages,format,createdAt:new Date().toISOString(),status:"ready",kind:derivedFrom?"annotated":"original",...(derivedFrom?{derivedFrom}:{}),...(actor.guest?{expiresAt:actor.expiresAt}:{})};
   const quota=actor.db.doc(`libraryAccounts/${actor.ownerId}`);
   const hash=createHash("sha256").update(bytes).digest("hex"),hashRef=actor.db.doc(`libraryHashes/${createHash("sha256").update(actor.ownerId+":"+hash).digest("hex")}`);
   let saved=document;
   await actor.db.runTransaction(async tx=>{
     const index=await tx.get(hashRef);
-    if(index.exists){const old=await tx.get(actor.db.doc(`libraryDocuments/${index.get("documentId")}`));if(old.get("status")==="ready"){saved=old.data() as LibraryDocument;return;}}
+    if(index.exists){const old=await tx.get(actor.db.doc(`libraryDocuments/${index.get("documentId")}`));if(old.get("status")==="ready"){saved=old.data() as LibraryDocument;return;}if(old.get("status")==="trashed")throw new LibraryError("Этот файл в корзине. Восстановите его из корзины.",409);}
     const used=await tx.get(quota);if((used.get("bytes")||0)+bytes.length>(actor.guest?libraryLimits.fileBytes:libraryLimits.totalBytes) || (used.get("count")||0)>=(actor.guest?3:libraryLimits.documents))throw new LibraryError("Лимит библиотеки: 64 МБ и 100 файлов. Удалите ненужные материалы.",409);
     tx.set(quota,{bytes:(used.get("bytes")||0)+bytes.length,count:(used.get("count")||0)+1});
     tx.set(hashRef,{documentId:id});

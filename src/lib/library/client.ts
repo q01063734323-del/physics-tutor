@@ -16,4 +16,6 @@ export async function fetchPdf(context:LibraryContext,id:string,signal?:AbortSig
   const response=await fetch(`/api/library?file=${encodeURIComponent(id)}`,{cache:"no-store",signal,headers:await libraryHeaders(context)});
   if(!response.ok){const data=await response.json();throw Error(data.error||"Не удалось открыть PDF.");}return new Uint8Array(await response.arrayBuffer());
 }
-export function downloadPdf(bytes:Uint8Array,name:string){const url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:"application/pdf"}));const link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+export function downloadFile(bytes:Uint8Array,name:string,type:string){const url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type}));const link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+export function downloadPdf(bytes:Uint8Array,name:string){downloadFile(bytes,name,"application/pdf");}

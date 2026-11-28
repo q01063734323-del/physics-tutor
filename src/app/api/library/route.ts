@@ -1,6 +1,6 @@
 import { libraryActor, requireTeacher, linkedStudent, grantId, LibraryError } from "@/lib/library/access";
 import { annotatedPdf, deleteLibraryDocument, documentBytes, ownedDocument, readableDocument, readAnnotations, readPresentation, sessionId, storeDocument } from "@/lib/library/server";
-import { libraryFolders, libraryLimits, libraryName, isLibraryId, type LibraryFolder } from "@/lib/library/model";
+import { libraryFolders, libraryLimits, libraryName, pptxType, isLibraryId, type LibraryFolder } from "@/lib/library/model";
 import { canonicalStroke, isClassroomStroke } from "@/lib/classroom";
 const privateHeaders={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data:object,status=200)=>Response.json(data,{status,headers:privateHeaders});
@@ -8,13 +8,13 @@ function failure(error:unknown){return reply({error:error instanceof LibraryErro
 async function body(request:Request,max:number){const reader=request.body?.getReader();if(!reader)throw new LibraryError("Нет данных.");const parts:Uint8Array[]=[];let size=0;for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();throw new LibraryError("Слишком большой запрос.",413);}parts.push(value);}return Buffer.concat(parts);}
 async function folders(actor:Awaited<ReturnType<typeof libraryActor>>){
   const saved=await actor.db.collection("libraryFolders").where("ownerId","==",actor.ownerId).limit(100).get();
-  const map=new Map<string,LibraryFolder & {deleted?:boolean}>(libraryFolders.map(([id,name])=>[id,{id,name}]));for(const item of saved.docs)map.set(item.get("folderId"),{id:item.get("folderId"),name:item.get("name"),deleted:item.get("deleted")===true});return [...map.values()].filter(item=>!item.deleted);
+  const map=new Map<string,LibraryFolder & {deleted?:boolean}>(libraryFolders.map(([id,name])=>[id,{id,name}]));for(const item of saved.docs)map.set(item.get("folderId"),{id:item.get("folderId"),name:item.get("name"),parentId:item.get("parentId")||undefined,deleted:item.get("deleted")===true});return [...map.values()].filter(item=>!item.deleted);
 }
 export async function GET(request:Request){try{
   const actor=await libraryActor(request);const params=new URL(request.url).searchParams;
   if(params.has("file")){
     const doc=await readableDocument(actor,params.get("file"));const bytes=await documentBytes(actor,doc);
-    return new Response(new Uint8Array(bytes),{headers:{...privateHeaders,"Content-Type":"application/pdf","Content-Length":String(bytes.length),"Content-Disposition":`${params.has("download")?"attachment":"inline"}; filename="lesson.pdf"; filename*=UTF-8''${encodeURIComponent(doc.name)}`}});
+    return new Response(new Uint8Array(bytes),{headers:{...privateHeaders,"Content-Type":doc.format==="pptx"?pptxType:"application/pdf","Content-Length":String(bytes.length),"Content-Disposition":`${doc.format==="pptx"||params.has("download")?"attachment":"inline"}; filename="lesson.${doc.format??"pdf"}"; filename*=UTF-8''${encodeURIComponent(doc.name)}`}});
   }
   if(params.get("view")==="session"){
     const state=await readPresentation(actor);if(state.documentId){const document=await readableDocument(actor,state.documentId).catch(()=>null);if(document){const annotations=await readAnnotations(actor,state.sessionId,document.id,state.page);return reply({state:{...state,annotations:{[state.page]:annotations}},document});}}
@@ -27,7 +27,7 @@ export async function GET(request:Request){try{
   }
   if(actor.teacher){
     const [documents,folderList,grants]=await Promise.all([actor.db.collection("libraryDocuments").where("ownerId","==",actor.ownerId).limit(101).get(),folders(actor),actor.db.collection("libraryGrants").where("ownerId","==",actor.ownerId).limit(500).get()]);
-    return reply({role:"teacher",pendingDeletions:documents.docs.filter(doc=>doc.get("status")==="deleted").map(doc=>({id:doc.id,name:doc.get("name")})),documents:documents.docs.map(doc=>doc.data()).filter(doc=>doc.status==="ready" && (!doc.expiresAt || doc.expiresAt>Date.now())),folders:folderList,grants:grants.docs.map(doc=>({id:doc.id,...doc.data()})),limits:libraryLimits,guest:actor.guest});
+    return reply({role:"teacher",trash:actor.guest?[]:documents.docs.filter(doc=>doc.get("status")==="trashed").map(doc=>doc.data()),pendingDeletions:documents.docs.filter(doc=>doc.get("status")==="deleted").map(doc=>({id:doc.id,name:doc.get("name")})),documents:documents.docs.map(doc=>doc.data()).filter(doc=>doc.status==="ready" && (!doc.expiresAt || doc.expiresAt>Date.now())),folders:folderList,grants:grants.docs.map(doc=>({id:doc.id,...doc.data()})),limits:libraryLimits,guest:actor.guest});
   }
   const grants=await actor.db.collection("libraryGrants").where("studentId","==",actor.id).limit(200).get();
   const documents=await Promise.all(grants.docs.filter(doc=>doc.get("active")).map(doc=>ownedDocument(actor,doc.get("documentId")).catch(()=>null)));
@@ -36,28 +36,39 @@ export async function GET(request:Request){try{
 export async function POST(request:Request){try{
   if(request.headers.get("sec-fetch-site")==="cross-site")throw new LibraryError("Запрос отклонён.",403);
   const actor=await libraryActor(request);requireTeacher(actor);
-  if(request.headers.get("content-type")?.split(";")[0]==="application/pdf"){
-    const name=libraryName(decodeURIComponent(request.headers.get("x-file-name")||""));if(!name || !/\.pdf$/i.test(name))throw new LibraryError("Выберите PDF.");
+  const type = request.headers.get("content-type")?.split(";")[0];
+  if(type==="application/pdf" || type===pptxType){
+    const format = type===pptxType?"pptx":"pdf";
+    if(format==="pptx" && (actor.guest || actor.roomId))throw new LibraryError("Загрузите PDF для показа в классе.");
+    const name=libraryName(decodeURIComponent(request.headers.get("x-file-name")||""));if(!name.toLowerCase().endsWith("."+format))throw new LibraryError("Выберите файл "+format.toUpperCase()+".");
     const folderId=request.headers.get("x-folder-id")||"extra";if(!(await folders(actor)).some(folder=>folder.id===folderId))throw new LibraryError("Папка недоступна.");
-    return reply({document:await storeDocument(actor,await body(request,libraryLimits.fileBytes),name,folderId)});
+    return reply({document:await storeDocument(actor,await body(request,libraryLimits.fileBytes),name,folderId,undefined,format)});
   }
   let input:Record<string,unknown>;try{input=JSON.parse((await body(request,750000)).toString());}catch(error){if(error instanceof LibraryError)throw error;throw new LibraryError("Некорректные данные.");}
   if(!input || typeof input!=="object" || Array.isArray(input))throw new LibraryError("Ожидается объект.");
   if(input.action==="folder"){
     const name=libraryName(input.name),id=input.id || crypto.randomUUID();if(!name || !isLibraryId(id))throw new LibraryError("Введите название папки.");
     const list=await folders(actor);if(!input.id && list.length>=50)throw new LibraryError("Лимит: 50 папок.");
-    await actor.db.doc(`libraryFolders/${actor.ownerId}_${id}`).set({ownerId:actor.ownerId,folderId:id,name,deleted:false});return reply({saved:true});
+    const current=list.find(folder=>folder.id===id);
+    if(input.id && !current)throw new LibraryError("Папка недоступна.",404);
+    const parentId = current?.parentId ?? (input.id ? "" : input.parentId ?? "");
+    if(parentId && !list.some(folder=>folder.id===parentId))throw new LibraryError("Родительская папка недоступна.");
+    await actor.db.doc(`libraryFolders/${actor.ownerId}_${id}`).set({ownerId:actor.ownerId,folderId:id,name,parentId,deleted:false});return reply({saved:true});
   }
   if(input.action==="delete-folder"){
     if(!isLibraryId(input.id) || input.id==="extra")throw new LibraryError("Папку «Дополнительные материалы» нельзя удалить.");
+    const list = await folders(actor);
+    const current = list.find(folder=>folder.id===input.id);
+    if(!current)throw new LibraryError("Папка недоступна.",404);
     const records=await actor.db.collection("libraryDocuments").where("ownerId","==",actor.ownerId).get();const batch=actor.db.batch();
+    list.filter(folder=>folder.parentId===input.id).forEach(folder=>batch.update(actor.db.doc(`libraryFolders/${actor.ownerId}_${folder.id}`),{parentId:current.parentId??""}));
     records.docs.filter(doc=>doc.get("folderId")===input.id).forEach(doc=>batch.update(doc.ref,{folderId:"extra"}));
     batch.set(actor.db.doc(`libraryFolders/${actor.ownerId}_${input.id}`),{ownerId:actor.ownerId,folderId:input.id,name:"",deleted:true});await batch.commit();return reply({saved:true});
   }
   if(["start","page","close","annotations","resume"].includes(String(input.action))){
     const id=sessionId(actor),ref=actor.db.doc(`librarySessions/${id}`);
     if(input.action==="start"){
-      const document=await ownedDocument(actor,input.documentId);if(document.ownerId!==actor.ownerId)throw new LibraryError("Нет доступа.",403);
+      const document=await ownedDocument(actor,input.documentId);if(document.ownerId!==actor.ownerId || document.format==="pptx")throw new LibraryError("Выберите свой PDF.",403);
       const previous=await ref.get();await ref.set({ownerId:actor.ownerId,studentId:actor.studentId,documentId:document.id,page:1,active:true,revision:(previous.get("revision")||0)+1,updatedAt:new Date().toISOString(),lessonDate:new Date().toISOString(),annotationBytes:previous.get("annotationBytes")||0},{merge:true});return reply({saved:true});
     }
     if(input.action==="resume"){
@@ -93,12 +104,27 @@ export async function POST(request:Request){try{
       tx.set(pageRef,{strokes:input.strokes.map(stroke=>canonicalStroke(stroke,actor.id)),bytes:size});tx.update(ref,{annotationBytes:total,annotationPages,revision:(snapshot.get("revision")||0)+1,updatedAt:new Date().toISOString()});
     });return reply({saved:true});
   }
+  if(input.action==="trash" || input.action==="restore"){
+    if(actor.guest || !isLibraryId(input.documentId))throw new LibraryError("Нет доступа.",403);
+    const ref=actor.db.doc(`libraryDocuments/${input.documentId}`);
+    await actor.db.runTransaction(async tx=>{
+      const old=await tx.get(ref);
+      if(!old.exists || old.get("ownerId")!==actor.ownerId || old.get("status")==="deleted")throw new LibraryError("Материал недоступен.",404);
+      tx.update(ref,{status:input.action==="trash"?"trashed":"ready"});
+    });
+    return reply({saved:true});
+  }
   if(input.action==="delete"){await deleteLibraryDocument(actor,input.documentId);return reply({saved:true});}
   const document=await ownedDocument(actor,input.documentId);if(document.ownerId!==actor.ownerId)throw new LibraryError("Это материал другого преподавателя.",403);
+  if(input.action==="favorite"){
+    if(actor.guest || typeof input.favorite!=="boolean")throw new LibraryError("Проверьте отметку материала.");
+    await actor.db.doc(`libraryDocuments/${document.id}`).update({favorite:input.favorite});return reply({saved:true});
+  }
   if(input.action==="rename"){
-    const rawName=libraryName(input.name);const name=rawName && /\.pdf$/i.test(rawName)?rawName:rawName?rawName+".pdf":"";if(!name)throw new LibraryError("Введите название.");const folderId=typeof input.folderId==="string"?input.folderId:document.folderId;if(!(await folders(actor)).some(folder=>folder.id===folderId))throw new LibraryError("Папка недоступна.");
+    const rawName=libraryName(input.name);const extension="."+(document.format??"pdf");const name=rawName && rawName.toLowerCase().endsWith(extension)?rawName:rawName?rawName+extension:"";if(!name)throw new LibraryError("Введите название.");const folderId=typeof input.folderId==="string"?input.folderId:document.folderId;if(!(await folders(actor)).some(folder=>folder.id===folderId))throw new LibraryError("Папка недоступна.");
     await actor.db.doc(`libraryDocuments/${document.id}`).update({name,folderId});return reply({saved:true});
   }
+  if(document.format==="pptx")throw new LibraryError("Для показа или отправки ученику загрузите PDF-версию.");
   if(input.action==="share" || input.action==="revoke"){
     const studentId=input.action==="revoke" && isLibraryId(input.studentId)?input.studentId:await linkedStudent(actor,input.studentId);let shared=document;
     if(input.action==="share" && input.annotated===true){const bytes=await annotatedPdf(actor,document,sessionId(actor));shared=await storeDocument(actor,bytes,document.name.replace(/\.pdf$/i,"")+" — с пометками.pdf",document.folderId,document.id);}
