@@ -1,7 +1,7 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { browserLocalPersistence, connectAuthEmulator, getAuth, indexedDBLocalPersistence, initializeAuth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
-import { getFirestore } from "firebase/firestore";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -13,7 +13,19 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
-export const auth = getAuth(firebaseApp);
+const existingApp = getApps().length > 0;
+export const firebaseApp = existingApp ? getApp() : initializeApp(firebaseConfig);
+const authPort = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_PORT;
+const firestorePort = process.env.NEXT_PUBLIC_FIRESTORE_EMULATOR_PORT;
+const localEmulation = firebaseConfig.projectId?.startsWith("demo-") && authPort && firestorePort;
+export const auth = !existingApp && localEmulation
+  ? initializeAuth(firebaseApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })
+  : getAuth(firebaseApp);
 export const storage = getStorage(firebaseApp);
 export const db = getFirestore(firebaseApp);
+
+// An explicit local demo project may opt in to the Firebase emulators.
+if (!existingApp && localEmulation) {
+  connectAuthEmulator(auth, "http://127.0.0.1:" + authPort, { disableWarnings: true });
+  connectFirestoreEmulator(db, "127.0.0.1", Number(firestorePort));
+}
