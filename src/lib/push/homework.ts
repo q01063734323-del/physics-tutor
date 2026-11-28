@@ -56,10 +56,14 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     const dueDate = raw.dueDate === null || raw.dueDate === undefined || raw.dueDate === '' ? null : text(raw.dueDate, 40);
     if (dueDate && !dueTime(dueDate)) throw new PushError('Проверьте срок сдачи.');
     const description = text(raw.description ?? raw.text, 12_000);
+    const questions = raw.trainerTasks === undefined ? [] : (await import("../teacher-pro/assignment")).assignmentQuestions(raw.trainerTasks);
+    if (questions.length && raw.audience === "class") throw new PushError("Выберите получателей работы с задачами.");
+    const trainer = questions.length ? { trainerTasks: questions.map(q => ({ id: q.id, version: q.version })), revealTrainerSolutions: raw.revealTrainerSolutions === true } : {};
+
     const data = { title, text: description, description, topic: text(raw.topic, 200), level: text(raw.level, 40, 'school'), dueDate, due: dueDate ? `Сдать до ${dueDate}` : 'Без дедлайна',
       assignedTo: raw.audience === 'class' ? 'Все ученики' : recipients[0].email, assignedToId: raw.audience === 'class' ? null : recipients[0].id,
       audience: raw.audience === 'class' ? 'class' : 'student', teacherId: actor.user.uid, createdById: actor.user.uid, status: 'new',
-      icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
+      ...trainer, icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, questions.length || Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
     const ref = db.doc(`assignments/${digest(`assignment:${actor.user.uid}:${body.requestId}`)}`);
     await db.runTransaction(async tx => { const old = await tx.get(ref); if (old.exists) return; assignmentJobs(tx, db, ref.id, recipients.map(r => r.id), data, now, true); tx.create(ref, data); tx.create(db.doc(`pushAssignmentState/${ref.id}`), { recipients: recipients.map(r => r.id) }); });
     return { id: ref.id };
@@ -90,6 +94,7 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     if (url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' || !url.pathname.startsWith('/y3gl6xsx/')) throw new PushError('Используйте загруженный файл решения.');
     const assignment = await db.doc(`assignments/${raw.assignmentId}`).get(), a = assignment.data();
     if (!a || !await canReadAssignment(actor, a) || cancelled(a.status)) throw new PushError('Работа недоступна.', 403);
+    if (Array.isArray(a.trainerTasks) && a.trainerTasks.length) throw new PushError("Отправьте ответы через форму задания.", 409);
     const ref = db.doc(`submissions/${digest(`submission:${actor.user.uid}:${body.requestId}`)}`);
     await db.runTransaction(async tx => {
       const old = await tx.get(ref), latest = await tx.get(assignment.ref); if (old.exists) return;

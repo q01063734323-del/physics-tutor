@@ -1,3 +1,4 @@
+import { canManageStudents } from "@/lib/studio-teacher";
 import { deliverInvitation } from "@/lib/invitation-mail";
 import { NextResponse } from "next/server";
 import { getFirebaseAdmin } from "@/lib/firebase-admin";
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
     const { adminAuth, adminDb } = getFirebaseAdmin();
     const decoded = await adminAuth.verifyIdToken(authorization.slice(7), true).catch(() => null);
     if (!decoded) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (decoded.email !== "e.galkin58@mail.ru") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (!canManageStudents(decoded.email)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const body = await request.json() as { invitationId?: string };
     if (typeof body.invitationId !== "string" || !body.invitationId || body.invitationId.includes("/")) return NextResponse.json({ error: "invitationId is required" }, { status: 400 });
     const ref = adminDb.doc(`invitations/${body.invitationId}`);

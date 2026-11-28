@@ -22,6 +22,7 @@ export type Assignment = {
   audience?: "class" | "student";
   status?: AssignmentStatus;
   materialUrl?: string;
+  trainerTasks?: { id: string; version: string }[];
   createdBy?: string;
   createdAt?: unknown;
 };

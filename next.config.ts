@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // These stylesheets use native CSS module scoping, not Tailwind directives.
+        condition: { not: { path: /^src\/components\/(?:teacher-pro\/TeacherPro|library\/Library|PhysicsStudio)\.module\.css$/ } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

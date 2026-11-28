@@ -1,0 +1,34 @@
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import type { User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { lessonLabels, type Lesson, type Workspace } from "@/lib/teacher-pro/model";
+import s from "./TeacherPro.module.css";
+
+export const dateTime = (time: number) => new Intl.DateTimeFormat("ru", { dateStyle: "medium", timeStyle: "short" }).format(time);
+export const localDay = (time: number) => {
+  const d = new Date(time);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+};
+export async function request<T>(user: User, path: string, body?: object, signal?: AbortSignal) {
+  const token = await user.getIdToken();
+  if (auth.currentUser?.uid !== user.uid) throw new Error("Аккаунт изменился. Войдите снова.");
+  const response = await fetch(path, { cache: "no-store", signal, method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Действие не выполнено.");
+  return data as T;
+}
+export function Card({ title, children }: { title: string; children: ReactNode }) { return <section className={s.card}><h2>{title}</h2>{children}</section>; }
+export function Metric({ title, value }: { title: string; value: ReactNode }) { return <div className={s.card+" "+s.metric}><span>{title}</span><b>{value}</b></div>; }
+export function LessonList({ lessons, data }: { lessons: Lesson[]; data: Workspace }) {
+  return lessons.length ? <ul className={s.list}>{lessons.map(lesson => <li key={lesson.id}><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {data.students.find(student => student.id === lesson.studentId)?.name ?? "Ученик"}<br/><small>{lessonLabels[lesson.status]}</small></li>)}</ul> : <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
+}
+
+export function useClock() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return now;
+}
