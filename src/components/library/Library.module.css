@@ -2,3 +2,8 @@
 
 .page .primary,.library .primary{background:#3478f6;color:#fff}.page button,.library button{font-size:14px}.page a:hover,.library a:hover{color:#1855bb}
 .documentIcon{background:#edf4ff;border-color:#d3e1f5;color:#3478f6}.pdfScroll{background:#eaf0fa}
+
+.thumbnailRail{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;justify-content:center}
+.thumbnailRail button{display:grid;place-items:center;gap:4px;min-height:56px;min-width:62px;padding:5px;border-radius:8px;border:1px solid #c9daef;background:#eef5ff;color:#163356;cursor:pointer}
+.thumbnailRail button[aria-current=page]{border-color:#1775ec;box-shadow:0 0 0 1px #1775ec}
+.thumbnailRail canvas{max-width:100px;max-height:70px;background:white}

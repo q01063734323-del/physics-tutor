@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { User } from "firebase/auth";
+import { PhysicsIcon, type PhysicsIconName } from "@/components/PhysicsMark";
 import { auth } from "@/lib/firebase";
 import { lessonLabels, type Lesson, type Workspace } from "@/lib/teacher-pro/model";
 import s from "./TeacherPro.module.css";
@@ -19,7 +20,12 @@ export async function request<T>(user: User, path: string, body?: object, signal
   return data as T;
 }
 export function Card({ title, children }: { title: string; children: ReactNode }) { return <section className={s.card}><h2>{title}</h2>{children}</section>; }
-export function Metric({ title, value }: { title: string; value: ReactNode }) { return <div className={s.card+" "+s.metric}><span>{title}</span><b>{value}</b></div>; }
+export function Metric({ title, value, icon }: { title: string; value: ReactNode; icon?: PhysicsIconName }) {
+  return <div className={s.card+" "+s.metric}>
+    {icon&&<span className={s.metricIcon}><PhysicsIcon name={icon} size={19}/></span>}
+    <span>{title}</span><b>{value}</b>
+  </div>;
+}
 export function LessonList({ lessons, data }: { lessons: Lesson[]; data: Workspace }) {
   return lessons.length ? <ul className={s.list}>{lessons.map(lesson => <li key={lesson.id}><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {data.students.find(student => student.id === lesson.studentId)?.name ?? "Ученик"}<br/><small>{lessonLabels[lesson.status]}</small></li>)}</ul> : <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
 }

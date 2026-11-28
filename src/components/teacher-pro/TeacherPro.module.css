@@ -45,3 +45,24 @@
 .assignmentWork img{max-width:none}
 @media(max-width:680px){.miniDay{min-height:40px}.side nav a{min-height:44px}.shell dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){.button,.primary,.event,.side a{transition:none}}
+
+.metricIcon{display:grid;place-items:center;width:36px;height:36px;color:#066be5!important;background:#e3f0ff;border-radius:11px;margin-bottom:11px}
+.meter{display:block;height:9px;border:0;border-radius:9px;overflow:hidden;margin-top:6px;background:#d8e7f8}
+.meter::-webkit-progress-bar{background:#d8e7f8}.meter::-webkit-progress-value{background:#1379f4;border-radius:9px}.meter::-moz-progress-bar{background:#1379f4;border-radius:9px}
+.taskContent{line-height:1.55;white-space:pre-line}
+.taskVisual{margin-block:10px}
+.taskVisual>div:first-child{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.taskVisual>div:first-child button{min-width:36px;min-height:36px;border:1px solid #cbdaf0;border-radius:8px;background:#f0f6ff;color:#123457}
+.taskVisual>div:nth-child(2){overflow:auto}
+.taskVisual img{display:block;object-fit:contain;height:auto}
+.lessonState{display:inline-flex;padding:4px 7px;border-radius:7px;background:#e6effd;color:#1f538f}
+.lessonState[data-state=held]{background:#e5f7eb;color:#145937}
+.lessonState[data-state=cancelled]{background:#f3edf0;color:#71394c}
+@media(max-width:680px){
+  .financeTable table,.financeTable tbody{display:block}
+  .financeTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .financeTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px;padding:9px;background:#f2f7ff;border:1px solid var(--line);border-radius:11px}
+  .financeTable td{display:block;border:0;padding:5px;min-width:0}
+  .financeTable td:first-child,.financeTable td:last-child{grid-column:1/-1}
+  .financeTable td[data-label]::before{display:block;content:attr(data-label);color:var(--muted);font-size:.76rem}
+}

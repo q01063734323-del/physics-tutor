@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { User } from "firebase/auth";
 import { leagueProgress } from "@/lib/royale/leagues";
@@ -17,7 +17,7 @@ export type StudyDetail = {
   tasks?: {id:string;topics:string[];examNumber:number|null}[];
   topics: {topic:string;accuracy:number|null;attemptsCount:number}[];
   numbers: {number:number;accuracy:number|null;attemptsCount:number}[];
-  fullExams: {status:string;testScore?:number}[];
+  fullExams: {status:string;testScore?:number;completedAt?:string}[];
 };
 function csv(name:string,rows:(string|number)[][]) {
   const safe=(v:string|number)=>{const value=String(v);return '"'+(/^[\s]*[=+\-@\t\r]/.test(value)?"'":"")+value.replaceAll('"','""')+'"';};
@@ -25,11 +25,16 @@ function csv(name:string,rows:(string|number)[][]) {
   const link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function Trend({ points, unit = "%" }: { points: [string,number][]; unit?: string }) {
+  const fillId=useId();
   if(!points.length)return <p className={s.quiet}>Недостаточно данных для графика.</p>;
   const max=unit==="%"?100:Math.max(...points.map(x=>x[1]),1);
   const plot=points.map(([label,value],i)=>({label,value,x:24+i*352/Math.max(1,points.length-1),y:104-value*92/max}));
+  const line=plot.map(p=>p.x+","+p.y).join(" ");
+  const area=`${plot[0].x},104 ${line} ${plot.at(-1)!.x},104`;
   return <><svg viewBox="0 0 400 125" className={s.chart} role="img" aria-label="График значений по датам">
-    {[12,58,104].map(y=><line key={y} x1="24" y1={y} x2="376" y2={y}/>)}<polyline points={plot.map(p=>p.x+","+p.y).join(" ")}/>
+    <defs><linearGradient id={fillId} x2="0" y2="1"><stop stopColor="#0a79fb" stopOpacity=".23"/><stop offset="1" stopColor="#0a79fb" stopOpacity="0"/></linearGradient></defs>
+    {[12,58,104].map(y=><line key={y} x1="24" y1={y} x2="376" y2={y}/>)}
+    {plot.length>1&&<polygon points={area} fill={"url(#"+fillId+")"}/>}<polyline points={line}/>
     {plot.map(p=><circle key={p.label} cx={p.x} cy={p.y} r={3}><title>{p.label} · {p.value} {unit}</title></circle>)}
   </svg><small className={s.quiet}>{points[0][0]} — {points.at(-1)![0]} · шкала 0–{max} {unit}</small></>;
 }
@@ -111,10 +116,10 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
         <Metric title={game?"Матчи за период":"Решения за период"} value={game?matches.length:attempts}/>
         <Metric title="Правильные ответы" value={correct}/>
         <Metric title="Точность за период" value={attempts?Math.round(correct*100/attempts)+"%":"—"}/>
-        <Metric title={game?"Кубки · текущие":"Последний проверенный пробник"} value={game?royale?.trophies:study?.fullExams.filter(x=>x.status==="reviewed"&&typeof x.testScore==="number").at(-1)?.testScore??"—"}/>
+        <Metric title={game?"Кубки · текущие":"Последний проверенный пробник"} value={game?royale?.trophies:study?.fullExams.filter(x=>x.status==="reviewed"&&typeof x.testScore==="number").sort((a,b)=>(a.completedAt??"").localeCompare(b.completedAt??"")).at(-1)?.testScore??"—"}/>
       </div>
       <div className={s.grid+" "+s.columns}>
-        <Card title="Динамика точности"><Trend points={points}/>{royale&&<p className={s.quiet}>Текущая лига · {leagueProgress(royale.trophies).current.name}. В отчёте доступна сохранённая история матчей.</p>}</Card>
+        <Card title="Динамика точности"><Trend points={points}/>{royale&&<p className={s.quiet}>Текущая лига · {leagueProgress(royale.trophies).current.name} · опыт {royale.xp}. За период ответов: {attempts}.</p>}</Card>
         <Card title="Карта знаний · за всё время">{weakest.length?<ul className={s.list}>{weakest.slice(0,8).map(x=><li key={x.topic}>{x.topic} · {Math.round(x.accuracy!)}% <progress className={s.meter} max={100} value={x.accuracy!} aria-label={x.topic}/></li>)}</ul>:<p>Пока нет проверенных решений по темам.</p>}</Card>
         <Card title="Рекомендации">{weakest.length?<p>Разберите тему «{weakest[0].topic}»: точность {Math.round(weakest[0].accuracy!)}%, проверено {weakest[0].attemptsCount}. После разбора дайте аналогичную задачу.</p>:<p>Сначала соберите несколько проверенных решений.</p>}{game?<button className={s.primary} disabled={!ids.length} onClick={()=>build(ids)}>Составить задание из ошибок</button>:<p className={s.quiet}>Точность практики не переводится в прогноз баллов ЕГЭ.</p>}</Card>
         {!game&&<Card title="Недавние ошибки">{studyRows.some(x=>!x.correct)?<ul className={s.list}>{studyRows.filter(x=>!x.correct).slice(-6).reverse().map(x=><li key={x.id}>{study?.tasks?.find(task=>task.id===x.taskId)?.topics.join(", ")||"Задача"} · {x.answer} · {dateTime(Date.parse(x.submittedAt))}</li>)}</ul>:<p>За этот период нет проверенных ошибок.</p>}</Card>}
@@ -140,10 +145,10 @@ export function Finances({data,save,range}:{data:Workspace;save:Save;range:(from
   for(const payment of [...payments].sort((a,b)=>a.at-b.at)){const day=localDay(payment.at);days.set(day,(days.get(day)??0)+payment.amount/100);}
   return <>
     <div className={s.actions}><label>Месяц<input type="month" value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value);}}/></label><button className={s.button} onClick={()=>csv("teacher-finances.csv",[["Дата урока","Тема","Статус","Стоимость, ₽","Оплачено, ₽"],...lessons.map(x=>[dateTime(x.start),x.topic,lessonLabels[x.status],x.rate/100,paid(x)/100]),[],["Дата поступления","Урок","Сумма, ₽"],...payments.map(x=>[dateTime(x.at),x.topic,x.amount/100])])}>Экспорт CSV</button><Link className={s.button} href="?view=students">Тарифы учеников</Link></div>
-    <div className={s.grid+" "+s.metrics}><Metric title="Получено за месяц" value={money(received)}/><Metric title="Долг за уроки месяца" value={money(outstanding)}/><Metric title="План по расписанию" value={money(expected)}/><Metric title="Средняя стоимость урока" value={held.length?money(Math.round(held.reduce((sum,x)=>sum+x.rate,0)/held.length)):"—"}/></div>
+    <div className={s.grid+" "+s.metrics}><Metric title="Получено за месяц" icon="progress" value={money(received)}/><Metric title="Долг за уроки месяца" icon="tasks" value={money(outstanding)}/><Metric title="План по расписанию" icon="calendar" value={money(expected)}/><Metric title="Средняя стоимость урока" icon="lab" value={held.length?money(Math.round(held.reduce((sum,x)=>sum+x.rate,0)/held.length)):"—"}/></div>
     <div className={s.grid+" "+s.columns}><Card title="Поступления по дням"><Trend points={[...days]} unit="₽"/></Card><Card title="Цель на месяц"><form className={s.actions} onSubmit={async e=>{e.preventDefault();const amount=target?parseMoney(target):0;if(amount===null){setError("Укажите цель в рублях.");return;}setError("");await save({action:"target",month,amount});}}><label>План, ₽<input value={target} inputMode="decimal" onChange={e=>setDraft({month,value:e.target.value})}/></label><button className={s.button}>Сохранить цель</button></form>{savedTarget>0&&<p>{Math.round(received*100/savedTarget)}% от цели</p>}</Card></div>
-    <Card title="Уроки и оплаты">{!lessons.length?<p>За этот месяц нет уроков.</p>:<div className={s.table}><table><thead><tr><th>Урок</th><th>Статус</th><th>Стоимость</th><th>Оплачено</th><th>Подтверждение</th></tr></thead><tbody>{lessons.map(x=><tr key={x.id}>
-      <td>{x.topic}<br/><small>{dateTime(x.start)}</small></td><td>{lessonLabels[x.status]}</td><td>{money(x.rate)}</td><td>{money(paid(x))}</td>
+    <Card title="Уроки и оплаты">{!lessons.length?<p>За этот месяц нет уроков.</p>:<div className={s.table+" "+s.financeTable}><table><thead><tr><th>Урок</th><th>Статус</th><th>Стоимость</th><th>Оплачено</th><th>Подтверждение</th></tr></thead><tbody>{lessons.map(x=><tr key={x.id}>
+      <td>{x.topic}<br/><small>{dateTime(x.start)}</small></td><td data-label="Статус"><span className={s.lessonState} data-state={x.status}>{lessonLabels[x.status]}</span></td><td data-label="Стоимость">{money(x.rate)}</td><td data-label="Оплачено">{money(paid(x))}</td>
       <td>{x.status==="held"&&paid(x)<x.rate&&<form className={s.actions} onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const amount=parseMoney(String(new FormData(form).get("amount")));if(!amount){setError("Укажите сумму в рублях.");return;}setError("");const operation=form.dataset.operation??=crypto.randomUUID();if(await save({action:"payment",id:x.id,operation,amount})){delete form.dataset.operation;form.reset();}}}><input required name="amount" inputMode="decimal" aria-label={"Оплата за "+x.topic}/><button className={s.button}>Записать оплату</button></form>}</td>
     </tr>)}</tbody></table></div>}{error&&<p className={s.error} role="alert">{error}</p>}</Card>
   </>;

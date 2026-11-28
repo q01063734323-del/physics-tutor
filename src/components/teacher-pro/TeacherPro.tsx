@@ -37,10 +37,10 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
       <Card title="Ближайшие занятия"><LessonList lessons={next} data={data}/></Card>
     </div>
     <div className={s.grid+" "+s.metrics}>
-      <Metric title="Активные ученики" value={data.students.filter(x=>x.active).length}/>
-      <Metric title="Занятия сегодня" value={today.length}/>
-      <Metric title="Точность ответов · 30 дней" value={attempts.length?Math.round(100*attempts.filter(x=>x.correct).length/attempts.length)+"%":"—"}/>
-      <Metric title="На проверке" value={data.submissions.filter(x=>x.status==="На проверке").length}/>
+      <Metric title="Активные ученики" icon="people" value={data.students.filter(x=>x.active).length}/>
+      <Metric title="Занятия сегодня" icon="calendar" value={today.length}/>
+      <Metric title="Точность ответов · 30 дней" icon="progress" value={attempts.length?Math.round(100*attempts.filter(x=>x.correct).length/attempts.length)+"%":"—"}/>
+      <Metric title="На проверке" icon="tasks" value={data.submissions.filter(x=>x.status==="На проверке").length}/>
     </div>
     {groupError&&<p className={s.error} role="alert">{groupError} <button className={s.button} onClick={retryGroup}>Повторить</button></p>}
     {!group&&!groupError&&<p className={s.quiet} role="status">Загружаем учебную статистику…</p>}

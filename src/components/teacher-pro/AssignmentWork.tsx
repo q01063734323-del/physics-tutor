@@ -15,7 +15,7 @@ type AssignmentData = {
   closed: boolean;
 };
 export function TaskContent({ question }: { question: TrainerQuestion }) {
-  return <div><MathText text={question.prompt}/>{question.assets.map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}</div>;
+  return <div className={s.taskContent}><MathText text={question.prompt}/>{question.assets.map(asset=><section className={s.taskVisual} key={asset.id}><SourceScan src={asset.url} alt={asset.alt}/></section>)}</div>;
 }
 export function AssignmentWork({user,id}:{user:User;id:string}) {
   const [data,setData]=useState<AssignmentData>(),[error,setError]=useState(""),[revision,setRevision]=useState(0),[busy,setBusy]=useState(false);
@@ -38,7 +38,7 @@ export function AssignmentWork({user,id}:{user:User;id:string}) {
       catch(error){setError((error as Error).message);}finally{setBusy(false);}
     }}>
       {data.questions.map((q,i)=><fieldset key={q.id}><legend>Задача {i+1}</legend><TaskContent question={q}/>
-        {canSubmit?<label>Ответ<textarea name={q.id} maxLength={1000} required defaultValue={result?.answers[i]?.text}/></label>:result&&<p>Ваш ответ · {result.answers[i]?.text} {result.answers[i]?.correct===true?"✓":result.answers[i]?.correct===false?"✗":""}</p>}
+        {canSubmit?<label>{q.answer?.type==="manual"?"Развёрнутое решение":q.answer?.type==="numeric"&&q.answer.unit?"Ответ в "+q.answer.unit:"Ответ"}<textarea name={q.id} inputMode={q.answer?.type==="numeric"?"decimal":"text"} rows={q.answer?.type==="manual"?4:2} maxLength={1000} required defaultValue={result?.answers[i]?.text}/></label>:result&&<p>Ваш ответ · {result.answers[i]?.text} {result.answers[i]?.correct===true?"✓":result.answers[i]?.correct===false?"✗":""}</p>}
         {data.solutions[i]&&<details><summary>Решение</summary><MathText text={data.solutions[i].solution??""}/>{data.solutions[i].assets.map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}</details>}
       </fieldset>)}
       {canSubmit&&<button className="primary" disabled={busy}>Отправить ответы</button>}
