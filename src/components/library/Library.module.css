@@ -72,7 +72,8 @@
 .premiumLibrary .panelTitle{font-size:.94rem;font-weight:800;color:#172f56;margin:2px 0 11px}
 .premiumLibrary .folders{gap:3px}
 .premiumLibrary .folders button{justify-content:flex-start;text-align:start}
-.premiumLibrary .folders button>span:last-child:not(:first-child){margin-inline-start:auto}
+.premiumLibrary .folders>button>span:last-child{margin-inline-start:auto}
+.premiumLibrary .folderBranch button{justify-content:flex-start}
 .premiumLibrary .storagePanel small{line-height:1.45}
 .premiumLibrary .folderTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .premiumLibrary .folderTiles button{grid-template-columns:auto 1fr;align-items:center;gap:6px;min-height:54px}
@@ -125,3 +126,5 @@
   .premiumLibrary .folders button{min-height:44px}
   .previewPane .pdfControls button,.previewPane>div:first-child button{min-height:44px;min-width:39px}
 }
+
+.previewPane .documentActions a{display:inline-flex;align-items:center;border-radius:8px;padding-inline:10px;font-weight:730}

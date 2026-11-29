@@ -508,3 +508,6 @@
   .calendarToolbar .actions{gap:4px}
   .calendarToolbar .button{padding-inline:8px}
 }
+
+.royaleBanner .heroLabel{background:#193566;border-color:#8da6ca;color:#ffe6ab}
+.radial button b{white-space:nowrap;flex:none}
