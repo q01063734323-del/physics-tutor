@@ -45,7 +45,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
   return <>
     <div className={s.grid+" "+s.heroGrid}>
       <section className={s.hero}><div className={s.heroCopy}><h1>Панель <strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link prefetch={false} className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link prefetch={false} className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={520} unoptimized loading="eager" /></section>
-      <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link prefetch={false} href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data}/></Card>
+      <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link prefetch={false} href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data} compact/></Card>
     </div>
     <div className={s.grid+" "+s.metrics}>
       <Metric title="Активные ученики" icon="people" value={data.students.filter(x=>x.active).length}/>
@@ -66,7 +66,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
       </Card>
     </div>
     <div className={s.prepRow}>
-      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<details className={s.lessonBrief} onToggle={event=>setBriefOpen(event.currentTarget.open)}><summary>Посмотреть результаты и план занятия</summary>{briefOpen&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}</details>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+      <Card title="Подготовка к занятию" className={s.prepCard} action={<Link prefetch={false} className={s.inlineLink} href="?view=homework">Создать домашнее задание ↗</Link>}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data} compact/>{nextStudent&&<details className={s.lessonBrief} onToggle={event=>setBriefOpen(event.currentTarget.open)}><summary>Посмотреть результаты и план занятия</summary>{briefOpen&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}</details>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}</Card>
     </div>
   </>;
 }

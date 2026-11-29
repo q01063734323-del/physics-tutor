@@ -81,7 +81,7 @@ export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:
             })}
           </div>
         </Card>
-        <Card title="Ближайшие уроки" className={s.scheduleUpcoming}><LessonList lessons={data.lessons.filter(x=>x.status==="planned"&&x.start>=now).slice(0,6)} data={data}/></Card>
+        <Card title="Ближайшие уроки" className={s.scheduleUpcoming}><LessonList lessons={data.lessons.filter(x=>x.status==="planned"&&x.start>=now).slice(0,6)} data={data} compact/></Card>
       </div>
     </div>
     <dialog ref={modal} onClose={()=>setEdit(undefined)}>

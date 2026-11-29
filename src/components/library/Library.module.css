@@ -113,3 +113,15 @@
   .premiumLibrary .filters button,.premiumLibrary .fileMenu summary,.premiumLibrary .documentActions button,.premiumLibrary .documentActions a,.premiumLibrary .sharing summary{min-height:44px}
   .premiumLibrary .folders{max-height:240px;overflow:auto;display:block}
 }
+
+.previewPane .thumbnailRail{justify-content:flex-start;flex-wrap:nowrap;overflow:auto;padding:2px 2px 5px;scrollbar-width:thin}
+.previewPane .thumbnailRail button{min-width:58px}
+.previewPane .thumbnailRail canvas{max-width:60px}
+.previewPane .pdfScroll[aria-busy=true]{background:#eaf2ff}
+.previewPane .pdfPage{box-shadow:0 2px 10px #21395719}
+.premiumLibrary .libraryHeader{background:linear-gradient(110deg,#fcfdff,#dfedff)}
+@media(max-width:760px){
+  .premiumLibrary .previewPane{scroll-margin-top:12px}
+  .premiumLibrary .folders button{min-height:44px}
+  .previewPane .pdfControls button,.previewPane>div:first-child button{min-height:44px;min-width:39px}
+}

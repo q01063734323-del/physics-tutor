@@ -53,10 +53,11 @@ export function Trend({points,unit="%"}:{points: [string,number][];unit?:string}
 export function RevenueRing({rows,total}:{rows:{label:string;value:number}[];total:number}) {
   if(!total)return <ChartEmpty>За выбранный месяц поступлений пока нет.</ChartEmpty>;
   const format=new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:2,minimumFractionDigits:0});
-  const segments=rows.map((row,index)=>{
-    const offset=100*rows.slice(0,index).reduce((sum,item)=>sum+item.value,0)/total;
-    return {...row,offset,portion:100*row.value/total};
-  });
+  const segments=rows.map((row,index)=>({
+    ...row,
+    offset:100*rows.slice(0,index).reduce((sum,item)=>sum+item.value,0)/total,
+    portion:100*row.value/total,
+  }));
   return <div className={s.revenueRing}>
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <circle className={s.ringBase} cx="60" cy="60" r="48"/>

@@ -33,8 +33,18 @@ export function Metric({ title, value, icon, art }: { title: string; value: Reac
     <span>{title}</span><b>{value}</b>
   </div>;
 }
-export function LessonList({ lessons, data }: { lessons: Lesson[]; data: Workspace }) {
-  return lessons.length ? <ul className={s.list}>{lessons.map(lesson => <li key={lesson.id}><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {data.students.find(student => student.id === lesson.studentId)?.name ?? "Ученик"}<br/><span className={s.lessonState} data-state={lesson.status}>{lessonLabels[lesson.status]}</span></li>)}</ul> : <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
+const lessonDate=new Intl.DateTimeFormat("ru",{day:"numeric",month:"short"});
+const lessonTime=new Intl.DateTimeFormat("ru",{hour:"2-digit",minute:"2-digit"});
+export function LessonList({lessons,data,compact=false}:{lessons:Lesson[];data:Workspace;compact?:boolean}) {
+  if(!lessons.length)return <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
+  return <ul className={compact?s.lessonList:s.list}>{lessons.map(lesson=>{
+    const student=data.students.find(item=>item.id===lesson.studentId)?.name??"Ученик";
+    return <li key={lesson.id}>{compact?
+      <><time dateTime={new Date(lesson.start).toISOString()}><b>{lessonTime.format(lesson.start)}</b><small>{lessonDate.format(lesson.start)}</small></time>
+      <div><strong>{lesson.topic}</strong><small>{student} · {lesson.minutes} мин.</small></div></>:
+      <><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {student}<br/><span className={s.lessonState} data-state={lesson.status}>{lessonLabels[lesson.status]}</span></>}
+    </li>;
+  })}</ul>;
 }
 
 export function useClock() {

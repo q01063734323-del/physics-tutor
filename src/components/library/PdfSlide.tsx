@@ -23,7 +23,17 @@ export function PdfSlide({bytes,page,pages,onPage,drawing,onTiming,showThumbnail
       const render=pdfPage.render({canvas:el,viewport});cancel=()=>render.cancel();renderingDone.current=render.promise.catch(()=>undefined);try{await render.promise;if(!disposed && request===generation){setRendering(false);timer.current?.("Переключение слайда",performance.now()-started);}}catch(problem){if(!disposed && request===generation && !(problem instanceof Error && problem.name==="RenderingCancelledException"))setError("Страница PDF не загрузилась. Звонок продолжается.");}
       if(!disposed && request===generation){if(page>1)void document.getPage(page-1).catch(()=>undefined);if(page<document.numPages)void document.getPage(page+1).catch(()=>undefined);}
     }).catch(()=>{if(!disposed && request===generation)setError("Нет такой страницы PDF.");});};
-    const schedule=()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(draw);};schedule();const resize=new ResizeObserver(schedule);resize.observe(outer);return()=>{disposed=true;cancel?.();cancelAnimationFrame(tick);resize.disconnect();};
+    const schedule=()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(draw);};
+    let width=outer.clientWidth;
+    schedule();
+    const resize=new ResizeObserver(()=>{
+      const currentWidth=outer.clientWidth;
+      if(currentWidth===width)return;
+      width=currentWidth;
+      schedule();
+    });
+    resize.observe(outer);
+    return()=>{disposed=true;cancel?.();cancelAnimationFrame(tick);resize.disconnect();};
   },[ready,page,zoom]);
   const firstThumbnail=Math.max(1,Math.min(page-2,pages-5));
   const thumbnails=Array.from({length:Math.min(6,pages)},(_,index)=>firstThumbnail+index);

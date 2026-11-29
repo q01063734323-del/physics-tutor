@@ -476,3 +476,35 @@
   .royaleBanner h1,.royaleBanner p:not(.heroLabel){max-width:94%}
   .chartValue time{padding:2px 5px}
 }
+
+.lessonList{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.lessonList li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;padding:7px 9px;border:1px solid #e0ebfa;border-radius:10px;background:#f8fbff}
+.lessonList time{display:grid;place-items:center;min-width:53px;padding:5px 6px;background:#e6f1ff;border-radius:7px;color:#174d9e;font-variant-numeric:tabular-nums}
+.lessonList time b{font-size:.85rem}
+.lessonList small,.lessonList strong{display:block;overflow-wrap:anywhere}
+.lessonList small{color:#4e6889;font-size:.67rem;line-height:1.35}
+.lessonList strong{color:#183762;font-size:.82rem;line-height:1.35}
+.scheduleUpcoming .lessonList{max-height:205px;overflow:auto;scrollbar-width:thin}
+.prepCard .lessonList{max-width:420px}
+.prepCard>.button{min-height:35px}
+.royaleBanner{border-color:#c7a770}
+.royaleBanner>img{object-position:center 22%}
+.royaleBanner:after{background:linear-gradient(90deg,#0b183c 0%,#102049eb 31%,#172b5872 55%,#19265306 100%)}
+@media(min-width:1250px){
+  .dashboardCharts>.card{align-self:stretch}
+  .dashboardKnowledge .radial{grid-template-columns:minmax(75px,.6fr) minmax(0,1fr)}
+  .financeGrid .revenueRing{grid-template-columns:1fr;justify-items:stretch}
+  .financeGrid .revenueRing li{display:flex;justify-content:space-between;gap:5px}
+  .revenueRing li strong{white-space:nowrap}
+}
+@media(max-width:760px){
+  .royaleBanner:after{background:linear-gradient(90deg,#0b183cfa,#102049d8 63%,#19265350)}
+  .scheduleCard .cardHeader{flex-wrap:wrap}
+  .shell .chartRange input{min-height:32px}
+  .calendarToolbar .actions{min-width:0}
+  .studentProfile .segmented .button{min-height:43px}
+}
+@media(max-width:375px){
+  .calendarToolbar .actions{gap:4px}
+  .calendarToolbar .button{padding-inline:8px}
+}
