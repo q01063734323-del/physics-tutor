@@ -43,8 +43,8 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
   const nextStudent = next[0]?.studentId;
   return <>
     <div className={s.grid+" "+s.heroGrid}>
-      <section className={s.hero}><div className={s.heroCopy}><p className={s.heroLabel}>Teacher Pro</p><h1>Панель<br/><strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={500} unoptimized loading="eager" /></section>
-      <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data}/></Card>
+      <section className={s.hero}><div className={s.heroCopy}><p className={s.heroLabel}>Teacher Pro</p><h1>Панель<br/><strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link prefetch={false} className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link prefetch={false} className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={520} unoptimized loading="eager" /></section>
+      <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link prefetch={false} href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data}/></Card>
     </div>
     <div className={s.grid+" "+s.metrics}>
       <Metric title="Активные ученики" icon="people" value={data.students.filter(x=>x.active).length}/>
@@ -65,7 +65,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
       </Card>
     </div>
     <div className={s.prepRow}>
-      <Card title="Подготовка к занятию" className={s.prepCard}>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
     </div>
   </>;
 }
@@ -127,14 +127,14 @@ function TeacherSession({ user }: { user: User }) {
   const title=tabs.find(([id])=>id===view)![1];
   const changeRange=useCallback((from:number,to:number)=>setRange(current=>current?.from===from&&current.to===to&&current.view===view?current:{from,to,view}),[view]);
   return <div className={s.shell}><aside className={s.side}>
-    <StudioLogo/><nav aria-label="Teacher Pro">{tabs.map(([id,label,icon])=><Link key={id} href={pathname+(id==="overview"?"":"?view="+id)} aria-current={view===id?"page":undefined} onClick={()=>{setStatus("");setError("");}}><PhysicsIcon name={icon} size={18}/>{label}</Link>)}</nav>
+    <StudioLogo/><nav aria-label="Teacher Pro">{tabs.map(([id,label,icon])=><Link prefetch={false} key={id} href={pathname+(id==="overview"?"":"?view="+id)} aria-current={view===id?"page":undefined} onClick={()=>{setStatus("");setError("");}}><PhysicsIcon name={icon} size={18}/>{label}</Link>)}</nav>
     <div className={s.sideFoot}><Image className={s.sideArt} src="/studio/atom.svg" alt="" width={160} height={155}/>
-      <Link className={s.profile} href="/teacher"><Avatar name={user.displayName??"Преподаватель"}/><span><strong>{user.displayName??"Преподаватель"}</strong><small>Кабинет Physics Studio</small></span><span aria-hidden="true">↗</span></Link>
+      <Link prefetch={false} className={s.profile} href="/teacher"><Avatar name={user.displayName??"Преподаватель"}/><span><strong>{user.displayName??"Преподаватель"}</strong><small>Кабинет Physics Studio</small></span><span aria-hidden="true">↗</span></Link>
     </div>
   </aside>
   <main className={s.main}>
-    <div className={s.topbar}><p className={s.crumb}><Link href={pathname}>Physics Studio</Link><span aria-hidden="true"> / </span>{view==="overview"?"Teacher Pro":title}</p>
-      <div className={s.topActions}><Link href="/classroom" className={s.topIcon} aria-label="Виртуальный класс"><PhysicsIcon name="video" size={20}/></Link><Link href="?view=homework" className={s.topIcon} aria-label="Домашние задания"><PhysicsIcon name="tasks" size={20}/></Link><Link href="/teacher" aria-label="Кабинет преподавателя"><Avatar name={user.displayName??"Преподаватель"}/></Link></div>
+    <div className={s.topbar}><p className={s.crumb}><Link prefetch={false} href={pathname}>Physics Studio</Link><span aria-hidden="true"> / </span>{view==="overview"?"Teacher Pro":title}</p>
+      <div className={s.topActions}><Link prefetch={false} href="/classroom" className={s.topIcon} aria-label="Виртуальный класс"><PhysicsIcon name="video" size={20}/></Link><Link prefetch={false} href="?view=homework" className={s.topIcon} aria-label="Домашние задания"><PhysicsIcon name="tasks" size={20}/></Link><Link prefetch={false} href="/teacher" aria-label="Кабинет преподавателя"><Avatar name={user.displayName??"Преподаватель"}/></Link></div>
     </div>
     {view!=="overview"&&<header className={s.heading} data-view={view}><div><h1>{title}</h1><p>{viewDetails[view]}</p></div>{view==="finances"&&<Image src="/studio/teacher-pro/finance.svg" alt="" width={267} height={125}/>}</header>}
     {error&&<p className={s.error} role="alert">{error} <button className={s.button} onClick={()=>{setError("");refresh();}}>Повторить загрузку</button></p>}
@@ -156,7 +156,7 @@ function TeacherEntry() {
   const [user,setUser]=useState<User|null>();
   useEffect(()=>onAuthStateChanged(auth,setUser),[]);
   if (user===undefined) return <main className={s.main}><p role="status">Проверяем вход…</p></main>;
-  if (!user) return <main className={s.main}><Card title="Teacher Pro"><p>Войдите в кабинет преподавателя.</p><Link className={s.primary} href="/#login">Войти</Link></Card></main>;
+  if (!user) return <main className={s.main}><Card title="Teacher Pro"><p>Войдите в кабинет преподавателя.</p><Link prefetch={false} className={s.primary} href="/#login">Войти</Link></Card></main>;
   return <TeacherSession key={user.uid} user={user}/>;
 }
 export function TeacherPro(){return <Suspense fallback={<p role="status">Загрузка раздела…</p>}><TeacherEntry/></Suspense>;}

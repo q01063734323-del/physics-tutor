@@ -342,3 +342,25 @@
   .timelineViewport .day>time{height:36px;flex-direction:column}
   .timeColumn>span{height:36px}
 }
+
+.prepCard{position:relative;isolation:isolate;overflow:hidden}
+.prepCard .cornerArt{position:absolute;z-index:-1;width:min(16%,190px);height:auto;right:18px;bottom:7px;opacity:.72}
+.prepRow .prepCard>.list{max-width:100%}
+.prepRow>.card>div:has(>.list){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,229px),1fr));gap:7px;align-items:start;margin-block:8px}
+.leagueBadge small img{display:inline-block;vertical-align:-2px}
+.shell .chart{aspect-ratio:510/175}
+@media(max-width:760px){
+  .prepCard .cornerArt{display:none}
+  .side nav{scrollbar-width:none}.side nav::-webkit-scrollbar{display:none}
+  .shell input:not([type=checkbox]):not([type=range]),.shell textarea,.shell select{font-size:16px}
+  .timelineViewport .calendar[data-mode=week] .event:focus-visible{overflow:visible}
+  .taskChoices .button{min-height:44px}
+}
+
+.distributionCard{margin-bottom:16px}
+.distributionCard .cardHeader{align-items:center}
+.distributionCard p{margin:0}
+.paymentHistory{margin:0 0 16px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;color:#234471}
+.paymentHistory summary{cursor:pointer;font-weight:760}
+.paymentHistory .list{margin-top:10px}
+.paymentHistory li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.84rem}

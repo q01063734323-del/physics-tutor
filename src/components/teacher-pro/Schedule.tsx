@@ -69,7 +69,7 @@ export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:
         <div className={s.calendarStats}><div><strong>{held}</strong><small>Проведено</small></div><div><strong>{scheduled}</strong><small>Запланировано</small></div><div><strong>{sorted.length-held-scheduled}</strong><small>Отменено</small></div></div>
       </Card>
       <div className={s.stack}>
-        <Card title="Physics Studio" className={s.classroomCard}><Image src="/studio/teacher-pro/calendar.svg" alt="" width={114} height={98}/><p>Откройте класс и выберите ученика.</p><Link href="/classroom" className={s.primary}>Открыть класс ↗</Link></Card>
+        <Card title="Physics Studio" className={s.classroomCard}><Image src="/studio/teacher-pro/calendar.svg" alt="" width={114} height={98}/><p>Откройте класс и выберите ученика.</p><Link prefetch={false} href="/classroom" className={s.primary}>Открыть класс ↗</Link></Card>
         <Card title={new Date(month).toLocaleDateString("ru",{month:"long",year:"numeric"})}>
           <div className={s.miniCalendar} aria-label="Мини-календарь">
             {["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(label=><span key={label}>{label}</span>)}

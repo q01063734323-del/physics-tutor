@@ -10,7 +10,7 @@ import s from "./TeacherPro.module.css";
 import { Ring, Trend } from "./Charts";
 
 export function Students({data,user,save,initial}:{data:Workspace;user:User;save:Save;initial:string|null}) {
-  const [query,setQuery]=useState(""),[filter,setFilter]=useState("all"),[selection,setSelection]=useState(initial),[tab,setTab]=useState("overview");
+  const [query,setQuery]=useState(""),[filter,setFilter]=useState("all"),[selection,setSelection]=useState(()=>initial??(window.matchMedia("(min-width: 761px)").matches?data.students.find(student=>student.active)?.id??null:null)),[tab,setTab]=useState("overview");
   const [detail,setDetail]=useState<StudyDetail>(),[error,setError]=useState(""),[retry,setRetry]=useState(0);
   const student=data.students.find(x=>x.id===selection);
   const now = useClock();
@@ -29,7 +29,7 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
   const activity=data.summaries.find(x=>x.id===id)?.lastActivity;
   return <div className={s.grid+" "+s.split+" "+(student?s.studentSelected:"")}>
     <div className={s.studentPicker}><Card title="Список учеников" className={s.rosterCard}>
-      <div className={s.actions}><Link className={s.primary} href="/teacher/students">Пригласить ученика</Link></div>
+      <div className={s.actions}><Link prefetch={false} className={s.primary} href="/teacher/students">Пригласить ученика</Link></div>
       <label>Поиск<input value={query} onChange={e=>setQuery(e.target.value)}/></label>
       <div className={s.actions}>{[["all","Все"],["active","Активные"],["archived","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{name}</button>)}</div>
       {visible.length?<ul className={s.roster}>{visible.map(x=><li key={x.id}><button type="button" aria-pressed={x.id===id} onClick={()=>{setError("");setSelection(x.id);setTab("overview");}}><Avatar name={x.name}/><span><strong>{x.name}</strong><small><i data-active={x.active||undefined}/>{x.active?"Активен":"Архив"}</small></span><span aria-hidden="true">›</span></button></li>)}</ul>:<p className={s.quiet}>Ученики не найдены.</p>}
@@ -37,8 +37,8 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
     <Card title={student?.name??"Карточка ученика"} className={s.studentProfile}>
       {!student?<div className={s.chartEmpty}><Avatar name="Ученик" large/><p>Выберите ученика, чтобы открыть его карточку.</p></div>:<>
         <button className={s.button+" "+s.studentBack} onClick={()=>setSelection(null)}>К списку</button>
-        <div className={s.studentSummary}><Avatar name={student.name} large/><div><strong>{student.active?"Активен":"В архиве"}</strong><p className={s.quiet}>{activity?"Последняя практика "+dateTime(Date.parse(activity)):"Практика пока не зафиксирована"}</p></div><Link className={s.button} href={"?view=schedule&new=1&student="+encodeURIComponent(student.id)}>Создать занятие</Link></div>
-        <div className={s.segmented}>{[["overview","Обзор"],["lessons","Занятия"],["work","Задания"],["notes","Заметки"]].map(([value,name])=><button className={s.button} key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}<Link className={s.button} href={"?view=royale&student="+encodeURIComponent(student.id)}>Physics Royale</Link></div>
+        <div className={s.studentSummary}><Avatar name={student.name} large/><div><strong>{student.active?"Активен":"В архиве"}</strong><p className={s.quiet}>{activity?"Последняя практика "+dateTime(Date.parse(activity)):"Практика пока не зафиксирована"}</p></div><Link prefetch={false} className={s.button} href={"?view=schedule&new=1&student="+encodeURIComponent(student.id)}>Создать занятие</Link></div>
+        <div className={s.segmented}>{[["overview","Обзор"],["lessons","Занятия"],["work","Задания"],["notes","Заметки"]].map(([value,name])=><button className={s.button} key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}<Link prefetch={false} className={s.button} href={"?view=royale&student="+encodeURIComponent(student.id)}>Physics Royale</Link></div>
         {tab==="overview"&&<section className={s.stack}>
           {student.active&&!activeDetail&&!error&&<p role="status">Загружаем показатели…</p>}
           {error&&<p className={s.error} role="alert">{error} <button className={s.button} onClick={()=>{setError("");setRetry(x=>x+1);}}>Повторить</button></p>}
@@ -49,7 +49,7 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
               <Metric title="Стоимость урока" value={student.rate?money(student.rate):"—"}/>
             </div>
             <div className={s.profileChart}><div><h3>Динамика точности</h3><Trend points={groupPoints(activeDetail.summary.attempts.map(row=>({date:Date.parse(row.submittedAt),good:Number(row.correct),total:1})))}/></div><Ring value={activeDetail.summary.accuracy} label="точность"/></div>
-            <div className={s.actions}><Link className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link></div>
+            <div className={s.actions}><Link prefetch={false} className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link></div>
             <h3>Пробные экзамены</h3>
             {activeDetail.fullExams.length?<ul className={s.list}>{activeDetail.fullExams.slice(-5).reverse().map((row,i)=><li key={i}>{row.status==="reviewed"?`${row.testScore??"—"} баллов`:"На проверке"}</li>)}</ul>:<p>Пробники пока не добавлены.</p>}
             <h3>Темы по проверенным решениям</h3>

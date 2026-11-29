@@ -20,7 +20,7 @@ export function Trend({points,unit="%"}:{points: [string,number][];unit?:string}
   const line=plot.map(p=>p.x+","+p.y).join(" ");
   return <figure className={s.chartFigure} aria-label="График значений по датам">
     <div className={s.chartValue} aria-live="polite"><strong>{values.format(selected.value)} {unit}</strong><span>{selected.label}</span></div>
-    <svg viewBox="0 0 510 175" className={s.chart} aria-hidden="true" onPointerMove={event=>{
+    <svg viewBox="0 0 510 175" preserveAspectRatio="none" className={s.chart} aria-hidden="true" onPointerMove={event=>{
       const bounds=event.currentTarget.getBoundingClientRect();
       const position=(event.clientX-bounds.left)*510/bounds.width;
       setPicked(Math.max(0,Math.min(plot.length-1,Math.round((position-left)*(plot.length-1)/(right-left)))));

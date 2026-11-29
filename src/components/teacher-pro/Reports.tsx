@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { User } from "firebase/auth";
 import { leagueProgress, leagues } from "@/lib/royale/leagues";
@@ -74,10 +74,12 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
   const topics=game?Object.entries(royale?.topics??{}).map(([topic,x])=>({topic,attemptsCount:x.attempts,accuracy:x.attempts?x.correct*100/x.attempts:null})):study?.topics??[];
   const weakest=topics.filter(x=>x.attemptsCount>0&&x.accuracy!==null).sort((a,b)=>a.accuracy!-b.accuracy!);
   const league=royale?leagueProgress(royale.trophies):null;
+  const errorTopics=new Map<string,number>();
+  for(const row of groupRows.filter(row=>!row.correct))for(const topic of row.topics)errorTopics.set(topic,(errorTopics.get(topic)??0)+1);
   const gameTopics=weakest.slice(0,8).map(x=>({topic:x.topic,accuracy:Math.round(x.accuracy!),attemptsCount:x.attemptsCount}));
   return <>
     {game&&<section className={s.royaleBanner}><div><p className={s.heroLabel}>Physics Royale</p><h2>Учебный прогресс в игре</h2><p>Точность решений, история матчей и задачи для повторения.</p>
-      {league&&<div className={s.leagueBadge}><Image src={`/royale/cinematic/league-${league.index}.webp`} alt="" width={46} height={46}/><span>{league.current.name}<small>{royale?.trophies} кубков · {royale?.xp} опыта</small></span></div>}
+      {league&&<div className={s.leagueBadge}><Image src={`/royale/cinematic/league-${league.index}.webp`} alt="" width={46} height={46}/><span>{league.current.name}<small><Image src="/royale/trophy.svg" alt="" width={14} height={14}/> {royale?.trophies} кубков · {royale?.xp} опыта</small></span></div>}
     </div><Image src="/royale/kingdom/citadel-poster.webp" alt="" fill sizes="(max-width: 760px) 100vw, 70vw" /></section>}
     <Card className={s.filtersCard} title={game?"Physics Royale · аналитика":"Аналитика подготовки"}><div className={s.actions}>
       <label>Ученик<select value={student} onChange={e=>{setStudy(undefined);setRoyale(undefined);setError("");setLoading(Boolean(e.target.value));setStudent(e.target.value);}}><option value="">{game?"Выберите ученика":"Все активные ученики"}</option>{data.students.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
@@ -99,11 +101,13 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
           <Card title="Уровни подготовки · за год"><div className={s.ringLayout}><Ring value={group.length?100*group.filter(x=>x.mastery==="stable").length/group.length:null} label="устойчивые знания"/><Bars rows={[["stable","Устойчивые"],["developing","В процессе"],["needs-practice","Нужно повторение"],["insufficient","Мало данных"]].map(([id,label])=>({label,value:group.filter(x=>x.mastery===id).length}))}/></div><p className={s.quiet}>Уровень учитывает первые ответы. Для оценки нужно не менее 10 разных задач.</p></Card>
           <Card title="Карта знаний"><KnowledgeMap topics={groupTopics}/></Card>
           <Card title="Номера ЕГЭ"><Bars maximum={100} unit="%" rows={[...new Set(groupRows.map(r=>r.number).filter(n=>n!==null))].sort((a,b)=>a-b).slice(0,12).map(number=>{const rows=groupRows.filter(row=>row.number===number);return {label:"№ "+number,value:Math.round(100*rows.filter(r=>r.correct).length/rows.length)};})}/></Card>
-          <Card title="Рекомендации" className={s.reportWide}>{groupTopics.length?<p>Начните с темы «{groupTopics[0].topic}» и дайте по ней короткую проверочную работу. Средняя точность {groupTopics[0].accuracy}%, ответов {groupTopics[0].attemptsCount}.</p>:<p>Добавьте практику, чтобы появились рекомендации.</p>}</Card>
+          <Card title="Частые ошибки"><Bars rows={[...errorTopics].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([label,value])=>({label,value}))}/></Card>
+          <Card title="Рекомендации">{groupTopics.length?<p>Начните с темы «{groupTopics[0].topic}» и дайте по ней короткую проверочную работу. Средняя точность {groupTopics[0].accuracy}%, ответов {groupTopics[0].attemptsCount}.</p>:<p>Добавьте практику, чтобы появились рекомендации.</p>}</Card>
         </div>
       </>}
     </>}
     {game&&!student&&<ChartEmpty>Выберите ученика, чтобы открыть игровую статистику.</ChartEmpty>}
+
     {(loading||student&&!study&&!royale&&!error)&&<p role="status">Загружаем статистику…</p>}
     {error&&<p role="alert" className={s.error}>{error} <button className={s.button} onClick={()=>{setError("");setRevision(n=>n+1);}}>Повторить</button></p>}
     {(study||royale)&&<>
@@ -122,7 +126,43 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
         <Card title={game?"История матчей":"Номера ЕГЭ · за всё время"}><ul className={s.list}>{game?matches.slice().reverse().map(x=><li key={x.id}>{dateTime(x.at)} · {x.correct}/{x.attempts} верно</li>):study?.numbers.filter(x=>x.attemptsCount>0).map(x=><li key={x.number}>№ {x.number} · {Math.round(x.accuracy??0)}% из {x.attemptsCount}</li>)}</ul></Card>
       </div>
     </>}
+    {game&&<LeagueDistribution user={user} students={data.students}/>}
   </>;
+}
+function LeagueDistribution({user,students}:{user:User;students:Workspace["students"]}) {
+  const active=students.filter(student=>student.active);
+  const lastRequest=useRef<AbortController|null>(null);
+  const [counts,setCounts]=useState<number[]>();
+  const [message,setMessage]=useState("");
+  const [loading,setLoading]=useState(false);
+  useEffect(()=>()=>lastRequest.current?.abort(),[]);
+  const run=async()=>{
+    const controller=new AbortController();
+    lastRequest.current?.abort();
+    lastRequest.current=controller;
+    setLoading(true);
+    setCounts(undefined);
+    setMessage("");
+    const result=leagues.map(()=>0);
+    let missing=0;
+    for(let start=0;start<active.length;start+=6){
+      if(controller.signal.aborted)return;
+      const batch=await Promise.allSettled(active.slice(start,start+6).map(student=>request<{profile:RoyaleProfile}>(user,"/api/royale?student="+encodeURIComponent(student.id),undefined,controller.signal)));
+      for(const item of batch){
+        if(item.status==="fulfilled")result[leagueProgress(item.value.profile.trophies).index]++;
+        else missing++;
+      }
+    }
+    if(controller.signal.aborted)return;
+    setLoading(false);
+    if(missing){setMessage("Не удалось загрузить данные всех учеников. Повторите запрос.");return;}
+    setCounts(result);
+  };
+  return <Card title="Распределение по лигам" className={s.distributionCard}
+    action={<button className={s.button} disabled={loading||!active.length} onClick={()=>void run()}>{loading?"Загружаем…":counts?"Обновить":"Показать распределение"}</button>}>
+    {counts?<Bars rows={leagues.map((league,i)=>({label:league.name,value:counts[i]}))}/>:<p className={s.quiet}>Текущие лиги активных учеников{active.length?" · "+active.length:""}.</p>}
+    {message&&<p role="alert" className={s.error}>{message}</p>}
+  </Card>;
 }
 export function Finances({data,save,range}:{data:Workspace;save:Save;range:(from:number,to:number)=>void}) {
   const [month,setMonth]=useState(() => localDay(Date.now()).slice(0,7)),[error,setError]=useState(""),[draft,setDraft]=useState<{month:string;value:string}>();
@@ -144,6 +184,7 @@ export function Finances({data,save,range}:{data:Workspace;save:Save;range:(from
     <div className={s.grid+" "+s.metrics}><Metric title="Получено за месяц" icon="progress" value={money(received)}/><Metric title="Долг за уроки месяца" icon="tasks" value={money(outstanding)}/><Metric title="План по расписанию" icon="calendar" value={money(expected)}/><Metric title="Средняя стоимость урока" icon="lab" value={held.length?money(Math.round(held.reduce((sum,x)=>sum+x.rate,0)/held.length)):"—"}/></div>
     <div className={s.grid+" "+s.financeGrid}><Card title="Поступления по дням"><Trend points={[...days]} unit="₽"/></Card><Card title="Цель на месяц"><div className={s.ringLayout}><Ring value={savedTarget>0?100*received/savedTarget:null} label="от цели" tone="green"/><div><p className={s.kicker}>Запланировано</p><strong className={s.bigValue}>{savedTarget?money(savedTarget):"План не задан"}</strong><p>{savedTarget>0?money(Math.max(0,savedTarget-received))+" до цели":"Укажите сумму на месяц."}</p></div></div><form className={s.actions} onSubmit={async e=>{e.preventDefault();const amount=target?parseMoney(target):0;if(amount===null){setError("Укажите цель в рублях.");return;}setError("");await save({action:"target",month,amount});}}><label>План, ₽<input value={target} inputMode="decimal" onChange={e=>setDraft({month,value:e.target.value})}/></label><button className={s.button}>Сохранить цель</button></form></Card><Card title="Структура поступлений"><Bars rows={[{label:"Получено",value:received/100},{label:"Ожидается",value:expected/100},{label:"Долг",value:outstanding/100}]} unit=" ₽"/></Card></div>
     <Card title="Тарифы и план"><p>Проведено уроков <strong>{held.length}</strong></p><p>Запланировано уроков <strong>{lessons.filter(x=>x.status==="planned").length}</strong></p><Link className={s.inlineLink} href="?view=students">Открыть тарифы учеников ↗</Link></Card>
+    {payments.length>0&&<details className={s.paymentHistory}><summary>История поступлений · {payments.length}</summary><ul className={s.list}>{[...payments].reverse().map(payment=><li key={payment.id+payment.at}><span>{dateTime(payment.at)} · {payment.topic}</span> <strong>{money(payment.amount)}</strong></li>)}</ul></details>}
     <Card title="Уроки и оплаты">{!lessons.length?<p>За этот месяц нет уроков.</p>:<div className={s.table+" "+s.financeTable}><table><thead><tr><th>Урок</th><th>Статус</th><th>Стоимость</th><th>Оплачено</th><th>Подтверждение</th></tr></thead><tbody>{lessons.map(x=><tr key={x.id}>
       <td>{x.topic}<br/><small>{dateTime(x.start)}</small></td><td data-label="Статус"><span className={s.lessonState} data-state={x.status}>{lessonLabels[x.status]}</span></td><td data-label="Стоимость">{money(x.rate)}</td><td data-label="Оплачено">{money(paid(x))}</td>
       <td>{x.status==="held"&&paid(x)<x.rate&&<form className={s.actions} onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const amount=parseMoney(String(new FormData(form).get("amount")));if(!amount){setError("Укажите сумму в рублях.");return;}setError("");const operation=form.dataset.operation??=crypto.randomUUID();if(await save({action:"payment",id:x.id,operation,amount})){delete form.dataset.operation;form.reset();}}}><input required name="amount" inputMode="decimal" aria-label={"Оплата за "+x.topic}/><button className={s.button}>Записать оплату</button></form>}</td>
