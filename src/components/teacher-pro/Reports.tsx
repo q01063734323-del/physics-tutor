@@ -8,7 +8,7 @@ import { leagueProgress, leagues } from "@/lib/royale/leagues";
 import type { RoyaleProfile } from "@/lib/royale/progress";
 import { lessonLabels, money, paid, parseMoney, type Workspace, type ClassAnalytics } from "@/lib/teacher-pro/model";
 import { Card, dateTime, localDay, Metric, request, useClock } from "./shared";
-import { Bars, ChartEmpty, RadialKnowledge, Ring, Trend } from "./Charts";
+import { Bars, ChartEmpty, RadialKnowledge, RevenueRing, Ring, Trend } from "./Charts";
 import type { Save } from "./Schedule";
 import s from "./TeacherPro.module.css";
 
@@ -79,10 +79,10 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
   const gameTopics=weakest.slice(0,8).map(x=>({topic:x.topic,accuracy:Math.round(x.accuracy!),attemptsCount:x.attemptsCount}));
   return <>
     <div className={game?s.royalePage:undefined}>
-    {game&&<section className={s.royaleBanner}><div><p className={s.heroLabel}>Physics Royale</p><h2>Учебный прогресс в игре</h2><p>Точность решений, история матчей и задачи для повторения.</p>
+    {game&&<section className={s.royaleBanner}><div><p className={s.heroLabel}>Physics Royale</p><h1>Учебный прогресс в игре</h1><p>Точность решений, история матчей и задачи для повторения.</p>
       {league&&<div className={s.leagueBadge}><Image src={`/royale/cinematic/league-${league.index}.webp`} alt="" width={46} height={46}/><span>{league.current.name}<small><Image src="/royale/trophy.svg" alt="" width={14} height={14}/> {royale?.trophies} кубков · {royale?.xp} опыта</small></span></div>}
-    </div><Image src="/studio/teacher-pro/royale-panorama.webp" alt="" fill sizes="(max-width: 760px) 100vw, 70vw" /></section>}
-    <Card className={s.filtersCard} title={game?"Physics Royale · аналитика":"Аналитика подготовки"}><div className={s.actions}>
+    </div><Image src="/studio/teacher-pro/royale-panorama.webp" alt="" fill loading="eager" sizes="(max-width: 760px) 100vw, 85vw" /></section>}
+    <Card className={s.filtersCard} title={game?"Игровая статистика":"Аналитика подготовки"}><div className={s.actions}>
       <label>Ученик<select value={student} onChange={e=>{setStudy(undefined);setRoyale(undefined);setError("");setLoading(Boolean(e.target.value));setStudent(e.target.value);}}><option value="">{game?"Выберите ученика":"Все активные ученики"}</option>{data.students.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
       <label>Период<select value={period} onChange={e=>setPeriod(Number(e.target.value))}>{[7,30,90,365].map(n=><option key={n} value={n}>{n} дн.</option>)}</select></label>
       <button className={s.button} disabled={!(student?points:groupPointsByDay).length} onClick={()=>csv(game?"royale.csv":"preparation.csv",[["Дата","Точность, %"],...(student?points:groupPointsByDay)])}>Экспорт CSV</button>
@@ -113,10 +113,10 @@ export function Analytics({user,data,game,build,group,groupError,retryGroup}:{us
     {error&&<p role="alert" className={s.error}>{error} <button className={s.button} onClick={()=>{setError("");setRevision(n=>n+1);}}>Повторить</button></p>}
     {(study||royale)&&<>
       <div className={s.grid+" "+s.metrics}>
-        <Metric icon="lab" title={game?"Матчи за период":"Решения за период"} value={game?matches.length:attempts}/>
+        <Metric icon="lab" art={game?"/royale/cinematic/league-0.webp":undefined} title={game?"Матчи за период":"Решения за период"} value={game?matches.length:attempts}/>
         <Metric icon="tasks" title="Правильные ответы" value={correct}/>
         <Metric icon="progress" title="Точность за период" value={attempts?Math.round(correct*100/attempts)+"%":"—"}/>
-        <Metric icon="calendar" title={game?"Кубки · текущие":"Последний проверенный пробник"} value={game?royale?.trophies:study?.fullExams.filter(x=>x.status==="reviewed"&&typeof x.testScore==="number").sort((a,b)=>(a.completedAt??"").localeCompare(b.completedAt??"")).at(-1)?.testScore??"—"}/>
+        <Metric icon="calendar" art={game?"/royale/trophy.svg":undefined} title={game?"Кубки · текущие":"Последний проверенный пробник"} value={game?royale?.trophies:study?.fullExams.filter(x=>x.status==="reviewed"&&typeof x.testScore==="number").sort((a,b)=>(a.completedAt??"").localeCompare(b.completedAt??"")).at(-1)?.testScore??"—"}/>
       </div>
       <div className={s.grid+" "+(game?s.royaleGrid:s.columns)}>
         <Card title="Динамика точности"><Trend points={points}/>{royale&&<p className={s.quiet}>Текущая лига · {leagueProgress(royale.trophies).current.name} · опыт {royale.xp}. За период ответов: {attempts}.</p>}</Card>
@@ -181,11 +181,22 @@ export function Finances({data,save,range}:{data:Workspace;save:Save;range:(from
   const outstanding=held.reduce((sum,x)=>sum+x.rate-paid(x),0);
   const expected=lessons.filter(x=>x.status==="planned").reduce((sum,x)=>sum+x.rate,0);
   const days=new Map<string,number>();
-  for(const payment of [...payments].sort((a,b)=>a.at-b.at)){const day=localDay(payment.at);days.set(day,(days.get(day)??0)+payment.amount/100);}
+  const revenue=new Map<string,number>();
+  for(const payment of [...payments].sort((a,b)=>a.at-b.at)){
+    const day=localDay(payment.at);
+    const label=payment.topic||"Без темы";
+    days.set(day,(days.get(day)??0)+payment.amount/100);
+    revenue.set(label,(revenue.get(label)??0)+payment.amount);
+  }
+  const revenueRows=[...revenue].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
+  const revenueTop=revenueRows.slice(0,4);
+  if(revenueRows.length>4){
+    revenueTop.push({label:"Остальные темы",value:revenueRows.slice(4).reduce((sum,row)=>sum+row.value,0)});
+  }
   return <>
     <div className={s.actions}><label>Месяц<input type="month" value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value);}}/></label><button className={s.button} onClick={()=>csv("teacher-finances.csv",[["Дата урока","Тема","Статус","Стоимость, ₽","Оплачено, ₽"],...lessons.map(x=>[dateTime(x.start),x.topic,lessonLabels[x.status],x.rate/100,paid(x)/100]),[],["Дата поступления","Урок","Сумма, ₽"],...payments.map(x=>[dateTime(x.at),x.topic,x.amount/100])])}>Экспорт CSV</button><Link className={s.button} href="?view=students">Тарифы учеников</Link></div>
     <div className={s.grid+" "+s.metrics}><Metric title="Получено за месяц" icon="progress" value={money(received)}/><Metric title="Долг за уроки месяца" icon="tasks" value={money(outstanding)}/><Metric title="План по расписанию" icon="calendar" value={money(expected)}/><Metric title="Средняя стоимость урока" icon="lab" value={held.length?money(Math.round(held.reduce((sum,x)=>sum+x.rate,0)/held.length)):"—"}/></div>
-    <div className={s.grid+" "+s.financeGrid}><Card title="Поступления по дням"><Trend points={[...days]} unit="₽"/></Card><Card title="Цель на месяц"><div className={s.ringLayout}><Ring value={savedTarget>0?100*received/savedTarget:null} label="от цели" tone="green"/><div><p className={s.kicker}>Запланировано</p><strong className={s.bigValue}>{savedTarget?money(savedTarget):"План не задан"}</strong><p>{savedTarget>0?money(Math.max(0,savedTarget-received))+" до цели":"Укажите сумму на месяц."}</p></div></div><form className={s.actions} onSubmit={async e=>{e.preventDefault();const amount=target?parseMoney(target):0;if(amount===null){setError("Укажите цель в рублях.");return;}setError("");await save({action:"target",month,amount});}}><label>План, ₽<input value={target} inputMode="decimal" onChange={e=>setDraft({month,value:e.target.value})}/></label><button className={s.button}>Сохранить цель</button></form></Card><Card title="Структура поступлений"><Bars rows={[{label:"Получено",value:received/100},{label:"Ожидается",value:expected/100},{label:"Долг",value:outstanding/100}]} unit=" ₽"/></Card></div>
+    <div className={s.grid+" "+s.financeGrid}><Card title="Поступления по дням"><Trend points={[...days]} unit="₽"/></Card><Card title="Цель на месяц"><div className={s.ringLayout}><Ring value={savedTarget>0?100*received/savedTarget:null} label="от цели" tone="green"/><div><p className={s.kicker}>Запланировано</p><strong className={s.bigValue}>{savedTarget?money(savedTarget):"План не задан"}</strong><p>{savedTarget>0?money(Math.max(0,savedTarget-received))+" до цели":"Укажите сумму на месяц."}</p></div></div><form className={s.actions} onSubmit={async e=>{e.preventDefault();const amount=target?parseMoney(target):0;if(amount===null){setError("Укажите цель в рублях.");return;}setError("");await save({action:"target",month,amount});}}><label>План, ₽<input value={target} inputMode="decimal" onChange={e=>setDraft({month,value:e.target.value})}/></label><button className={s.button}>Сохранить цель</button></form></Card><Card title="Структура поступлений"><RevenueRing rows={revenueTop} total={received}/></Card></div>
     <Card title="Тарифы и план" className={s.financePlan} action={<Link className={s.inlineLink} href="?view=students">Открыть тарифы учеников ↗</Link>}><div className={s.calendarStats}><div><strong>{held.length}</strong><small>Проведено занятий</small></div><div><strong>{lessons.length-held.length-lessons.filter(x=>x.status==="cancelled").length}</strong><small>Запланировано занятий</small></div></div></Card>
     {payments.length>0&&<details className={s.paymentHistory}><summary>История поступлений · {payments.length}</summary><ul className={s.list}>{[...payments].reverse().map(payment=><li key={payment.id+payment.at}><span>{dateTime(payment.at)} · {payment.topic}</span> <strong>{money(payment.amount)}</strong></li>)}</ul></details>}
     <Card title="Уроки и оплаты">{!lessons.length?<p>За этот месяц нет уроков.</p>:<div className={s.table+" "+s.financeTable}><table><thead><tr><th>Урок</th><th>Статус</th><th>Стоимость</th><th>Оплачено</th><th>Подтверждение</th></tr></thead><tbody>{lessons.map(x=><tr key={x.id}>

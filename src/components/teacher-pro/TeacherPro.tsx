@@ -41,6 +41,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
   const today = data.lessons.filter(lesson => localDay(lesson.start) === localDay(now) && lesson.status !== "cancelled");
   const attempts = (group??[]).flatMap(x=>x.attempts).filter(x=>Date.parse(x.submittedAt)>=now-30*86_400_000);
   const nextStudent = next[0]?.studentId;
+  const [briefOpen,setBriefOpen]=useState(false);
   return <>
     <div className={s.grid+" "+s.heroGrid}>
       <section className={s.hero}><div className={s.heroCopy}><h1>Панель <strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link prefetch={false} className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link prefetch={false} className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={520} unoptimized loading="eager" /></section>
@@ -65,7 +66,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
       </Card>
     </div>
     <div className={s.prepRow}>
-      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<details className={s.lessonBrief}><summary>Посмотреть результаты и план занятия</summary><LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/></details>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<details className={s.lessonBrief} onToggle={event=>setBriefOpen(event.currentTarget.open)}><summary>Посмотреть результаты и план занятия</summary>{briefOpen&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}</details>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
     </div>
   </>;
 }
@@ -136,7 +137,7 @@ function TeacherSession({ user }: { user: User }) {
     <div className={s.topbar}><p className={s.crumb}><Link prefetch={false} href={pathname}>Physics Studio</Link><span aria-hidden="true"> / </span>{view==="overview"?"Teacher Pro":title}</p>
       <div className={s.topActions}><Link prefetch={false} href="/classroom" className={s.topIcon} aria-label="Виртуальный класс"><PhysicsIcon name="video" size={20}/></Link><Link prefetch={false} href="?view=homework" className={s.topIcon} aria-label="Домашние задания"><PhysicsIcon name="tasks" size={20}/></Link><Link prefetch={false} href="/teacher" aria-label="Кабинет преподавателя"><Avatar name={user.displayName??"Преподаватель"}/></Link></div>
     </div>
-    {view!=="overview"&&<header className={s.heading} data-view={view}><div><h1>{title}</h1><p>{viewDetails[view]}</p></div>{view==="finances"&&<Image src="/studio/teacher-pro/finance.svg" alt="" width={267} height={125}/>}</header>}
+    {view!=="overview"&&view!=="materials"&&view!=="royale"&&<header className={s.heading} data-view={view}><div><h1>{title}</h1><p>{viewDetails[view]}</p></div>{view==="finances"&&<Image src="/studio/teacher-pro/finance.svg" alt="" width={267} height={125}/>}</header>}
     {error&&<p className={s.error} role="alert">{error} <button className={s.button} onClick={()=>{setError("");refresh();}}>Повторить загрузку</button></p>}
     {status&&<p className={s.status} role="status">{status}</p>}
     {busy&&<p role="status">Сохраняем…</p>}

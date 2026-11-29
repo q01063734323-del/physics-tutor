@@ -431,3 +431,48 @@
   .royaleBanner{min-height:150px}
   .royaleBanner:after{background:linear-gradient(90deg,#0b183cf9,#102049cf 63%,#19265343)}
 }
+
+.studentLearning{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px}
+.studentLearning>section{border:1px solid #dce9fb;border-radius:12px;background:#f8fbff;padding:12px}
+.studentLearning h3{margin:0 0 7px}
+.studentLearning h3:not(:first-child){margin-top:13px}
+.studentLearning .list{margin-block:7px 0}
+.chartValue time{color:#2c5483;font-variant-numeric:tabular-nums;border-radius:5px;background:#eaf3ff;padding:3px 7px}
+.chart polyline{stroke-linecap:round;stroke-linejoin:round}
+.chart circle[data-active=true]{fill:#2275f1;stroke:#f6fbff;stroke-width:2}
+.calendarToolbar{align-items:center}
+.calendarLegend i[data-cancelled]{background:#c16d83}
+.scheduleCard .cardHeader{align-items:center}
+.revenueRing{display:grid;grid-template-columns:minmax(62px,.6fr) minmax(0,1.4fr);gap:10px;align-items:center}
+.revenueRing svg{width:100%;max-width:110px;justify-self:center}
+.revenueRing circle{fill:none;stroke-width:12}
+.revenueSegment,.revenueRing li{--series-color:#287cf0}
+.revenueSegment:nth-child(3),.revenueRing li:nth-child(2){--series-color:#6bb8fd}
+.revenueSegment:nth-child(4),.revenueRing li:nth-child(3){--series-color:#3f66b3}
+.revenueSegment:nth-child(5),.revenueRing li:nth-child(4){--series-color:#8074d8}
+.revenueSegment:nth-child(6),.revenueRing li:nth-child(5){--series-color:#34a38f}
+.revenueSegment{stroke:var(--series-color)}
+.revenueRing ul{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+.revenueRing li{position:relative;display:grid;min-width:0;padding-left:12px;color:#365b87;font-size:.74rem}
+.revenueRing li::before{content:"";position:absolute;top:.29em;left:0;width:7px;height:7px;border-radius:50%;background:var(--series-color)}
+.revenueRing li span{overflow-wrap:anywhere}
+.revenueRing li strong{font-variant-numeric:tabular-nums;color:#142e59}
+.royaleBanner h1{font-family:var(--font-display),sans-serif;font-size:clamp(1.62rem,3vw,2.85rem);font-weight:850;letter-spacing:-.05em;line-height:1.07;color:#ffebbe;text-shadow:0 2px 9px #0b1437;margin:1px 0 8px}
+.royaleBanner .leagueBadge,.royaleBanner .leagueBadge small{color:#f7e3bd}
+.royaleBanner .leagueBadge>img{width:42px;height:auto;filter:drop-shadow(0 2px 4px #061127)}
+.royalePage .metricIcon img{width:min(74%,28px);height:auto}
+.royalePage .filtersCard{padding-block:11px}
+.royalePage .filtersCard .cardHeader{margin-bottom:6px}
+.royalePage .royaleAction>.primary:not(:disabled){background:linear-gradient(110deg,#ffe193,#ffbd4f);color:#42270c;border:1px solid #f6c264;box-shadow:0 4px 10px #9b6b2229}
+.royalePage .royaleAction>.primary:hover:not(:disabled){background:linear-gradient(110deg,#ffebaf,#ffc661)}
+@media(min-width:1250px){
+  .reportGrid .reportWide{grid-column:auto}
+  .reportGrid{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr) minmax(0,1.05fr)}
+}
+@media(max-width:900px){
+  .studentLearning{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .royaleBanner h1,.royaleBanner p:not(.heroLabel){max-width:94%}
+  .chartValue time{padding:2px 5px}
+}

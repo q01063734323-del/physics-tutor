@@ -42,10 +42,10 @@ export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:
   const held=sorted.filter(x=>x.status==="held").length;
   return <>
     <div className={s.grid+" "+s.scheduleGrid}>
-      <Card title="Календарь занятий" className={s.scheduleCard}>
-        <div className={s.calendarToolbar}><div className={s.segmented}>{[["day","День"],["week","Неделя"],["month","Месяц"]].map(([value,label])=><button key={value} className={s.button} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}</div><button className={s.primary} onClick={()=>open(null)}>Добавить занятие</button></div>
-        <div className={s.actions}><button className={s.button} onClick={()=>shift(-1)} aria-label="Предыдущий период">‹</button><input aria-label="Дата календаря" type="date" value={localDay(cursor)} onChange={e=>{if(e.target.value)setCursor(new Date(e.target.value+"T00:00").getTime());}} style={{width:"auto"}}/><button className={s.button} onClick={()=>shift(1)} aria-label="Следующий период">›</button><button className={s.button} onClick={()=>setCursor(startOfDay(Date.now()))}>Сегодня</button></div>
-        <div className={s.calendarMeta}><span><i/>{Intl.DateTimeFormat().resolvedOptions().timeZone} · сейчас <strong>{clock(now)}</strong></span><span className={s.calendarLegend}>Запланировано <i data-held/> Проведено</span></div>
+      <Card title="Календарь занятий" className={s.scheduleCard} action={<button className={s.primary} onClick={()=>open(null)}>Добавить занятие</button>}>
+        <div className={s.calendarToolbar}><div className={s.segmented}>{[["day","День"],["week","Неделя"],["month","Месяц"]].map(([value,label])=><button key={value} className={s.button} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}</div>
+        <div className={s.actions}><button className={s.button} onClick={()=>shift(-1)} aria-label="Предыдущий период">‹</button><input aria-label="Дата календаря" type="date" value={localDay(cursor)} onChange={e=>{if(e.target.value)setCursor(new Date(e.target.value+"T00:00").getTime());}} style={{width:"auto"}}/><button className={s.button} onClick={()=>shift(1)} aria-label="Следующий период">›</button><button className={s.button} onClick={()=>setCursor(startOfDay(Date.now()))}>Сегодня</button></div></div>
+        <div className={s.calendarMeta}><span><i/>{Intl.DateTimeFormat().resolvedOptions().timeZone} · сейчас <strong>{clock(now)}</strong></span><span className={s.calendarLegend}><i/> Запланировано <i data-held/> Проведено <i data-cancelled/> Отменено</span></div>
         <div className={s.timelineViewport} data-mode={mode}>
         <div className={s.calendar} data-mode={mode} style={{"--days":days===1?1:7} as CSSProperties}>
           {mode!=="month"&&<div className={s.timeColumn} aria-hidden="true"><span>Время</span><div>{hours.map(hour=><time key={hour}>{String(hour).padStart(2,"0")}:00</time>)}</div></div>}

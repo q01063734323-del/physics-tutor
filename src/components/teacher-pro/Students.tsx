@@ -49,13 +49,18 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
               <Metric title="Стоимость урока" value={student.rate?money(student.rate):"—"}/>
             </div>
             <div className={s.profileChart}><div><h3>Динамика точности</h3><Trend points={groupPoints(activeDetail.summary.attempts.map(row=>({date:Date.parse(row.submittedAt),good:Number(row.correct),total:1})))}/></div><Ring value={activeDetail.summary.accuracy} label="точность"/></div>
-            <div className={s.actions}><Link prefetch={false} className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link></div>
-            <h3>Пробные экзамены</h3>
-            {activeDetail.fullExams.length?<ul className={s.list}>{activeDetail.fullExams.slice(-5).reverse().map((row,i)=><li key={i}>{row.status==="reviewed"?`${row.testScore??"—"} баллов`:"На проверке"}</li>)}</ul>:<p>Пробники пока не добавлены.</p>}
-            <h3>Темы по проверенным решениям</h3>
-            <KnowledgeMap topics={activeDetail.topics.filter(x=>x.attemptsCount>0&&x.accuracy!==null).map(x=>({topic:x.topic,attemptsCount:x.attemptsCount,accuracy:Math.round(x.accuracy!)})).sort((a,b)=>a.accuracy-b.accuracy)}/>
+            <div className={s.studentLearning}>
+              <section><h3>Темы по проверенным решениям</h3>
+                <KnowledgeMap topics={activeDetail.topics.filter(x=>x.attemptsCount>0&&x.accuracy!==null).map(x=>({topic:x.topic,attemptsCount:x.attemptsCount,accuracy:Math.round(x.accuracy!)})).sort((a,b)=>a.accuracy-b.accuracy)}/>
+              </section>
+              <section><h3>Пробные экзамены</h3>
+                {activeDetail.fullExams.length?<ul className={s.list}>{activeDetail.fullExams.slice(-5).reverse().map((row,i)=><li key={i}>{row.status==="reviewed"?`${row.testScore??"—"} баллов`:"На проверке"}</li>)}</ul>:<p className={s.quiet}>Пробники пока не добавлены.</p>}
+                <Link prefetch={false} className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link>
+                <h3>Ближайшее занятие</h3><LessonList lessons={history.filter(x=>x.start>=now&&x.status==="planned").slice(0,1)} data={data}/>
+              </section>
+            </div>
           </>}
-          <h3>Ближайшее занятие</h3><LessonList lessons={history.filter(x=>x.start>=now&&x.status==="planned").slice(0,1)} data={data}/>
+          {!activeDetail&&<><h3>Ближайшее занятие</h3><LessonList lessons={history.filter(x=>x.start>=now&&x.status==="planned").slice(0,1)} data={data}/></>}
         </section>}
         {tab==="lessons"&&<LessonList lessons={history} data={data}/>}
         {tab==="work"&&<ul className={s.list}>{data.assignments.filter(x=>x.studentId===id||x.studentId===null).map(x=><li key={x.id}>{x.title} {x.due&&" · "+x.due}</li>)}</ul>}

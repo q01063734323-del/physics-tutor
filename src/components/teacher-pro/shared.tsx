@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import type { User } from "firebase/auth";
 import { PhysicsIcon, type PhysicsIconName } from "@/components/PhysicsMark";
@@ -26,9 +27,9 @@ export function Avatar({name,large=false}:{name:string;large?:boolean}) {
   const initials=name.trim().split(/\s+/).slice(0,2).map(part=>part[0]?.toUpperCase()).join("");
   return <span className={large?s.largeAvatar:s.avatar} aria-hidden="true">{initials||"Ф"}</span>;
 }
-export function Metric({ title, value, icon }: { title: string; value: ReactNode; icon?: PhysicsIconName }) {
+export function Metric({ title, value, icon, art }: { title: string; value: ReactNode; icon?: PhysicsIconName; art?: string }) {
   return <div className={s.card+" "+s.metric}>
-    {icon&&<span className={s.metricIcon}><PhysicsIcon name={icon} size={19}/></span>}
+    {(icon||art)&&<span className={s.metricIcon}>{art?<Image src={art} alt="" width={28} height={28}/>:icon&&<PhysicsIcon name={icon} size={19}/>}</span>}
     <span>{title}</span><b>{value}</b>
   </div>;
 }

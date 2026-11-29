@@ -13,28 +13,59 @@ export function ChartEmpty({children}:{children:string}) {
 export function Trend({points,unit="%"}:{points: [string,number][];unit?:string}) {
   const id=useId(), [picked,setPicked]=useState(0);
   if(!points.length)return <ChartEmpty>График появится, когда будут данные за выбранный период.</ChartEmpty>;
-  const max=unit==="%"?100:Math.max(1,Math.ceil(Math.max(...points.map(p=>p[1]))/100)*100);
-  const left=60, right=480, bottom=151, height=132;
-  const plot=points.map(([label,value],i)=>({label,value,x:points.length===1?(left+right)/2:left+i*(right-left)/(points.length-1),y:bottom-value*height/max}));
-  const selected=plot[Math.min(picked,plot.length-1)];
+  const maximum=unit==="%"?100:Math.max(1,Math.ceil(Math.max(...points.map(p=>p[1]))/100)*100);
+  const left=53, right=480, top=20, bottom=151;
+  const times=points.map(([label])=>Date.parse(label));
+  const first=times[0], span=times[times.length-1]-first;
+  const useDates=span>0&&times.every(Number.isFinite);
+  const plot=points.map(([label,value],i)=>({
+    label,
+    value,
+    x:points.length===1?(left+right)/2:left+(right-left)*(useDates?(times[i]-first)/span:i/(points.length-1)),
+    y:bottom-value*(bottom-top)/maximum,
+  }));
+  const index=Math.min(picked,plot.length-1);
+  const selected=plot[index];
   const line=plot.map(p=>p.x+","+p.y).join(" ");
+  const tickLabels=plot.filter((point,i)=>i===0||i===plot.length-1||
+    (i%5===0&&point.x-plot[0].x>65&&plot[plot.length-1].x-point.x>65&&point.x-plot[Math.max(0,i-5)].x>60));
   return <figure className={s.chartFigure} aria-label="График значений по датам">
-    <div className={s.chartValue} aria-live="polite"><strong>{values.format(selected.value)} {unit}</strong><span>{selected.label}</span></div>
+    <div className={s.chartValue} aria-live="polite"><strong>{values.format(selected.value)} {unit}</strong><time>{selected.label}</time></div>
     <svg viewBox="0 0 510 175" preserveAspectRatio="none" className={s.chart} aria-hidden="true" onPointerMove={event=>{
       const bounds=event.currentTarget.getBoundingClientRect();
       const position=(event.clientX-bounds.left)*510/bounds.width;
-      setPicked(Math.max(0,Math.min(plot.length-1,Math.round((position-left)*(plot.length-1)/(right-left)))));
+      const closest=plot.reduce((best,point,i)=>Math.abs(position-point.x)<Math.abs(position-plot[best].x)?i:best,0);
+      setPicked(closest);
     }}>
-      <defs><linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop stopColor="#287ef7" stopOpacity=".3"/><stop offset="1" stopColor="#287ef7" stopOpacity=".025"/></linearGradient></defs>
-      {[1,.75,.5,.25,0].map(v=><g key={v}><line x1={left} x2={right} y1={bottom-v*height} y2={bottom-v*height}/><text x={left-9} y={bottom-v*height+4} textAnchor="end">{values.format(v*max)}</text></g>)}
+      <defs><linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop stopColor="#4b9aff" stopOpacity=".38"/><stop offset="1" stopColor="#4b9aff" stopOpacity=".035"/></linearGradient></defs>
+      {[1,.75,.5,.25,0].map(v=><g key={v}><line x1={left} x2={right} y1={bottom-v*(bottom-top)} y2={bottom-v*(bottom-top)}/><text x={left-8} y={bottom-v*(bottom-top)+4} textAnchor="end">{values.format(v*maximum)}</text></g>)}
+      {tickLabels.map(point=><line key={point.label} x1={point.x} x2={point.x} y1={top} y2={bottom}/>)}
       {plot.length>1&&<polygon points={`${left},${bottom} ${line} ${right},${bottom}`} fill={`url(#${id})`}/>}
-      <line className={s.guide} x1={selected.x} x2={selected.x} y1={19} y2={bottom}/>
+      <line className={s.guide} x1={selected.x} x2={selected.x} y1={top} y2={bottom}/>
       <polyline points={line}/>
-      {plot.filter(p=>plot.length<=32||p===selected).map(p=><circle key={p.label} cx={p.x} cy={p.y} r={p===selected?5:3}/>)}
-      {plot.filter((_,i)=>i===0||i===plot.length-1||plot.length>4&&i===Math.floor(plot.length/2)).map(p=><text key={p.label} x={p.x} y={171} textAnchor="middle">{shortDate(p.label)}</text>)}
+      {plot.filter(p=>plot.length<=32||p===selected).map(p=><circle key={p.label} data-active={p===selected||undefined} cx={p.x} cy={p.y} r={p===selected?5.5:3}/>)}
+      {tickLabels.map(p=><text key={p.label} x={p.x} y={171} textAnchor="middle">{shortDate(p.label)}</text>)}
     </svg>
-    {points.length>1&&<label className={s.chartRange}>Дата графика<input type="range" min={0} max={points.length-1} value={Math.min(picked,points.length-1)} onChange={event=>setPicked(Number(event.target.value))} aria-valuetext={selected.label+" · "+selected.value+" "+unit}/></label>}
+    {points.length>1&&<label className={s.chartRange}>Дата графика<input type="range" min={0} max={points.length-1} value={index} onChange={event=>setPicked(Number(event.target.value))} aria-valuetext={selected.label+" · "+selected.value+" "+unit}/></label>}
   </figure>;
+}
+
+export function RevenueRing({rows,total}:{rows:{label:string;value:number}[];total:number}) {
+  if(!total)return <ChartEmpty>За выбранный месяц поступлений пока нет.</ChartEmpty>;
+  const format=new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:2,minimumFractionDigits:0});
+  const segments=rows.map((row,index)=>{
+    const offset=100*rows.slice(0,index).reduce((sum,item)=>sum+item.value,0)/total;
+    return {...row,offset,portion:100*row.value/total};
+  });
+  return <div className={s.revenueRing}>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle className={s.ringBase} cx="60" cy="60" r="48"/>
+      {segments.map(item=><circle key={item.label} cx="60" cy="60" r="48" pathLength="100"
+        className={s.revenueSegment}
+        strokeDasharray={item.portion+" 100"} strokeDashoffset={-item.offset} transform="rotate(-90 60 60)"/>)}
+    </svg>
+    <ul>{segments.map(item=><li key={item.label}><span>{item.label}</span><strong>{format.format(item.value/100)}</strong></li>)}</ul>
+  </div>;
 }
 
 export function Ring({value,label,tone="blue"}:{value:number|null;label:string;tone?:"blue"|"green"}) {
