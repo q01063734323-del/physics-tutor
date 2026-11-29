@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.TEACHER_PRO_LOCAL_PREVIEW === "1" ? { distDir: ".next/teacher-pro-preview" } : {}),
   outputFileTracingExcludes: { "*": ["./.local/pdf-imports/**", "./tmp/pdfs/**"] },
   async headers() {
     return [
@@ -19,8 +20,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
-        // These stylesheets use native CSS module scoping, not Tailwind directives.
-        condition: { not: { path: /^src\/components\/(?:teacher-pro\/TeacherPro|library\/Library|PhysicsStudio)\.module\.css$/ } },
+        // Tailwind is imported only here. Next must compile .module.css itself
+        // so components receive their scoped class names.
+        condition: { path: /^src\/app\/globals\.css$/ },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
