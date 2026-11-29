@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { User } from "firebase/auth";
-import { parseMoney, type Workspace } from "@/lib/teacher-pro/model";
-import { groupPoints, Trend, type StudyDetail } from "./Reports";
-import { Card, dateTime, LessonList, request, useClock } from "./shared";
+import { money, parseMoney, type Workspace } from "@/lib/teacher-pro/model";
+import { groupPoints, KnowledgeMap, type StudyDetail } from "./Reports";
+import { Avatar, Card, dateTime, LessonList, Metric, request, useClock } from "./shared";
 import type { Save } from "./Schedule";
 import s from "./TeacherPro.module.css";
+import { Ring, Trend } from "./Charts";
 
 export function Students({data,user,save,initial}:{data:Workspace;user:User;save:Save;initial:string|null}) {
   const [query,setQuery]=useState(""),[filter,setFilter]=useState("all"),[selection,setSelection]=useState(initial),[tab,setTab]=useState("overview");
@@ -27,29 +28,32 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
   const activeDetail=detail?.studentId===id?detail:undefined;
   const activity=data.summaries.find(x=>x.id===id)?.lastActivity;
   return <div className={s.grid+" "+s.split+" "+(student?s.studentSelected:"")}>
-    <div className={s.studentPicker}><Card title="Список учеников">
+    <div className={s.studentPicker}><Card title="Список учеников" className={s.rosterCard}>
       <div className={s.actions}><Link className={s.primary} href="/teacher/students">Пригласить ученика</Link></div>
       <label>Поиск<input value={query} onChange={e=>setQuery(e.target.value)}/></label>
       <div className={s.actions}>{[["all","Все"],["active","Активные"],["archived","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{name}</button>)}</div>
-      {visible.length?<ul className={s.list}>{visible.map(x=><li key={x.id}><button className={s.button} aria-pressed={x.id===id} onClick={()=>{setError("");setSelection(x.id);setTab("overview");}}>{x.name}</button></li>)}</ul>:<p className={s.quiet}>Ученики не найдены.</p>}
+      {visible.length?<ul className={s.roster}>{visible.map(x=><li key={x.id}><button type="button" aria-pressed={x.id===id} onClick={()=>{setError("");setSelection(x.id);setTab("overview");}}><Avatar name={x.name}/><span><strong>{x.name}</strong><small><i data-active={x.active||undefined}/>{x.active?"Активен":"Архив"}</small></span><span aria-hidden="true">›</span></button></li>)}</ul>:<p className={s.quiet}>Ученики не найдены.</p>}
     </Card></div>
-    <Card title={student?.name??"Карточка ученика"}>
-      {!student?<p className={s.quiet}>Выберите ученика из списка.</p>:<>
+    <Card title={student?.name??"Карточка ученика"} className={s.studentProfile}>
+      {!student?<div className={s.chartEmpty}><Avatar name="Ученик" large/><p>Выберите ученика, чтобы открыть его карточку.</p></div>:<>
         <button className={s.button+" "+s.studentBack} onClick={()=>setSelection(null)}>К списку</button>
-        <p className={s.quiet}>{student.active?"Активен":"В архиве"} · {activity?"Последняя практика "+dateTime(Date.parse(activity)):"Пока нет даты практики"}</p>
-        <div className={s.actions}>{[["overview","Обзор"],["lessons","Занятия"],["work","Задания"],["notes","Заметки"]].map(([value,name])=><button className={s.button} key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}<Link className={s.button} href={"?view=royale&student="+encodeURIComponent(student.id)}>Physics Royale</Link></div>
+        <div className={s.studentSummary}><Avatar name={student.name} large/><div><strong>{student.active?"Активен":"В архиве"}</strong><p className={s.quiet}>{activity?"Последняя практика "+dateTime(Date.parse(activity)):"Практика пока не зафиксирована"}</p></div><Link className={s.button} href={"?view=schedule&new=1&student="+encodeURIComponent(student.id)}>Создать занятие</Link></div>
+        <div className={s.segmented}>{[["overview","Обзор"],["lessons","Занятия"],["work","Задания"],["notes","Заметки"]].map(([value,name])=><button className={s.button} key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}<Link className={s.button} href={"?view=royale&student="+encodeURIComponent(student.id)}>Physics Royale</Link></div>
         {tab==="overview"&&<section className={s.stack}>
           {student.active&&!activeDetail&&!error&&<p role="status">Загружаем показатели…</p>}
           {error&&<p className={s.error} role="alert">{error} <button className={s.button} onClick={()=>{setError("");setRetry(x=>x+1);}}>Повторить</button></p>}
           {activeDetail&&<>
-            <p>Цель ЕГЭ · {activeDetail.profile?.targetScore??"Не задана"} · точность практики {activeDetail.summary.accuracy===null?"—":Math.round(activeDetail.summary.accuracy)+"%"}</p>
-            <div className={s.actions}><Link className={s.button} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники</Link></div>
-            <h3>Динамика точности</h3>
-            <Trend points={groupPoints(activeDetail.summary.attempts.map(row=>({date:Date.parse(row.submittedAt),good:Number(row.correct),total:1})))}/>
+            <div className={s.studentMetrics}>
+              <Metric title="Цель ЕГЭ" value={activeDetail.profile?.targetScore??"—"}/>
+              <Metric title="Решено задач" value={activeDetail.summary.uniqueSolved}/>
+              <Metric title="Стоимость урока" value={student.rate?money(student.rate):"—"}/>
+            </div>
+            <div className={s.profileChart}><div><h3>Динамика точности</h3><Trend points={groupPoints(activeDetail.summary.attempts.map(row=>({date:Date.parse(row.submittedAt),good:Number(row.correct),total:1})))}/></div><Ring value={activeDetail.summary.accuracy} label="точность"/></div>
+            <div className={s.actions}><Link className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link></div>
             <h3>Пробные экзамены</h3>
             {activeDetail.fullExams.length?<ul className={s.list}>{activeDetail.fullExams.slice(-5).reverse().map((row,i)=><li key={i}>{row.status==="reviewed"?`${row.testScore??"—"} баллов`:"На проверке"}</li>)}</ul>:<p>Пробники пока не добавлены.</p>}
             <h3>Темы по проверенным решениям</h3>
-            {activeDetail.topics.filter(x=>x.attemptsCount>0).length?<ul className={s.list}>{activeDetail.topics.filter(x=>x.attemptsCount>0).sort((a,b)=>(a.accuracy??0)-(b.accuracy??0)).slice(0,6).map(x=><li key={x.topic}>{x.topic} · {Math.round(x.accuracy??0)}% из {x.attemptsCount}</li>)}</ul>:<p>Проверенных решений пока нет.</p>}
+            <KnowledgeMap topics={activeDetail.topics.filter(x=>x.attemptsCount>0&&x.accuracy!==null).map(x=>({topic:x.topic,attemptsCount:x.attemptsCount,accuracy:Math.round(x.accuracy!)})).sort((a,b)=>a.accuracy-b.accuracy)}/>
           </>}
           <h3>Ближайшее занятие</h3><LessonList lessons={history.filter(x=>x.start>=now&&x.status==="planned").slice(0,1)} data={data}/>
         </section>}

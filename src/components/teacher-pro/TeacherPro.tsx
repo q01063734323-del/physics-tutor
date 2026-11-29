@@ -13,14 +13,24 @@ import { type ClassAnalytics, type Workspace } from "@/lib/teacher-pro/model";
 import { Schedule, type Save } from "./Schedule";
 import { Students } from "./Students";
 
-import { Analytics, Finances, groupPoints, KnowledgeMap, topicsFor, Trend, type StudyDetail } from "./Reports";
+import { Analytics, Finances, groupPoints, KnowledgeMap, topicsFor, type StudyDetail } from "./Reports";
 import type { RoyaleProfile } from "@/lib/royale/progress";
 import s from "./TeacherPro.module.css";
-import { Card, LessonList, Metric, localDay, request, useClock } from "./shared";
+import { Trend, Ring } from "./Charts";
+import { Avatar, Card, LessonList, Metric, localDay, request, useClock } from "./shared";
 
 const Homework = dynamic(() => import("./Homework").then(module => module.Homework), { loading: () => <p role="status">Загружаем конструктор…</p> });
 const MaterialsLibrary = dynamic(() => import("@/components/library/MaterialsLibrary").then(module => module.MaterialsLibrary), { loading: () => <p role="status">Загружаем библиотеку…</p> });
 
+const viewDetails: Record<string,string> = {
+  students:"Учёт учеников, учебные результаты и подготовка к занятиям",
+  schedule:"Планирование занятий и запуск виртуального класса",
+  homework:"Собирайте задания из опубликованного банка Physics Studio",
+  analytics:"Динамика подготовки, знания по темам и типичные ошибки",
+  materials:"Учебные документы, презентации и материалы для занятий",
+  royale:"Учебные результаты и разбор ошибок в игровых матчах",
+  finances:"Поступления, тарифы и финансовый план преподавателя",
+};
 const tabs: [string, string, PhysicsIconName][] = [
   ["overview","Teacher Pro","home"],["students","Ученики","people"],["schedule","Расписание","calendar"],["homework","Домашние задания","tasks"],
   ["analytics","Аналитика","progress"],["materials","Материалы","book"],["royale","Physics Royale","lab"],["finances","Финансы","progress"],
@@ -33,8 +43,8 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
   const nextStudent = next[0]?.studentId;
   return <>
     <div className={s.grid+" "+s.heroGrid}>
-      <section className={s.hero}><div><p>{user.displayName || "Teacher Pro"}</p><h1>Панель<br/><strong>преподавателя</strong></h1><p>Ученики, занятия и подготовка к ЕГЭ.</p><div className={s.actions}><Link className={s.primary} href="?view=schedule&new=1">Создать занятие</Link><Link className={s.button} href="/classroom">Виртуальный класс</Link></div></div><Image src="/studio/atom.svg" alt="" width={242} height={242} /></section>
-      <Card title="Ближайшие занятия"><LessonList lessons={next} data={data}/></Card>
+      <section className={s.hero}><div className={s.heroCopy}><p className={s.heroLabel}>Teacher Pro</p><h1>Панель<br/><strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={500} unoptimized loading="eager" /></section>
+      <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data}/></Card>
     </div>
     <div className={s.grid+" "+s.metrics}>
       <Metric title="Активные ученики" icon="people" value={data.students.filter(x=>x.active).length}/>
@@ -44,12 +54,12 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
     </div>
     {groupError&&<p className={s.error} role="alert">{groupError} <button className={s.button} onClick={retryGroup}>Повторить</button></p>}
     {!group&&!groupError&&<p className={s.quiet} role="status">Загружаем учебную статистику…</p>}
-    {group&&<div className={s.grid+" "+s.columns}>
+    {group&&<div className={s.grid+" "+s.dashboardCharts}>
       <Card title="Точность ответов · 30 дней"><Trend points={groupPoints(attempts.map(x=>({date:Date.parse(x.submittedAt),good:Number(x.correct),total:1})))}/></Card>
-      <Card title="Освоение тем · 30 дней"><KnowledgeMap topics={topicsFor(attempts)}/></Card>
+      <Card title="Освоение тем · 30 дней"><div className={s.ringLayout}><Ring value={attempts.length?100*attempts.filter(x=>x.correct).length/attempts.length:null} label="точность"/><KnowledgeMap topics={topicsFor(attempts)}/></div></Card>
     </div>}
     <div className={s.grid+" "+s.columns}>
-      <Card title="Подготовка к занятию">{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+      <Card title="Подготовка к занятию" className={s.prepCard}>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
       <Card title="Задачи преподавателя">
         <ul className={s.list}>{data.work.map(task=><li key={task.id}><label><input type="checkbox" checked={task.done} onChange={e=>void save({action:"work",id:task.id,done:e.target.checked})}/>{task.title}</label></li>)}</ul>
         <form className={s.form} onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const title=new FormData(form).get("title");if(await save({action:"work",id:crypto.randomUUID(),title}))form.reset();}}><label>Новая задача<input name="title" required maxLength={160}/></label><button className={s.button}>Добавить</button></form>
@@ -116,18 +126,22 @@ function TeacherSession({ user }: { user: User }) {
   const changeRange=useCallback((from:number,to:number)=>setRange(current=>current?.from===from&&current.to===to&&current.view===view?current:{from,to,view}),[view]);
   return <div className={s.shell}><aside className={s.side}>
     <StudioLogo/><nav aria-label="Teacher Pro">{tabs.map(([id,label,icon])=><Link key={id} href={pathname+(id==="overview"?"":"?view="+id)} aria-current={view===id?"page":undefined} onClick={()=>{setStatus("");setError("");}}><PhysicsIcon name={icon} size={18}/>{label}</Link>)}</nav>
-    <Link className={s.back} href="/teacher">← Кабинет Physics Studio</Link>
+    <div className={s.sideFoot}><Image className={s.sideArt} src="/studio/atom.svg" alt="" width={160} height={155}/>
+      <Link className={s.profile} href="/teacher"><Avatar name={user.displayName??"Преподаватель"}/><span><strong>{user.displayName??"Преподаватель"}</strong><small>Кабинет Physics Studio</small></span><span aria-hidden="true">↗</span></Link>
+    </div>
   </aside>
   <main className={s.main}>
-    <p className={s.crumb}>Teacher Pro / {view==="overview"?"Панель преподавателя":title}</p>
-    {view!=="overview"&&<header className={s.heading}><h1>{title}</h1></header>}
+    <div className={s.topbar}><p className={s.crumb}><Link href={pathname}>Physics Studio</Link><span aria-hidden="true"> / </span>{view==="overview"?"Teacher Pro":title}</p>
+      <div className={s.topActions}><Link href="/classroom" className={s.topIcon} aria-label="Виртуальный класс"><PhysicsIcon name="video" size={20}/></Link><Link href="?view=homework" className={s.topIcon} aria-label="Домашние задания"><PhysicsIcon name="tasks" size={20}/></Link><Link href="/teacher" aria-label="Кабинет преподавателя"><Avatar name={user.displayName??"Преподаватель"}/></Link></div>
+    </div>
+    {view!=="overview"&&<header className={s.heading} data-view={view}><div><h1>{title}</h1><p>{viewDetails[view]}</p></div>{view==="finances"&&<Image src="/studio/teacher-pro/finance.svg" alt="" width={267} height={125}/>}</header>}
     {error&&<p className={s.error} role="alert">{error} <button className={s.button} onClick={()=>{setError("");refresh();}}>Повторить загрузку</button></p>}
     {status&&<p className={s.status} role="status">{status}</p>}
     {busy&&<p role="status">Сохраняем…</p>}
     {!data&&!error&&<p role="status">Загружаем рабочее пространство…</p>}
     {data&&view==="overview"&&<Dashboard data={data} user={user} save={save} group={group} groupError={groupError} retryGroup={retryGroup}/>}
     {data&&view==="students"&&<Students data={data} user={user} save={save} initial={params.get("student")}/>}
-    {data&&view==="schedule"&&<Schedule data={data} user={user} save={save} range={changeRange} openCreate={params.get("new")==="1"} />}
+    {data&&view==="schedule"&&<Schedule data={data} user={user} save={save} range={changeRange} initialStudent={params.get("student")} openCreate={params.get("new")==="1"} />}
     {data&&view==="homework"&&<Homework data={data} user={user} refresh={refresh} prefill={params.get("tasks")}/>}
     {data&&view==="materials"&&<Materials user={user}/>}
     {data&&(view==="analytics"||view==="royale")&&<Analytics key={view+"-"+(params.get("student")??"")} group={group} groupError={groupError} retryGroup={retryGroup} user={user} data={data} game={view==="royale"} build={ids=>router.push("?view=homework&tasks="+encodeURIComponent(ids.join(",")))}/>}

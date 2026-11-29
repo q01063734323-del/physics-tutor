@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "firebase/auth";
 import { lessonLabels, money, parseMoney, type Lesson, type Workspace } from "@/lib/teacher-pro/model";
@@ -13,7 +15,7 @@ const addDays = (time: number, count: number) => {
 const startOfDay=(time:number)=>new Date(localDay(time)+"T00:00").getTime();
 const clock=(time:number)=>new Date(time).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"});
 
-export function Schedule({data,user,save,range,openCreate}:{data:Workspace;user:User;save:Save;range:(from:number,to:number)=>void;openCreate:boolean}) {
+export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:Workspace;user:User;save:Save;range:(from:number,to:number)=>void;openCreate:boolean;initialStudent?:string|null}) {
   const now = useClock();
   const [cursor,setCursor]=useState(() => startOfDay(Date.now())),[mode,setMode]=useState("week"),[edit,setEdit]=useState<Lesson|null|undefined>(openCreate?null:undefined);
   const [error,setError]=useState(""),[busy,setBusy]=useState(false);
@@ -31,23 +33,24 @@ export function Schedule({data,user,save,range,openCreate}:{data:Workspace;user:
   const byStudent=new Map(data.students.map(x=>[x.id,x]));
   const sorted=data.lessons.filter(x=>x.start>=begin&&x.start<addDays(begin,days));
   return <>
-    <div className={s.grid+" "+s.heroGrid}>
-      <Card title="Календарь занятий">
-        <div className={s.actions}>{[["day","День"],["week","Неделя"],["month","Месяц"]].map(([value,label])=><button key={value} className={s.button} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}<button className={s.primary} onClick={()=>open(null)}>Добавить занятие</button></div>
+    <div className={s.grid+" "+s.scheduleGrid}>
+      <Card title="Календарь занятий" className={s.scheduleCard}>
+        <div className={s.calendarToolbar}><div className={s.segmented}>{[["day","День"],["week","Неделя"],["month","Месяц"]].map(([value,label])=><button key={value} className={s.button} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}</div><button className={s.primary} onClick={()=>open(null)}>Добавить занятие</button></div>
         <div className={s.actions}><button className={s.button} onClick={()=>shift(-1)} aria-label="Предыдущий период">‹</button><input aria-label="Дата календаря" type="date" value={localDay(cursor)} onChange={e=>{if(e.target.value)setCursor(new Date(e.target.value+"T00:00").getTime());}} style={{width:"auto"}}/><button className={s.button} onClick={()=>shift(1)} aria-label="Следующий период">›</button><button className={s.button} onClick={()=>setCursor(startOfDay(Date.now()))}>Сегодня</button></div>
-        <p className={s.quiet}>{Intl.DateTimeFormat().resolvedOptions().timeZone} · сейчас {clock(now)}</p>
-        <div className={s.calendar} style={{"--days":days===1?1:7} as CSSProperties}>
+        <div className={s.calendarMeta}><span><i/>{Intl.DateTimeFormat().resolvedOptions().timeZone} · сейчас <strong>{clock(now)}</strong></span><span className={s.calendarLegend}>Запланировано <i data-held/> Проведено</span></div>
+        <div className={s.calendar} data-mode={mode} style={{"--days":days===1?1:7} as CSSProperties}>
           {Array.from({length:days},(_,i)=>{
             const time=addDays(begin,i),day=localDay(time);
-            return <div key={day} className={s.day} onDragOver={e=>e.preventDefault()} onDrop={e=>{
+            return <div key={day} className={s.day} data-today={day===localDay(now)||undefined} onDragOver={e=>e.preventDefault()} onDrop={e=>{
               e.preventDefault();const lesson=data.lessons.find(x=>x.id===e.dataTransfer.getData("text/plain"));
               if(lesson&&lesson.status==="planned")open({...lesson,start:new Date(day+"T"+new Date(lesson.start).toTimeString().slice(0,5)).getTime()});
-            }}><time dateTime={day}>{new Date(time).toLocaleDateString("ru",{weekday:"short",day:"numeric"})}</time>{sorted.filter(x=>localDay(x.start)===day).map(lesson=>
-              <button className={s.event} key={lesson.id} draggable={lesson.status==="planned"} onDragStart={e=>e.dataTransfer.setData("text/plain",lesson.id)} onClick={()=>open(lesson)}>{clock(lesson.start)} · {lesson.topic}<br/>{byStudent.get(lesson.studentId)?.name}</button>)}</div>;
+            }}><time dateTime={day}>{new Date(time).toLocaleDateString("ru",{weekday:"short"})}<b>{new Date(time).getDate()}</b></time>{sorted.filter(x=>localDay(x.start)===day).map(lesson=>
+              <button className={s.event} data-status={lesson.status} key={lesson.id} draggable={lesson.status==="planned"} onDragStart={e=>e.dataTransfer.setData("text/plain",lesson.id)} onClick={()=>open(lesson)}><time>{clock(lesson.start)}</time><strong>{lesson.topic}</strong><small>{byStudent.get(lesson.studentId)?.name}</small></button>)}</div>;
           })}
         </div>
       </Card>
       <div className={s.stack}>
+        <Card title="Physics Studio" className={s.classroomCard}><Image src="/studio/teacher-pro/calendar.svg" alt="" width={114} height={98}/><p>Откройте класс и выберите ученика.</p><Link href="/classroom" className={s.primary}>Открыть класс ↗</Link></Card>
         <Card title={new Date(month).toLocaleDateString("ru",{month:"long",year:"numeric"})}>
           <div className={s.miniCalendar} aria-label="Мини-календарь">
             {["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(label=><span key={label}>{label}</span>)}
@@ -77,7 +80,7 @@ export function Schedule({data,user,save,range,openCreate}:{data:Workspace;user:
           else setError("Занятие не сохранено. Проверьте сообщение рабочего пространства.");
         } finally {setBusy(false);}
       }}>
-        <label>Ученик<select required name="student" defaultValue={edit?.studentId??""}><option value="">Выберите ученика</option>{data.students.filter(x=>x.active||x.id===edit?.studentId).map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+        <label>Ученик<select required name="student" defaultValue={edit?.studentId??initialStudent??""}><option value="">Выберите ученика</option>{data.students.filter(x=>x.active||x.id===edit?.studentId).map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
         <label>Тема<input name="topic" required maxLength={160} defaultValue={edit?.topic}/></label>
         <label>Начало<input name="start" type="datetime-local" required defaultValue={edit?localDay(edit.start)+"T"+new Date(edit.start).toTimeString().slice(0,5):localDay(cursor)+"T15:00"}/></label>
         <label>Длительность, мин<input name="minutes" type="number" required min={15} max={360} defaultValue={edit?.minutes??60}/></label>

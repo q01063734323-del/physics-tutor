@@ -19,7 +19,13 @@ export async function request<T>(user: User, path: string, body?: object, signal
   if (!response.ok) throw new Error(data.error || "Действие не выполнено.");
   return data as T;
 }
-export function Card({ title, children }: { title: string; children: ReactNode }) { return <section className={s.card}><h2>{title}</h2>{children}</section>; }
+export function Card({ title, children, className, action }: { title: string; children: ReactNode; className?: string; action?: ReactNode }) {
+  return <section className={[s.card,className].filter(Boolean).join(" ")}><div className={s.cardHeader}><h2>{title}</h2>{action}</div>{children}</section>;
+}
+export function Avatar({name,large=false}:{name:string;large?:boolean}) {
+  const initials=name.trim().split(/\s+/).slice(0,2).map(part=>part[0]?.toUpperCase()).join("");
+  return <span className={large?s.largeAvatar:s.avatar} aria-hidden="true">{initials||"Ф"}</span>;
+}
 export function Metric({ title, value, icon }: { title: string; value: ReactNode; icon?: PhysicsIconName }) {
   return <div className={s.card+" "+s.metric}>
     {icon&&<span className={s.metricIcon}><PhysicsIcon name={icon} size={19}/></span>}
@@ -27,7 +33,7 @@ export function Metric({ title, value, icon }: { title: string; value: ReactNode
   </div>;
 }
 export function LessonList({ lessons, data }: { lessons: Lesson[]; data: Workspace }) {
-  return lessons.length ? <ul className={s.list}>{lessons.map(lesson => <li key={lesson.id}><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {data.students.find(student => student.id === lesson.studentId)?.name ?? "Ученик"}<br/><small>{lessonLabels[lesson.status]}</small></li>)}</ul> : <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
+  return lessons.length ? <ul className={s.list}>{lessons.map(lesson => <li key={lesson.id}><b>{lesson.topic}</b><br/>{dateTime(lesson.start)} · {data.students.find(student => student.id === lesson.studentId)?.name ?? "Ученик"}<br/><span className={s.lessonState} data-state={lesson.status}>{lessonLabels[lesson.status]}</span></li>)}</ul> : <p className={s.quiet}>Занятий в этом списке пока нет.</p>;
 }
 
 export function useClock() {

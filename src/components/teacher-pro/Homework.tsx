@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { User } from "firebase/auth";
 import { physicsSections, type TrainerQuestion } from "@/lib/trainer-bank";
 import type { Workspace } from "@/lib/teacher-pro/model";
@@ -27,7 +27,8 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
     return ()=>controller.abort();
   },[retry]);
   const byId=useMemo(()=>new Map(questions.map(q=>[q.id,q])),[questions]);
-  const visible=questions.filter(q=>(!query||[q.prompt,q.source.taskLabel,...q.topics].join(" ").toLocaleLowerCase("ru").includes(query.toLocaleLowerCase("ru")))&&(!section||q.section===section)&&(!topic||q.topics.includes(topic))&&(!number||q.examNumber===Number(number))&&(!tier||taskTier(q,defaultSettings)===tier)&&(!onlyFavorites||favorite.includes(q.id)));
+  const deferredQuery=useDeferredValue(query);
+  const visible=useMemo(()=>questions.filter(q=>(!deferredQuery||[q.prompt,q.source.taskLabel,...q.topics].join(" ").toLocaleLowerCase("ru").includes(deferredQuery.toLocaleLowerCase("ru")))&&(!section||q.section===section)&&(!topic||q.topics.includes(topic))&&(!number||q.examNumber===Number(number))&&(!tier||taskTier(q,defaultSettings)===tier)&&(!onlyFavorites||favorite.includes(q.id))),[questions,deferredQuery,section,topic,number,tier,onlyFavorites,favorite]);
   const current=byId.get(preview)||visible[page*12];
   const chosen=selected.map(id=>byId.get(id)).filter((q):q is TrainerQuestion=>Boolean(q));
   const topics=[...new Set(questions.filter(q=>!section||q.section===section).flatMap(q=>q.topics))].sort();
@@ -46,12 +47,12 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
   function filter(update:()=>void){update();setPage(0);setPreview("");}
   const label=(q:TrainerQuestion)=>q.examNumber?"№ "+q.examNumber:q.source.taskLabel;
   return <>
-    <div className={s.actions}>{[["build","Конструктор"],["mine","Мои задания"],["review","Проверка"],["archive","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}</div>
+    <div className={s.segmented}>{[["build","Конструктор"],["mine","Мои задания"],["review","Проверка"],["archive","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}</div>
     {notice&&<p className={s.status} role="status">{notice}</p>}
     {error&&<p className={s.error} role="alert">{error} {!questions.length&&<button className={s.button} onClick={()=>{setError("");setRetry(x=>x+1);}}>Повторить загрузку</button>}</p>}
     {tab==="build"?<>
       <div className={s.grid+" "+s.homeworkGrid}>
-        <Card title="База задач">
+        <Card title="База задач" className={s.taskFilters}>
           <label>Поиск по условию<input value={query} onChange={e=>filter(()=>setQuery(e.target.value))}/></label>
           <label>Номер ЕГЭ<input type="number" min="1" max="40" value={number} onChange={e=>filter(()=>setNumber(e.target.value))}/></label>
           <label>Раздел<select value={section} onChange={e=>filter(()=>{setSection(e.target.value);setTopic("");})}><option value="">Все разделы</option>{physicsSections.map(x=><option key={x}>{x}</option>)}</select></label>
@@ -59,10 +60,12 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
           <label>Игровая сложность<select value={tier} onChange={e=>filter(()=>setTier(e.target.value))}><option value="">Любая</option><option value="easy">Базовая</option><option value="medium">Средняя</option><option value="hard">Продвинутая</option></select></label>
           <label><input type="checkbox" checked={onlyFavorites} onChange={e=>filter(()=>setOnlyFavorites(e.target.checked))}/> Избранное</label>
         </Card>
-        <Card title="Предпросмотр">
-          {!questions.length&&!error?<p role="status">Загружаем задачи…</p>:<p>{visible.length} найдено</p>}
-          <div className={s.actions}>{visible.slice(page*12,page*12+12).map(q=><button className={s.button} key={q.id} aria-pressed={current?.id===q.id} onClick={()=>setPreview(q.id)}>{label(q)}</button>)}</div>
-          {visible.length>12&&<div className={s.actions}><button className={s.button} disabled={!page} onClick={()=>{setPage(p=>p-1);setPreview("");}}>Назад</button><button className={s.button} disabled={(page+1)*12>=visible.length} onClick={()=>{setPage(p=>p+1);setPreview("");}}>Далее</button></div>}
+        <Card title="Предпросмотр" className={s.taskPreview}>
+          <div className={s.taskResults}>
+            <div className={s.taskResultHead}><strong>Найденные задачи</strong>{!questions.length&&!error?<span role="status">Загрузка…</span>:<span>{visible.length.toLocaleString("ru")}</span>}</div>
+            <div className={s.taskChoices}>{visible.slice(page*12,page*12+12).map(q=><button className={s.button} key={q.id} aria-pressed={current?.id===q.id} onClick={()=>setPreview(q.id)}><span>{label(q)}</span><small>{q.topics[0]??q.section}</small></button>)}</div>
+            {visible.length>12&&<div className={s.taskPagination}><button className={s.button} disabled={!page} onClick={()=>{setPage(p=>p-1);setPreview("");}}>Назад</button><span>{page+1} / {Math.ceil(visible.length/12)}</span><button className={s.button} disabled={(page+1)*12>=visible.length} onClick={()=>{setPage(p=>p+1);setPreview("");}}>Далее</button></div>}
+          </div>
           {current&&<><h3>{label(current)} · {current.section}</h3><TaskContent key={current.id} question={current}/><div className={s.actions}>
             <button className={s.primary} disabled={selected.includes(current.id)||selected.length>=20} onClick={()=>setSelected(ids=>[...ids,current.id])}>Добавить задачу</button>
             <button className={s.button} aria-pressed={favorite.includes(current.id)} onClick={()=>{
@@ -70,7 +73,7 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
             }}>В избранное</button>
           </div></>}
         </Card>
-        <Card title="Новое задание"><form className={s.form} onSubmit={async e=>{
+        <Card title="Новое задание" className={s.taskForm}><form className={s.form} onSubmit={async e=>{
           e.preventDefault();const form=e.currentTarget,f=new FormData(form),students=f.getAll("student").map(String);
           if(!chosen.length||!students.length){setError("Выберите задачи и учеников.");return;}
           const order=form.dataset.operation??=crypto.randomUUID();
@@ -89,7 +92,7 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
           <button className={s.primary} disabled={!chosen.length||busy}>Создать и назначить</button>
         </form></Card>
       </div>
-      <Card title={"Выбрано задач · "+chosen.length}>
+      <Card className={s.selectedTasks} title={"Выбрано задач · "+chosen.length}>
         {!chosen.length?<p className={s.quiet}>Добавьте задачи из банка.</p>:<ol className={s.list}>{chosen.map((q,i)=><li key={q.id}><div className={s.actions}>{label(q)} · {q.section}<button className={s.button} disabled={!i} aria-label={"Поднять "+label(q)} onClick={()=>setSelected(ids=>{const next=[...ids];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>↑</button><button className={s.button} onClick={()=>setSelected(ids=>ids.filter(id=>id!==q.id))}>Убрать</button></div>{previewAll&&<TaskContent question={q}/>}</li>)}</ol>}
         <button className={s.button} disabled={!chosen.length} onClick={()=>setPreviewAll(x=>!x)}>{previewAll?"Скрыть предпросмотр":"Предпросмотр работы"}</button>
       </Card>

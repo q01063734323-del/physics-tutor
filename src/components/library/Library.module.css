@@ -7,3 +7,58 @@
 .thumbnailRail button{display:grid;place-items:center;gap:4px;min-height:56px;min-width:62px;padding:5px;border-radius:8px;border:1px solid #c9daef;background:#eef5ff;color:#163356;cursor:pointer}
 .thumbnailRail button[aria-current=page]{border-color:#1775ec;box-shadow:0 0 0 1px #1775ec}
 .thumbnailRail canvas{max-width:100px;max-height:70px;background:white}
+
+/* Teacher Pro library composition. Shared classroom and student styles stay scoped. */
+.premiumLibrary{padding:0;min-width:0}
+.premiumLibrary .libraryHeader{border:1px solid #d9e7fc;border-radius:16px;padding:15px;background:linear-gradient(120deg,#fff,#eaf3ff);gap:11px}
+.premiumLibrary .libraryHeader h1{font-family:var(--font-display),sans-serif;font-size:1.32rem;font-weight:850;color:#182f56}
+.premiumLibrary .libraryHeader p{font-size:.8rem;color:#49688e;margin:3px 0 0}
+.premiumLibrary .hint{font-size:.75rem;color:#496489}
+.premiumLibrary .filters{display:flex;align-items:end;flex-wrap:wrap;gap:9px;margin-bottom:10px}
+.premiumLibrary .filters button,.premiumLibrary .layoutSwitch button{min-height:35px;padding:7px 10px;border:1px solid #dce7f8;border-radius:9px;background:#fff;color:#1d4b8d;font-size:.8rem;font-weight:740}
+.premiumLibrary .filters button[aria-pressed=true]{background:#176cf4;color:#fff;border-color:#176cf4}
+.premiumLibrary .layoutSwitch{display:flex;gap:4px}
+.premiumLibrary .libraryGrid{display:grid;grid-template-columns:minmax(155px,.55fr) minmax(0,2fr);gap:12px;align-items:start}
+.premiumLibrary .libraryGrid[data-preview=inline]{grid-template-columns:minmax(148px,.53fr) minmax(250px,1.2fr) minmax(280px,1.3fr)}
+.premiumLibrary .folders,.premiumLibrary .catalogColumn,.previewPane{
+  min-width:0;padding:12px;border:1px solid #dce7fa;border-radius:14px;background:white;box-shadow:0 6px 18px #1754a112;
+}
+.premiumLibrary .folders{align-self:start}
+.premiumLibrary .folders button{display:flex;gap:6px;min-height:38px;align-items:center;padding:7px 5px;font-size:.75rem}
+.folderBranch>div:first-child{display:flex;align-items:center;min-width:0}
+.folderBranch>div:first-child button:not(.folderToggle){flex:1;min-width:0;text-align:left}
+.premiumLibrary .folderToggle{min-width:25px;justify-content:center}
+.folderBranch img{flex:none}
+.storagePanel{display:grid;gap:5px;padding:10px 6px;color:#365685;font-size:.75rem;margin-top:11px;border-top:1px solid #e2edfc}
+.storagePanel progress{width:100%;height:9px;accent-color:#1873f5}
+.folderTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(103px,1fr));gap:7px;margin-bottom:9px}
+.folderTiles button{min-width:0;display:grid;justify-items:start;gap:4px;text-align:left;padding:8px;border:1px solid #e4edf9;border-radius:10px;background:linear-gradient(140deg,#fff,#edf6ff);color:#294b80;font-size:.73rem;font-weight:740}
+.folderTiles button:hover{border-color:#94bdf5}
+.folderTiles span{overflow-wrap:anywhere}
+.premiumLibrary .documents[data-layout=list]{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.premiumLibrary .documents[data-layout=grid]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px}
+.premiumLibrary .document{min-width:0;border:1px solid #e0eafa;border-radius:11px;background:#f9fcff;padding:9px}
+.premiumLibrary .document[data-selected=true]{border-color:#70adff;background:#eef6ff}
+.premiumLibrary .documentIcon{background:linear-gradient(155deg,#ffefed,#ffd9d7);color:#a43239;box-shadow:0 3px 7px #a74a4214}
+.premiumLibrary .documentIcon[data-format=pptx]{background:linear-gradient(155deg,#fff4df,#ffe2ad);color:#8d4d15}
+.premiumLibrary .document h2,.previewPane h2{font-size:.91rem;overflow-wrap:anywhere}
+.premiumLibrary .documentActions{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.premiumLibrary .documentActions button,.premiumLibrary .documentActions a,.previewPane button{font-size:.76rem;padding:6px;min-height:34px}
+.previewPane{grid-column:3;grid-row:1;min-height:250px}
+.previewPane>div:first-child{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:#486589;font-weight:700}
+.previewPane>div:first-child button{min-width:35px;font-size:1.2rem;border-radius:9px;background:#eaf3ff}
+.previewPane p{color:#4b6389;font-size:.77rem;overflow-wrap:anywhere}
+.previewPane .pdfControls{flex-wrap:wrap;gap:3px}
+.previewPane .pdfControls button{min-width:26px}
+.previewPane .pdfScroll{min-height:100px}
+@media(max-width:1160px){
+  .premiumLibrary .libraryGrid[data-preview=inline]{grid-template-columns:minmax(140px,.67fr) minmax(0,2.3fr)}
+  .previewPane{grid-column:2;grid-row:auto}
+}
+@media(max-width:760px){
+  .premiumLibrary .libraryGrid,.premiumLibrary .libraryGrid[data-preview=inline]{grid-template-columns:minmax(0,1fr)}
+  .premiumLibrary .folders{display:block}.premiumLibrary .folders button{white-space:normal}
+  .premiumLibrary .previewPane{grid-column:1;grid-row:auto}
+  .premiumLibrary .filters{gap:6px}.premiumLibrary .libraryHeader{padding:10px}
+  .folderTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
