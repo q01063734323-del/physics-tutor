@@ -364,3 +364,70 @@
 .paymentHistory summary{cursor:pointer;font-weight:760}
 .paymentHistory .list{margin-top:10px}
 .paymentHistory li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.84rem}
+
+/* Teacher Pro 3.0 workspace composition */
+.hero{min-height:218px;padding:clamp(17px,2.7vw,32px)}
+.hero .heroCopy{max-width:72%}
+.hero h1{font-size:clamp(1.95rem,3.5vw,3.55rem);max-width:14ch}
+.hero img.heroArt{right:0;width:46%}
+.upcomingCard .list{gap:5px;margin-block:7px 0}
+.upcomingCard .list li,.scheduleUpcoming .list li{padding:6px 9px}
+.upcomingCard .list b{margin-bottom:0}
+.upcomingCard .lessonState{margin-top:2px}
+.dashboardCharts>.card{min-height:193px}
+.dashboardWork>.list,.scheduleUpcoming .list,.matchHistory ul{max-height:175px;overflow:auto;scrollbar-width:thin}
+.dashboardWork>.form{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px}
+.prepRow .prepCard>.list li{padding:6px 9px}
+.lessonBrief{margin-block:7px;color:#345780;font-size:.83rem}
+.lessonBrief summary{cursor:pointer;font-weight:700;padding-block:5px}
+.studentProfile{min-height:480px}
+.studentProfile .segmented{margin-block:11px;gap:4px}
+.studentProfile .segmented .button{border-color:transparent;background:#f1f6ff}
+.studentProfile .segmented .button[aria-pressed=true]{border-color:#a4c9fe;background:#dfeeff}
+.studentSummary .largeAvatar{border:2px solid #fff;box-shadow:0 3px 10px #377ac641}
+.roster{max-height:57dvh;overflow:auto;scrollbar-width:thin}
+.roster button[aria-pressed=true]{box-shadow:inset 3px 0 #2479ef}
+.timelineViewport{max-height:592px}
+.timelineViewport .day>time b{font-variant-numeric:tabular-nums}
+.calendarStats{margin-top:8px}
+.calendarStats div{border:1px solid #dce9fb}
+.homeworkGrid{grid-template-columns:minmax(143px,.74fr) minmax(145px,.8fr) minmax(0,2.12fr) minmax(194px,1fr)}
+.taskResults{background:#fcfdff;margin:0}
+.taskResults .cardHeader{margin-bottom:4px}
+.taskChoices{grid-template-columns:minmax(0,1fr);max-height:445px;overflow:auto;scrollbar-width:thin;padding:1px 3px}
+.taskChoices .button{padding:5px 7px}
+.taskChoices .button[aria-pressed=true]{box-shadow:inset 3px 0 #267ff3}
+.taskPreview .taskContent{background:#f9fbff;padding:clamp(9px,1.65vw,22px);line-height:1.66}
+.selectedTasks>.list{max-height:26dvh;overflow:auto}
+.financePlan .calendarStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.financePlan .calendarStats div{padding:9px 12px}
+.royaleBanner{min-height:186px;color:#fff5df;background:#10214b;border-color:#c7a770}
+.royaleBanner:after{background:linear-gradient(90deg,#0b183cff,#102049f7 26%,#172b58b8 52%,#19265320)}
+.royaleBanner h2,.royaleBanner .heroLabel{color:#ffebbe;text-shadow:0 2px 9px #0b1437}
+.royaleBanner p:not(.heroLabel){color:#e4efff;text-shadow:0 1px 7px #0b1437}
+.royaleBanner>img{object-position:center 46%}
+.royalePage .leagueTrack{padding:8px;border-radius:10px;background:linear-gradient(125deg,#f0f5ff,#e6effd)}
+.royalePage .distributionCard{background:linear-gradient(140deg,#fff,#f1f6ff);margin:0}
+.royalePage .royaleAction{border-color:#bad5ff;background:linear-gradient(130deg,#eff6ff,#fff)}
+.royalePage .metric .metricIcon{border-color:#e9d5ae;background:linear-gradient(140deg,#fcf6eb,#ffedc4);color:#765219!important}
+@media(min-width:1250px){
+  .royaleGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+  .royaleGrid .royaleAction{grid-column:auto}
+}
+@media(max-width:1239px){
+  .homeworkGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+  .homeworkGrid>section:last-child{grid-column:auto}
+}
+@media(max-width:760px){
+  .hero{min-height:194px}
+  .hero .heroCopy{max-width:91%}
+  .hero img.heroArt{width:48%;height:67%}
+  .dashboardCharts>.card{min-height:0}
+  .studentProfile{min-height:0}
+  .homeworkGrid{grid-template-columns:minmax(0,1fr)}
+  .taskChoices{grid-template-columns:repeat(2,minmax(0,1fr));max-height:162px}
+  .timelineViewport[data-mode=week] .calendar{grid-template-columns:39px repeat(7,minmax(64px,1fr))}
+  .timelineViewport[data-mode=month] .calendar{grid-template-columns:repeat(7,minmax(48px,1fr))}
+  .royaleBanner{min-height:150px}
+  .royaleBanner:after{background:linear-gradient(90deg,#0b183cf9,#102049cf 63%,#19265343)}
+}

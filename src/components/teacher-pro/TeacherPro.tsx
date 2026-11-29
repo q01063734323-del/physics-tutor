@@ -43,7 +43,7 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
   const nextStudent = next[0]?.studentId;
   return <>
     <div className={s.grid+" "+s.heroGrid}>
-      <section className={s.hero}><div className={s.heroCopy}><p className={s.heroLabel}>Teacher Pro</p><h1>Панель<br/><strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link prefetch={false} className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link prefetch={false} className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={520} unoptimized loading="eager" /></section>
+      <section className={s.hero}><div className={s.heroCopy}><h1>Панель <strong>преподавателя</strong></h1><p>Занятия, задания и прогресс учеников в одном кабинете.</p><div className={s.actions}><Link prefetch={false} className={s.primary} href="?view=schedule&new=1"><PhysicsIcon name="calendar" size={18}/>Создать занятие</Link><Link prefetch={false} className={s.button} href="/classroom"><PhysicsIcon name="video" size={18}/>Виртуальный класс</Link></div></div><Image className={s.heroArt} src="/studio/teacher-pro/dashboard.webp" alt="" width={780} height={520} unoptimized loading="eager" /></section>
       <Card title="Ближайшие занятия" className={s.upcomingCard} action={<Link prefetch={false} href="?view=schedule" className={s.inlineLink}>К расписанию ↗</Link>}><LessonList lessons={next} data={data}/></Card>
     </div>
     <div className={s.grid+" "+s.metrics}>
@@ -59,13 +59,13 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
         <Card title="Точность ответов · 30 дней"><Trend points={groupPoints(attempts.map(x=>({date:Date.parse(x.submittedAt),good:Number(x.correct),total:1})))}/></Card>
         <Card title="Освоение тем · 30 дней" className={s.dashboardKnowledge}><Ring value={attempts.length?100*attempts.filter(x=>x.correct).length/attempts.length:null} label="точность"/><KnowledgeMap topics={topicsFor(attempts)}/></Card>
       </>}
-      <Card title="Задачи преподавателя">
+      <Card title="Задачи преподавателя" className={s.dashboardWork}>
         <ul className={s.list}>{data.work.map(task=><li key={task.id}><label><input type="checkbox" checked={task.done} onChange={e=>void save({action:"work",id:task.id,done:e.target.checked})}/>{task.title}</label></li>)}</ul>
         <form className={s.form} onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const title=new FormData(form).get("title");if(await save({action:"work",id:crypto.randomUUID(),title}))form.reset();}}><label>Новая задача<input name="title" required maxLength={160}/></label><button className={s.button}>Добавить</button></form>
       </Card>
     </div>
     <div className={s.prepRow}>
-      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+      <Card title="Подготовка к занятию" className={s.prepCard}><Image className={s.cornerArt} src="/studio/teacher-pro/ideas.svg" alt="" width={196} height={133}/>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<details className={s.lessonBrief}><summary>Посмотреть результаты и план занятия</summary><LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/></details>}<Link prefetch={false} className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link prefetch={false} className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
     </div>
   </>;
 }

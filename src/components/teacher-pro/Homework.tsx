@@ -60,12 +60,12 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
           <label>Игровая сложность<select value={tier} onChange={e=>filter(()=>setTier(e.target.value))}><option value="">Любая</option><option value="easy">Базовая</option><option value="medium">Средняя</option><option value="hard">Продвинутая</option></select></label>
           <label><input type="checkbox" checked={onlyFavorites} onChange={e=>filter(()=>setOnlyFavorites(e.target.checked))}/> Избранное</label>
         </Card>
-        <Card title="Предпросмотр" className={s.taskPreview}>
-          <div className={s.taskResults}>
-            <div className={s.taskResultHead}><strong>Найденные задачи</strong>{!questions.length&&!error?<span role="status">Загрузка…</span>:<span>{visible.length.toLocaleString("ru")}</span>}</div>
+        <Card title="Найденные задачи" className={s.taskResults}>
+            <div className={s.taskResultHead}>{!questions.length&&!error?<span role="status">Загрузка…</span>:<span>{visible.length.toLocaleString("ru")}</span>}</div>
             <div className={s.taskChoices}>{visible.slice(page*12,page*12+12).map(q=><button className={s.button} key={q.id} aria-pressed={current?.id===q.id} onClick={()=>setPreview(q.id)}><span>{label(q)}</span><small>{q.topics[0]??q.section}</small></button>)}</div>
             {visible.length>12&&<div className={s.taskPagination}><button className={s.button} disabled={!page} onClick={()=>{setPage(p=>p-1);setPreview("");}}>Назад</button><span>{page+1} / {Math.ceil(visible.length/12)}</span><button className={s.button} disabled={(page+1)*12>=visible.length} onClick={()=>{setPage(p=>p+1);setPreview("");}}>Далее</button></div>}
-          </div>
+        </Card>
+        <Card title="Предпросмотр" className={s.taskPreview}>
           {current&&<><h3>{label(current)} · {current.section}</h3><TaskContent key={current.id} question={current}/><div className={s.actions}>
             <button className={s.primary} disabled={selected.includes(current.id)||selected.length>=20} onClick={()=>setSelected(ids=>[...ids,current.id])}>Добавить задачу</button>
             <button className={s.button} aria-pressed={favorite.includes(current.id)} onClick={()=>{

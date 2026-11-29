@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  ...(process.env.TEACHER_PRO_LOCAL_PREVIEW === "1" ? { distDir: ".next/teacher-pro-preview" } : {}),
+  ...(process.env.TEACHER_PRO_V3_PREVIEW === "1" ? { distDir: ".next/teacher-pro-v3" } :
+    process.env.TEACHER_PRO_LOCAL_PREVIEW === "1" ? { distDir: ".next/teacher-pro-preview" } : {}),
   outputFileTracingExcludes: { "*": ["./.local/pdf-imports/**", "./tmp/pdfs/**"] },
   async headers() {
     return [
