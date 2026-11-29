@@ -54,16 +54,18 @@ function Dashboard({ data, save, user, group, groupError, retryGroup }: { data: 
     </div>
     {groupError&&<p className={s.error} role="alert">{groupError} <button className={s.button} onClick={retryGroup}>Повторить</button></p>}
     {!group&&!groupError&&<p className={s.quiet} role="status">Загружаем учебную статистику…</p>}
-    {group&&<div className={s.grid+" "+s.dashboardCharts}>
-      <Card title="Точность ответов · 30 дней"><Trend points={groupPoints(attempts.map(x=>({date:Date.parse(x.submittedAt),good:Number(x.correct),total:1})))}/></Card>
-      <Card title="Освоение тем · 30 дней"><div className={s.ringLayout}><Ring value={attempts.length?100*attempts.filter(x=>x.correct).length/attempts.length:null} label="точность"/><KnowledgeMap topics={topicsFor(attempts)}/></div></Card>
-    </div>}
-    <div className={s.grid+" "+s.columns}>
-      <Card title="Подготовка к занятию" className={s.prepCard}>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
+    <div className={s.grid+" "+s.dashboardCharts}>
+      {group&&<>
+        <Card title="Точность ответов · 30 дней"><Trend points={groupPoints(attempts.map(x=>({date:Date.parse(x.submittedAt),good:Number(x.correct),total:1})))}/></Card>
+        <Card title="Освоение тем · 30 дней" className={s.dashboardKnowledge}><Ring value={attempts.length?100*attempts.filter(x=>x.correct).length/attempts.length:null} label="точность"/><KnowledgeMap topics={topicsFor(attempts)}/></Card>
+      </>}
       <Card title="Задачи преподавателя">
         <ul className={s.list}>{data.work.map(task=><li key={task.id}><label><input type="checkbox" checked={task.done} onChange={e=>void save({action:"work",id:task.id,done:e.target.checked})}/>{task.title}</label></li>)}</ul>
         <form className={s.form} onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const title=new FormData(form).get("title");if(await save({action:"work",id:crypto.randomUUID(),title}))form.reset();}}><label>Новая задача<input name="title" required maxLength={160}/></label><button className={s.button}>Добавить</button></form>
       </Card>
+    </div>
+    <div className={s.prepRow}>
+      <Card title="Подготовка к занятию" className={s.prepCard}>{next[0] ? <><LessonList lessons={next.slice(0,1)} data={data}/>{nextStudent&&<LessonBrief key={nextStudent} user={user} data={data} studentId={nextStudent}/>}<Link className={s.button} href={"?view=students&student="+encodeURIComponent(next[0].studentId)}>Открыть прогресс и ошибки</Link></> : <p>Запланируйте занятие, чтобы перейти к подготовке ученика.</p>}<div className={s.actions}><Link className={s.button} href="?view=homework">Создать домашнее задание</Link></div></Card>
     </div>
   </>;
 }

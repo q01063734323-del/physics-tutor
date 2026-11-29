@@ -290,3 +290,55 @@
 @media(prefers-reduced-motion:reduce){
   .shell *,.shell *::before,.shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Desktop compositions from the design references, with content-first stacking. */
+@media(min-width:1250px){
+  .dashboardCharts{grid-template-columns:minmax(0,1.46fr) minmax(0,.82fr) minmax(0,.82fr)}
+  .dashboardCharts>.card{min-height:255px}
+  .reportGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1.03fr)}
+  .reportGrid .reportWide{grid-column:span 2}
+  .royaleGrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+  .royaleGrid .royaleAction{grid-column:2/4}
+  .financeGrid{grid-template-columns:minmax(0,1.45fr) minmax(0,.96fr) minmax(0,.88fr)}
+  .dashboardKnowledge>.ring{margin-bottom:8px}
+}
+@media(max-width:1249px){
+  .reportGrid,.royaleGrid,.financeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboardCharts>.card:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .reportGrid,.royaleGrid,.financeGrid{grid-template-columns:minmax(0,1fr)}
+}
+.prepRow{display:grid}.prepRow>.card>div:nth-child(3){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;align-items:start;margin-block:9px}.prepRow>.card p{margin:4px 0;font-size:.83rem;color:#38537b}
+.dashboardKnowledge>.ring{width:89px;margin-bottom:8px}
+.dashboardKnowledge .bars{gap:6px}
+.financeGrid+.card{margin-bottom:16px}
+.financeGrid .ringLayout{margin-bottom:7px}
+.financeGrid .bars{margin-top:16px}
+.timelineViewport{border:1px solid #dbe6f8;border-radius:12px;margin-top:12px;max-height:445px;overflow:auto}
+.timelineViewport[data-mode=month]{max-height:none}
+.timelineViewport .calendar{margin:0;border:0;border-radius:0;overflow:visible}
+.timelineViewport .calendar:not([data-mode=month]){grid-template-columns:47px repeat(var(--days),minmax(0,1fr))}
+.timeColumn{font-size:.68rem;color:#566f96;background:#f6faff}
+.timeColumn>span,.timelineViewport .day>time{display:flex;height:39px;margin:0;position:sticky;top:0;z-index:2;background:#f7faff;border-bottom:1px solid #d4e4fa;align-items:center;justify-content:center}
+.timeColumn>div{height:552px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding:0 4px 0 0;transform:translateY(-.15em)}
+.timelineViewport .day{min-height:0;padding:0;position:relative}
+.timelineViewport .day[data-today]>time{background:#e8f3ff}
+.timelineViewport .calendar:not([data-mode=month]) .slots{height:552px;position:relative;background:repeating-linear-gradient(to bottom,#dae6f76d 0 1px,transparent 1px calc(552px / var(--hour-count)))}
+.timelineViewport .calendar:not([data-mode=month]) .event{position:absolute;left:3px;right:3px;width:calc(100% - 6px);overflow:hidden;margin:0;padding:3px 5px;min-height:21px}
+.timelineViewport .event:hover,.timelineViewport .event:focus-visible{z-index:1;min-height:45px}
+.timelineViewport .event strong{white-space:normal;overflow-wrap:anywhere}
+.timelineViewport .calendar[data-mode=month] .day{min-height:105px}
+.timelineViewport .calendar[data-mode=month] .slots{padding:3px}
+.nowLine{position:absolute;width:100%;border-top:2px solid #e8516c;pointer-events:none;z-index:1}
+.nowLine:before{content:"";display:block;width:5px;height:5px;background:#e8516c;border-radius:50%;margin-top:-3px}
+.calendarStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+.calendarStats div{border-radius:9px;background:#eff6ff;padding:6px 9px}
+.calendarStats strong,.calendarStats small{display:block}.calendarStats small{font-size:.68rem;color:#49658f}
+@media(max-width:760px){
+  .timelineViewport .calendar:not([data-mode=month]){grid-template-columns:35px repeat(var(--days),minmax(0,1fr))}
+  .timelineViewport .calendar[data-mode=week] .event{left:1px;right:1px;width:calc(100% - 2px);padding:2px;overflow-wrap:anywhere}
+  .timelineViewport .calendar[data-mode=month] .day{min-height:69px}
+  .timelineViewport .day>time{height:36px;flex-direction:column}
+  .timeColumn>span{height:36px}
+}

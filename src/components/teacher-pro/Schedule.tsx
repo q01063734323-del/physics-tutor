@@ -17,7 +17,7 @@ const clock=(time:number)=>new Date(time).toLocaleTimeString("ru",{hour:"2-digit
 
 export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:Workspace;user:User;save:Save;range:(from:number,to:number)=>void;openCreate:boolean;initialStudent?:string|null}) {
   const now = useClock();
-  const [cursor,setCursor]=useState(() => startOfDay(Date.now())),[mode,setMode]=useState("week"),[edit,setEdit]=useState<Lesson|null|undefined>(openCreate?null:undefined);
+  const [cursor,setCursor]=useState(() => startOfDay(Date.now())),[mode,setMode]=useState(()=>window.matchMedia("(max-width: 600px)").matches?"day":"week"),[edit,setEdit]=useState<Lesson|null|undefined>(openCreate?null:undefined);
   const [error,setError]=useState(""),[busy,setBusy]=useState(false);
   const router=useRouter();
   const modal=useRef<HTMLDialogElement>(null);
@@ -32,22 +32,41 @@ export function Schedule({data,user,save,range,openCreate,initialStudent}:{data:
   function open(lesson:Lesson|null){setError("");setEdit(lesson);}
   const byStudent=new Map(data.students.map(x=>[x.id,x]));
   const sorted=data.lessons.filter(x=>x.start>=begin&&x.start<addDays(begin,days));
+  const minuteOfDay=(time:number)=>{const d=new Date(time);return d.getHours()*60+d.getMinutes();};
+  const firstHour=Math.min(8,...sorted.map(x=>Math.floor(minuteOfDay(x.start)/60)));
+  const lastHour=Math.min(24,Math.max(20,...sorted.map(x=>Math.ceil((minuteOfDay(x.start)+x.minutes)/60))));
+  const hours=Array.from({length:lastHour-firstHour+1},(_,i)=>firstHour+i);
+  const timePercent=(minutes:number)=>(minutes-firstHour*60)*100/((lastHour-firstHour)*60);
+  const showNow=mode!=="month"&&minuteOfDay(now)>=firstHour*60&&minuteOfDay(now)<=lastHour*60;
+  const scheduled=sorted.filter(x=>x.status==="planned").length;
+  const held=sorted.filter(x=>x.status==="held").length;
   return <>
     <div className={s.grid+" "+s.scheduleGrid}>
       <Card title="Календарь занятий" className={s.scheduleCard}>
         <div className={s.calendarToolbar}><div className={s.segmented}>{[["day","День"],["week","Неделя"],["month","Месяц"]].map(([value,label])=><button key={value} className={s.button} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}</div><button className={s.primary} onClick={()=>open(null)}>Добавить занятие</button></div>
         <div className={s.actions}><button className={s.button} onClick={()=>shift(-1)} aria-label="Предыдущий период">‹</button><input aria-label="Дата календаря" type="date" value={localDay(cursor)} onChange={e=>{if(e.target.value)setCursor(new Date(e.target.value+"T00:00").getTime());}} style={{width:"auto"}}/><button className={s.button} onClick={()=>shift(1)} aria-label="Следующий период">›</button><button className={s.button} onClick={()=>setCursor(startOfDay(Date.now()))}>Сегодня</button></div>
         <div className={s.calendarMeta}><span><i/>{Intl.DateTimeFormat().resolvedOptions().timeZone} · сейчас <strong>{clock(now)}</strong></span><span className={s.calendarLegend}>Запланировано <i data-held/> Проведено</span></div>
+        <div className={s.timelineViewport} data-mode={mode}>
         <div className={s.calendar} data-mode={mode} style={{"--days":days===1?1:7} as CSSProperties}>
+          {mode!=="month"&&<div className={s.timeColumn} aria-hidden="true"><span>Время</span><div>{hours.map(hour=><time key={hour}>{String(hour).padStart(2,"0")}:00</time>)}</div></div>}
           {Array.from({length:days},(_,i)=>{
             const time=addDays(begin,i),day=localDay(time);
             return <div key={day} className={s.day} data-today={day===localDay(now)||undefined} onDragOver={e=>e.preventDefault()} onDrop={e=>{
               e.preventDefault();const lesson=data.lessons.find(x=>x.id===e.dataTransfer.getData("text/plain"));
               if(lesson&&lesson.status==="planned")open({...lesson,start:new Date(day+"T"+new Date(lesson.start).toTimeString().slice(0,5)).getTime()});
-            }}><time dateTime={day}>{new Date(time).toLocaleDateString("ru",{weekday:"short"})}<b>{new Date(time).getDate()}</b></time>{sorted.filter(x=>localDay(x.start)===day).map(lesson=>
-              <button className={s.event} data-status={lesson.status} key={lesson.id} draggable={lesson.status==="planned"} onDragStart={e=>e.dataTransfer.setData("text/plain",lesson.id)} onClick={()=>open(lesson)}><time>{clock(lesson.start)}</time><strong>{lesson.topic}</strong><small>{byStudent.get(lesson.studentId)?.name}</small></button>)}</div>;
+            }}><time dateTime={day}>{new Date(time).toLocaleDateString("ru",{weekday:"short"})}<b>{new Date(time).getDate()}</b></time>
+              <div className={s.slots} style={mode==="month"?undefined:{"--hour-count":hours.length-1} as CSSProperties}>
+                {showNow&&day===localDay(now)&&<div className={s.nowLine} style={{top:timePercent(minuteOfDay(now))+"%"}} aria-hidden="true"/>}
+                {sorted.filter(x=>localDay(x.start)===day).map(lesson=><button className={s.event} data-status={lesson.status} key={lesson.id}
+                  style={mode==="month"?undefined:{top:timePercent(minuteOfDay(lesson.start))+"%",height:Math.min(100-timePercent(minuteOfDay(lesson.start)),100*lesson.minutes/((lastHour-firstHour)*60))+"%"}}
+                  draggable={lesson.status==="planned"} onDragStart={e=>e.dataTransfer.setData("text/plain",lesson.id)} onClick={()=>open(lesson)}>
+                  <time>{clock(lesson.start)}</time><strong>{lesson.topic}</strong><small>{byStudent.get(lesson.studentId)?.name}</small>
+                </button>)}
+              </div>
+            </div>;
           })}
-        </div>
+        </div></div>
+        <div className={s.calendarStats}><div><strong>{held}</strong><small>Проведено</small></div><div><strong>{scheduled}</strong><small>Запланировано</small></div><div><strong>{sorted.length-held-scheduled}</strong><small>Отменено</small></div></div>
       </Card>
       <div className={s.stack}>
         <Card title="Physics Studio" className={s.classroomCard}><Image src="/studio/teacher-pro/calendar.svg" alt="" width={114} height={98}/><p>Откройте класс и выберите ученика.</p><Link href="/classroom" className={s.primary}>Открыть класс ↗</Link></Card>
