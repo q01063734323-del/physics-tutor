@@ -18,17 +18,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        // Tailwind is imported only here. Next must compile .module.css itself
-        // so components receive their scoped class names.
-        condition: { path: /^src\/app\/globals\.css$/ },
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

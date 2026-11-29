@@ -1,7 +1,11 @@
 // Builds original foliage sprays and adds a painted microdetail layer to the existing PBR maps.
-const sharp = require(process.env.KINGDOM_SHARP || 'sharp');
-const fs = require('node:fs/promises');
-const path = require('node:path');
+async function main() {
+const [{ createRequire }, fs, { default: path }] = await Promise.all([
+  import('node:module'),
+  import('node:fs/promises'),
+  import('node:path'),
+]);
+const sharp = createRequire(__filename)(process.env.KINGDOM_SHARP || 'sharp');
 const [source, target] = process.argv.slice(2);
 let seed = 198733;
 function random() {
@@ -87,4 +91,6 @@ async function build() {
     await weather(family,count,scale);
   }
 }
-build().catch(error=>{console.error(error);process.exitCode=1;});
+await build();
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

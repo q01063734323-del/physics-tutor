@@ -141,7 +141,8 @@ export function mountLeagueWorld(canvas:HTMLCanvasElement,current:number,quality
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const observer=new ResizeObserver(()=>{resize();dirty=true;});
  observer.observe(canvas);
- let width=1,height=1,span=14,zoom=1,viewZoom=1,target=anchors[current].clone(),center=target.clone();
+ let width=1,height=1,span=14,zoom=1,viewZoom=1;
+ const target=anchors[current].clone(),center=target.clone();
  let dirty=true,frame=0,stamp=0,measureStart=0,frames=0,visible=true;
  const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;measureStart=0;frames=0;dirty=true;});
  intersection.observe(canvas);
