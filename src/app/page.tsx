@@ -340,7 +340,27 @@ export default function Home() {
     try {
     if (!newTitle.trim()) return;
     let text = newDescription.trim() || fileName || "Новое задание от преподавателя";
-    if (file) { const validationError = validateUpload(file); if (validationError) { setNotice({ message: validationError, tone: "error" }); return; } const body = new FormData(); body.append("file", file); body.append("upload_preset", "physics_homework"); try { const response = await fetch("https://api.cloudinary.com/v1_1/y3gl6xsx/raw/upload", { method: "POST", body }); const result = await response.json(); if (!response.ok || !result.secure_url) throw new Error(result.error?.message || "Upload failed"); text = `Файл загружен: ${result.secure_url}`; } catch { if (demoMode) text = `Файл выбран: ${file.name}`; else { setNotice({ message: "Не удалось загрузить файл. Проверьте Cloudinary preset.", tone: "error" }); return; } } }
+    if (file) {
+      const validationError = validateUpload(file);
+      if (validationError) { setNotice({ message: validationError, tone: "error" }); return; }
+
+      if (demoMode) {
+        text = `Файл выбран: ${file.name}`;
+      } else {
+        const body = new FormData();
+        body.append("file", file);
+        body.append("upload_preset", "physics_homework");
+        try {
+          const response = await fetch("https://api.cloudinary.com/v1_1/y3gl6xsx/raw/upload", { method: "POST", body });
+          const result = await response.json();
+          if (!response.ok || !result.secure_url) throw new Error(result.error?.message || "Upload failed");
+          text = `Файл загружен: ${result.secure_url}`;
+        } catch {
+          setNotice({ message: "Не удалось загрузить файл. Проверьте Cloudinary preset.", tone: "error" });
+          return;
+        }
+      }
+    }
     const created = { icon: "📄", title: newTitle, text, due: newDue ? `Сдать до ${newDue}` : "Без дедлайна", dueDate: newDue || null, topic: newTopic, maxScore: Number(newMaxScore) || 10, time: "15 мин", tone: "blue", assignedTo: assignedStudent, teacherId: auth.currentUser?.uid || null };
     try { if (demoMode) { setItems(current => [created as typeof assignments[number], ...current]); setNotice({ message: "Демо-задание опубликовано для проверки интерфейса", tone: "success" }); } else { const id = await createPlatformAssignment(db, { ...created, ...assignmentAudience(assignedStudent, linkedStudents), title: created.title, description: created.text, level: "school", due: created.due, assignedTo: created.assignedTo, createdById: auth.currentUser?.uid || "", teacherId: auth.currentUser?.uid || "" }); setItems(current => [{ ...created, id }, ...current]); setNotice({ message: "Задание опубликовано в кабинете ученика", tone: "success" }); } setNewTitle(""); setNewDescription(""); setAssignedStudent("Все ученики"); setFileName(""); setFile(null); } catch { setNotice({ message: "Не удалось сохранить задание в базе. Проверьте вход преподавателя и правила Firestore.", tone: "error" }); }
     } finally { assignmentSaving.current = false; setPublishing(false); }
