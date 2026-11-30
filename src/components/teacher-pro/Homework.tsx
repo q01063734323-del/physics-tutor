@@ -1,4 +1,5 @@
 "use client";
+import { HomeworkFile } from "@/components/HomeworkFile";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { User } from "firebase/auth";
 import { physicsSections, type TrainerQuestion } from "@/lib/trainer-bank";
@@ -101,7 +102,7 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
         {opened===x.id&&(busy?<p role="status">Загружаем…</p>:<ul className={s.list}>{!work.length&&<li>Ответов пока нет.</li>}{work.filter(w=>tab!=="review"||w.status==="На проверке").map(w=><li key={w.id}>
           <p>{data.students.find(x=>x.id===w.userId)?.name??"Ученик"} · {w.status}</p>
           {w.trainerAnswers&&<ol>{w.trainerAnswers.map(a=><li key={a.id}>{a.text} {a.correct===true?"✓":a.correct===false?"✗":"· нужна проверка"}</li>)}</ol>}
-          {w.fileUrl?.startsWith("https://res.cloudinary.com/")&&<a href={w.fileUrl} target="_blank" rel="noreferrer">Открыть решение</a>}
+          {w.fileUrl && <HomeworkFile url={w.fileUrl}>Открыть решение</HomeworkFile>}
           <form className={s.form} onSubmit={async e=>{
             e.preventDefault();const form=new FormData(e.currentTarget);
             if(await action({action:"review",submissionId:w.id,score:form.get("score"),comment:form.get("comment"),status:form.get("status")}))await inspect(x.id);

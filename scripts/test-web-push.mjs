@@ -3,13 +3,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
-import { createECDH, randomBytes, randomUUID } from 'node:crypto';
+import { createECDH, createHash, randomBytes, randomUUID } from 'node:crypto';
 import ts from 'typescript';
 import * as webpush from 'web-push';
 import { IDBFactory } from 'fake-indexeddb';
 const require = createRequire(import.meta.url), originalNow = Date.now;
 let now = Date.parse('2026-11-21T10:00:00Z'); Date.now = () => now;
-const envNames = ['WEB_PUSH_ENABLED', 'WEB_PUSH_PUBLIC_KEY', 'WEB_PUSH_PRIVATE_KEY', 'WEB_PUSH_SUBJECT', 'PUSH_CRON_SECRET'];
+const envNames = ['CLOUDINARY_HOMEWORK_CLOUD', 'CLOUDINARY_HOMEWORK_KEY', 'CLOUDINARY_HOMEWORK_SECRET', 'WEB_PUSH_ENABLED', 'WEB_PUSH_PUBLIC_KEY', 'WEB_PUSH_PRIVATE_KEY', 'WEB_PUSH_SUBJECT', 'PUSH_CRON_SECRET'];
 const savedEnv = Object.fromEntries(envNames.map(k => [k, process.env[k]]));
 const keys = webpush.generateVAPIDKeys(); Object.assign(process.env, { WEB_PUSH_ENABLED: 'true', WEB_PUSH_PUBLIC_KEY: keys.publicKey, WEB_PUSH_PRIVATE_KEY: keys.privateKey, WEB_PUSH_SUBJECT: 'mailto:test@example.com', PUSH_CRON_SECRET: 's'.repeat(64) });
 const DELETE = Symbol('delete'), cache = new Map(), afterTasks = [];
@@ -17,7 +17,7 @@ function makeDb() {
   const records = new Map(); let mutex = Promise.resolve();
   function apply(key, data, merge = false) { const value = { ...(merge ? records.get(key) : {}) }; for (const [k, v] of Object.entries(data)) { if (v === DELETE) delete value[k]; else value[k] = structuredClone(v); } records.set(key, value); }
   function snap(key) { const data = records.get(key); return { id: key.split('/').at(-1), ref: ref(key), exists: records.has(key), get: k => data?.[k], data: () => data ? structuredClone(data) : undefined }; }
-  function ref(key) { return { key, id: key.split('/').at(-1), get: async () => snap(key), set: async (v, o) => apply(key, v, o?.merge), update: async v => { assert(records.has(key)); apply(key, v, true); }, delete: async () => records.delete(key) }; }
+  function ref(key) { return { key, id: key.split('/').at(-1), get: async () => snap(key), create: async v => { assert(!records.has(key)); apply(key, v); }, set: async (v, o) => apply(key, v, o?.merge), update: async v => { assert(records.has(key)); apply(key, v, true); }, delete: async () => records.delete(key) }; }
   function collection(name) { const filters = []; let cap = Infinity, order;
     return { where(k, op, v) { filters.push([k, op, v]); return this; }, orderBy(k) { order = k; return this; }, limit(n) { cap = n; return this; }, doc: id => ref(name + '/' + id), async get() {
       let docs = [...records.keys()].filter(k => k.startsWith(name + '/') && k.split('/').length === name.split('/').length + 1).map(snap).filter(d => filters.every(([k, op, v]) => op === '==' ? d.get(k) === v : op === '<=' ? typeof d.get(k) === 'number' && d.get(k) <= v : false));
@@ -53,6 +53,7 @@ async function load(file) {
 }
 try {
   const policy = await load('src/lib/push/policy.ts'), service = await load('src/lib/push/server.ts'), homework = await load('src/lib/push/homework.ts');
+  const files = await load('src/app/api/homework/attachment/route.ts');
   const api = await load('src/app/api/push/route.ts'), hwApi = await load('src/app/api/homework/route.ts'), cronApi = await load('src/app/api/push/dispatch/route.ts');
   const { DAY } = policy;
   assert.equal(policy.dueTime('2026-11-22'), Date.parse('2026-11-22T20:59:00Z'));
@@ -75,10 +76,95 @@ try {
   const read = await homework.readHomework(actor('alice'), first.id); assert.equal(read.assignment.id, first.id); assert.equal(read.assignment.pushRecipients, undefined);
   now = Date.parse(due) - DAY; await service.dispatchPush(db, send); assert.equal(sent.length, 4); assert(sent.slice(2).every(n => n.body.includes('сутки'))); await service.dispatchPush(db, send); assert.equal(sent.length, 4);
   const secondDue = new Date(now + 3 * DAY).toISOString(), second = await create('request-two', secondDue); await service.dispatchPush(db, send);
-  const submissionInput = { assignmentId: second.id, fileUrl: 'https://res.cloudinary.com/y3gl6xsx/raw/upload/work.pdf', fileName: 'work.pdf', fileType: 'application/pdf', fileSize: 1200, userId: 'bob', score: '100' };
-  await assert.rejects(homework.mutateHomework(actor('bob'), { action: 'submit', requestId: 'spoof', submission: submissionInput }));
-  const submitted = await homework.mutateHomework(actor('alice'), { action: 'submit', requestId: 'submitted-one', submission: submissionInput });
-  assert.equal(db.records.get('submissions/' + submitted.id).userId, 'alice'); assert.equal(db.records.get('submissions/' + submitted.id).score, '');
+  const fakePDF = '%PDF-1.4\n%%EOF\n';
+  const upload = (uid, assignmentId, body = fakePDF) => files.POST(new Request('https://physics.example/api/homework/attachment', {
+    method: 'POST', headers: {
+      Authorization: 'Bearer ' + uid, 'Content-Type': 'application/pdf', 'X-Homework-Filename': 'work.pdf',
+      ...(assignmentId ? { 'X-Homework-Assignment': assignmentId } : {}),
+    }, body,
+  }));
+  const open = (uid, fileUrl) => files.GET(new Request('https://physics.example' + fileUrl, {
+    headers: uid ? { Authorization: 'Bearer ' + uid } : {},
+  }));
+  Object.assign(process.env, { CLOUDINARY_HOMEWORK_CLOUD: 'synthetic', CLOUDINARY_HOMEWORK_KEY: 'test-key', CLOUDINARY_HOMEWORK_SECRET: 'test-secret' });
+  const originalFetch = globalThis.fetch;
+  const expectSignature = (fields, allFields) => {
+    const canonical = fields.sort().map(name => name + '=' + allFields.get(name)).join('&');
+    assert.equal(allFields.get('signature'), createHash('sha256').update(canonical + 'test-secret').digest('hex'));
+  };
+  let signedUploads = 0, signedDownloads = 0;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(new URL(url).origin, 'https://api.cloudinary.com');
+    const query = new URL(url).searchParams;
+    assert.equal(options.redirect, 'error');
+    if (url.endsWith('/raw/upload')) {
+      signedUploads++;
+      const fields = options.body;
+      assert.equal(fields.get('type'), 'authenticated');
+      assert.equal(fields.get('overwrite'), 'false');
+      assert.equal(fields.get('api_key'), 'test-key');
+      expectSignature(['overwrite', 'public_id', 'timestamp', 'type'], fields);
+      assert.equal(fields.has('upload_preset'), false);
+      assert.equal(await fields.get('file').text(), fakePDF);
+      return Response.json({ type: 'authenticated', resource_type: 'raw', public_id: fields.get('public_id'), bytes: fakePDF.length, asset_id: 'test_asset_abcdefghijkl' });
+    }
+    signedDownloads++;
+    assert.equal(new URL(url).pathname, '/v1_1/synthetic/asset/download');
+    assert.equal(query.get('asset_id'), 'test_asset_abcdefghijkl');
+    expectSignature(['asset_id', 'expires_at', 'timestamp'], query);
+    assert.equal(Number(query.get('expires_at')) - Number(query.get('timestamp')), 60);
+    return new Response(fakePDF);
+  };
+  let submitted;
+  try {
+    assert.equal((await upload('anonymous', second.id)).status, 401);
+    assert.equal((await upload('bob', second.id)).status, 403);
+    assert.equal((await upload('alice', second.id, 'this is not a PDF')).status, 400);
+    assert.equal(signedUploads, 0);
+    const uploadResponse = await upload('alice', second.id);
+    assert.equal(uploadResponse.status, 200);
+    const { fileUrl } = await uploadResponse.json();
+    assert.equal((await open('alice', fileUrl)).status, 404, 'unsubmitted files are unavailable');
+    const submissionInput = { assignmentId: second.id, fileUrl, fileSize: 42, userId: 'bob', score: '100' };
+    await assert.rejects(homework.mutateHomework(actor('bob'), { action: 'submit', requestId: 'spoof', submission: submissionInput }));
+    await assert.rejects(homework.mutateHomework(actor('alice'), { action: 'submit', requestId: 'old-public-url', submission: { ...submissionInput, fileUrl: 'https://res.cloudinary.com/y3gl6xsx/raw/upload/legacy.pdf' } }));
+    const submit = requestId => homework.mutateHomework(actor('alice'), { action: 'submit', requestId, submission: submissionInput });
+    submitted = await submit('submitted-one');
+    assert.deepEqual(await submit('submitted-one'), submitted);
+    await assert.rejects(submit('duplicate'));
+    const submission = db.records.get('submissions/' + submitted.id);
+    assert.equal(submission.userId, 'alice');
+    assert.equal(submission.score, '');
+    assert.equal(submission.fileSize, fakePDF.length);
+    assert.equal((await open(null, fileUrl)).status, 401);
+    assert.equal((await open('bob', fileUrl)).status, 404);
+    assert.equal(signedDownloads, 0);
+    for (const uid of ['alice', 'teacher']) {
+      const result = await open(uid, fileUrl);
+      assert.equal(result.status, 200);
+      assert.equal(result.headers.get('Cache-Control'), 'private, no-store');
+      assert.match(result.headers.get('Content-Disposition'), /^attachment;/);
+      assert.equal(await result.text(), fakePDF);
+    }
+    db.records.set('submissions/legacy-work', { assignmentId: second.id, userId: 'alice', fileUrl: 'https://res.cloudinary.com/y3gl6xsx/raw/upload/legacy.pdf' });
+    const oldWork = (await homework.readHomework(actor('teacher'), second.id)).submissions.find(work => work.id === 'legacy-work');
+    assert.equal(oldWork.fileUrl, 'https://res.cloudinary.com/y3gl6xsx/raw/upload/legacy.pdf', 'existing work still opens via its stored link');
+    const activeDb = db;
+    seed();
+    try {
+      const teacherUpload = await upload('teacher', null);
+      assert.equal(teacherUpload.status, 200);
+      const teacherFile = (await teacherUpload.json()).fileUrl;
+      await homework.mutateHomework(actor('teacher'), { action: 'create', requestId: 'private-handout', assignment: {
+        title: 'Вложение', description: 'Файл загружен: ' + teacherFile, audience: 'student', assignedToId: 'alice',
+      } });
+      assert.equal((await open('alice', teacherFile)).status, 200);
+      assert.equal((await open('bob', teacherFile)).status, 404);
+    } finally { db = activeDb; }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  console.log('Private homework: signed uploads and downloads, role and assignment access, replay protection and legacy links checked against a simulated provider.');
   const count = sent.length; now = Date.parse(secondDue) - DAY; await service.dispatchPush(db, send); assert.equal(sent.length, count, 'submitted homework cannot remind');
   await review(submitted.id, 'Проверено'); await service.dispatchPush(db, send); assert.equal(sent.length, count + 2); assert(sent.at(-1).body === 'Домашняя работа проверена'); assert(!JSON.stringify(sent.at(-1)).includes('скорости'));
   await review(submitted.id, 'Проверено'); await service.dispatchPush(db, send); assert.equal(sent.length, count + 2, 'unchanged review save is idempotent');

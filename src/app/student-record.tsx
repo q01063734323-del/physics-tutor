@@ -1,4 +1,5 @@
 "use client";
+import { HomeworkFile } from "@/components/HomeworkFile";
 
 import { useEffect, useState } from "react";
 import { collection, doc, getDoc, getDocs, query, serverTimestamp, updateDoc, where } from "firebase/firestore";
@@ -66,7 +67,7 @@ export default function StudentRecord({ studentId, teacher = false }: { studentI
       {record.work.map(work => <article className="assignment" key={work.id}>
         <div><b>{work.assignment}</b><p>{work.status} {work.createdAt?.toLocaleDateString("ru-RU")}</p>
           {work.score && <p>Оценка: {work.score}</p>}{work.comment && <p>{work.comment}</p>}
-          {work.fileUrl?.startsWith("https://") && <a href={work.fileUrl} target="_blank" rel="noreferrer">Открыть решение</a>}
+          {work.fileUrl && <HomeworkFile url={work.fileUrl}>Открыть решение</HomeworkFile>}
           {teacher && <form className="invite-form" onSubmit={async event => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);

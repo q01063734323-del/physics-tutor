@@ -1,6 +1,6 @@
 import 'server-only';
 import { FieldValue, type Firestore } from 'firebase-admin/firestore';
-import { validateUpload } from '../file-validation';
+import { homeworkFileId, homeworkFileReference } from './homework-file-reference';
 import { assignmentJobs, createJob, digest } from './server';
 import { cancelled, dueTime, validId } from './policy';
 import { PushError } from './http';
@@ -56,6 +56,8 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     const dueDate = raw.dueDate === null || raw.dueDate === undefined || raw.dueDate === '' ? null : text(raw.dueDate, 40);
     if (dueDate && !dueTime(dueDate)) throw new PushError('Проверьте срок сдачи.');
     const description = text(raw.description ?? raw.text, 12_000);
+    const filePrefix = 'Файл загружен: ';
+    const attachmentId = homeworkFileId(description.startsWith(filePrefix) ? description.slice(filePrefix.length) : undefined);
     const questions = raw.trainerTasks === undefined ? [] : (await import("../teacher-pro/assignment")).assignmentQuestions(raw.trainerTasks);
     if (questions.length && raw.audience === "class") throw new PushError("Выберите получателей работы с задачами.");
     const trainer = questions.length ? { trainerTasks: questions.map(q => ({ id: q.id, version: q.version })), revealTrainerSolutions: raw.revealTrainerSolutions === true } : {};
@@ -63,9 +65,23 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     const data = { title, text: description, description, topic: text(raw.topic, 200), level: text(raw.level, 40, 'school'), dueDate, due: dueDate ? `Сдать до ${dueDate}` : 'Без дедлайна',
       assignedTo: raw.audience === 'class' ? 'Все ученики' : recipients[0].email, assignedToId: raw.audience === 'class' ? null : recipients[0].id,
       audience: raw.audience === 'class' ? 'class' : 'student', teacherId: actor.user.uid, createdById: actor.user.uid, status: 'new',
-      ...trainer, icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, questions.length || Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
+      ...trainer, ...(attachmentId ? { attachmentId } : {}), icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, questions.length || Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
     const ref = db.doc(`assignments/${digest(`assignment:${actor.user.uid}:${body.requestId}`)}`);
-    await db.runTransaction(async tx => { const old = await tx.get(ref); if (old.exists) return; assignmentJobs(tx, db, ref.id, recipients.map(r => r.id), data, now, true); tx.create(ref, data); tx.create(db.doc(`pushAssignmentState/${ref.id}`), { recipients: recipients.map(r => r.id) }); });
+    await db.runTransaction(async tx => {
+      const old = await tx.get(ref);
+      if (old.exists) return;
+      if (attachmentId) {
+        const file = db.doc(`homeworkAttachments/${attachmentId}`);
+        const uploaded = (await tx.get(file)).data();
+        if (!uploaded || uploaded.ownerId !== actor.user.uid || uploaded.assignmentId !== null) {
+          throw new PushError('Вложение недоступно.', 403);
+        }
+        tx.update(file, { assignmentId: ref.id });
+      }
+      assignmentJobs(tx, db, ref.id, recipients.map(r => r.id), data, now, true);
+      tx.create(ref, data);
+      tx.create(db.doc(`pushAssignmentState/${ref.id}`), { recipients: recipients.map(r => r.id) });
+    });
     return { id: ref.id };
   }
   if (action === 'edit') {
@@ -76,32 +92,39 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     // Audience is immutable for this operation: editing cannot reissue a new-homework alert.
     const allowed: Record<string, unknown> = {};
     if ('title' in patch) { allowed.title = text(patch.title, 200); if (!allowed.title) throw new PushError('Укажите название.'); }
-    if ('description' in patch) allowed.text = allowed.description = text(patch.description, 12_000);
+    if ('description' in patch) allowed.description = text(patch.description, 12_000);
     if ('dueDate' in patch) { const due = patch.dueDate ? text(patch.dueDate, 40) : null; if (due && !dueTime(due)) throw new PushError('Проверьте срок сдачи.'); allowed.dueDate = due; allowed.due = due ? `Сдать до ${due}` : 'Без дедлайна'; }
     if ('status' in patch) { if (!['new', 'cancelled'].includes(String(patch.status))) throw new PushError('Недопустимый статус.'); allowed.status = patch.status; }
     const roster = await students(actor);
     await db.runTransaction(async tx => {
       const row = await tx.get(ref), state = await tx.get(db.doc(`pushAssignmentState/${ref.id}`)), a = row.data(); if (!a || a.teacherId !== actor.user.uid) throw new PushError('Нет доступа к работе.', 403);
       if ('dueDate' in allowed && allowed.dueDate !== a.dueDate) assignmentJobs(tx, db, ref.id, state.get('recipients') || (validId(a.assignedToId) ? [a.assignedToId] : roster.map(s => s.id)), { dueDate: allowed.dueDate }, now, false);
+      if ('description' in allowed && !a.attachmentId) allowed.text = allowed.description;
       tx.update(ref, { ...allowed, updatedAt: FieldValue.serverTimestamp() });
     }); return { id: ref.id };
   }
   if (action === 'submit') {
     if (actor.teacher) throw new PushError('Для проверки выберите работу в профиле ученика.', 403);
     const raw = body.submission as Record<string, unknown>; if (!raw || !validId(raw.assignmentId) || !validId(body.requestId)) throw new PushError('Нет задания или идентификатора отправки.');
-    const error = validateUpload({ name: String(raw.fileName || ''), type: String(raw.fileType || ''), size: Number(raw.fileSize) }); if (error) throw new PushError(error);
-    const fileUrl = text(raw.fileUrl, 2048); let url; try { url = new URL(fileUrl); } catch { throw new PushError('Недопустимый файл.'); }
-    if (url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' || !url.pathname.startsWith('/y3gl6xsx/')) throw new PushError('Используйте загруженный файл решения.');
+    const attachmentId = homeworkFileId(raw.fileUrl);
+    if (!attachmentId) throw new PushError('Загрузите решение через кабинет.');
+    const fileUrl = homeworkFileReference(attachmentId);
     const assignment = await db.doc(`assignments/${raw.assignmentId}`).get(), a = assignment.data();
     if (!a || !await canReadAssignment(actor, a) || cancelled(a.status)) throw new PushError('Работа недоступна.', 403);
     if (Array.isArray(a.trainerTasks) && a.trainerTasks.length) throw new PushError("Отправьте ответы через форму задания.", 409);
     const ref = db.doc(`submissions/${digest(`submission:${actor.user.uid}:${body.requestId}`)}`);
     await db.runTransaction(async tx => {
       const old = await tx.get(ref), latest = await tx.get(assignment.ref); if (old.exists) return;
-      if (cancelled(latest.get('status'))) throw new PushError('Работа отменена.', 409);
+      if (!latest.exists || cancelled(latest.get('status'))) throw new PushError('Работа отменена.', 409);
+      const file = db.doc(`homeworkAttachments/${attachmentId}`);
+      const uploaded = (await tx.get(file)).data();
+      if (!uploaded || uploaded.ownerId !== actor.user.uid || uploaded.assignmentId !== assignment.id || uploaded.submissionId) {
+        throw new PushError('Вложение недоступно.', 403);
+      }
+      tx.update(file, { submissionId: ref.id });
       tx.create(ref, { assignmentId: assignment.id, assignment: a.title, assignmentText: a.text || a.description || '', teacherId: a.teacherId,
         userId: actor.user.uid, user: actor.user.email, status: 'На проверке', score: '', comment: '', reviewedBy: null,
-        fileUrl, fileName: text(raw.fileName, 250), fileType: text(raw.fileType, 150), fileSize: Number(raw.fileSize), createdAt: FieldValue.serverTimestamp() });
+        fileUrl, fileName: uploaded.name, fileType: uploaded.type, fileSize: uploaded.size, createdAt: FieldValue.serverTimestamp() });
     }); return { id: ref.id };
   }
   if (action === 'review') {
