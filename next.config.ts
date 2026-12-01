@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: { "*": ["./.local/pdf-imports/**", "./tmp/pdfs/**"] },
   async headers() {
     return [
+      { source: "/royale/chest-preview/models/:file", headers: [
+        { key: "Cache-Control", value: "public, max-age=86400" },
+      ] },
+      { source: "/royale/chests/:file", headers: [
+        { key: "Cache-Control", value: "public, max-age=86400" },
+      ] },
       { source: "/sw.js", headers: [
         { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
         { key: "Service-Worker-Allowed", value: "/" },

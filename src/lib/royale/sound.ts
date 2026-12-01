@@ -1,7 +1,7 @@
 import { soundtrack, soundtrackPath, type Track } from './soundtrack';
 
 const transition = 1.75;
-type Effect = 'hit' | 'spawn' | 'collapse' | 'fire' | 'correct' | 'wrong' | 'select' | 'start' | 'menu';
+type Effect = 'hit' | 'spawn' | 'collapse' | 'fire' | 'correct' | 'wrong' | 'select' | 'start' | 'menu' | 'chest-click' | 'chest-lock' | 'chest-lid' | 'chest-reward';
 type Voice = { track: Track; source: AudioBufferSourceNode; gain: GainNode; start: number; offset: number; fadeIn: number; fadeOut?: { start: number; end: number; gain: number } };
 const loops = (track: Track) => track === 'menu' || track === 'arena';
 
@@ -203,20 +203,23 @@ export class RoyaleSound {
       hit: [133, 75, .09], spawn: [330, 510, .14], collapse: [108, 39, .32],
       fire: [420, 64, .21], correct: [480, 820, .22], wrong: [200, 98, .16],
       select: [415, 290, .07], start: [220, 360, .20], menu: [370, 470, .08],
+      'chest-click': [482, 388, .075], 'chest-lock': [740, 330, .14],
+      'chest-lid': [100, 185, .36], 'chest-reward': [523, 784, .34],
     };
     const [from, to, length] = tones[kind];
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
-    oscillator.type = kind === 'fire' || kind === 'collapse' ? 'triangle' : 'sine';
-    oscillator.frequency.setValueAtTime(from, now);
-    oscillator.frequency.exponentialRampToValueAtTime(to, now + length * .8);
-    gain.gain.setValueAtTime(.0001, now);
-    gain.gain.exponentialRampToValueAtTime(.33, now + .009);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + length);
+    const start = now + (kind === 'chest-lid' ? .12 : 0);
+    oscillator.type = kind === 'fire' || kind === 'collapse' || kind === 'chest-lid' ? 'triangle' : 'sine';
+    oscillator.frequency.setValueAtTime(from, start);
+    oscillator.frequency.exponentialRampToValueAtTime(to, start + length * .8);
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(.33, start + .009);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + length);
     oscillator.connect(gain).connect(this.effectsBus);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-    oscillator.start(now);
-    oscillator.stop(now + length);
+    oscillator.start(start);
+    oscillator.stop(start + length);
 
     if (kind === 'hit' || kind === 'fire' || kind === 'collapse') {
       if (!this.noise) {

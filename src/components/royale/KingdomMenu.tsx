@@ -21,9 +21,9 @@ export const kingdomTabs = [
 export type KingdomTab = 'home' | typeof kingdomTabs[number][0];
 const ru = new Intl.NumberFormat('ru-RU');
 
-export function KingdomShell({tab,profile,practice,name,onNavigate,onSettings,children}:{
+export function KingdomShell({tab,profile,practice,name,onNavigate,onSettings,children,afterNavigation}:{
  tab:KingdomTab; profile:RoyaleProfile|null; practice:boolean; name?:string|null;
- onNavigate:(tab:KingdomTab)=>void; onSettings:()=>void; children:ReactNode;
+ onNavigate:(tab:KingdomTab)=>void; onSettings:()=>void; children:ReactNode; afterNavigation?:ReactNode;
 }){
  const league=profile?leagueProgress(profile.trophies).current:null;
  return <main className={k.shell} data-tab={tab}>
@@ -47,6 +47,7 @@ export function KingdomShell({tab,profile,practice,name,onNavigate,onSettings,ch
     {kingdomTabs.map(([id,label])=><button type="button" key={id} aria-current={tab===id?'page':undefined} onClick={()=>onNavigate(id)}>
      {tab==='home'?<KingdomMenuMedal name={id}/>:id==='stats'?<KingdomMark name="stats"/>:<RoyaleIcon name={id==='battle'?'swords':id==='collection'?'deck':'progress'}/>}<span>{label}</span></button>)}
    </nav>
+   {afterNavigation}
    <footer className={k.footer}>
     <span>{practice?'Локальная практика':'Личный профиль'}</span>
     {process.env.NEXT_PUBLIC_ROYALE_BETA !== 'false' && <Link href="/royale/feedback">Отзыв о бете</Link>}

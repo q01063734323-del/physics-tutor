@@ -1,7 +1,7 @@
 import assert from'node:assert/strict';import fs from'node:fs/promises';import os from'node:os';import path from'node:path';import{createRequire}from'node:module';import ts from'typescript';
 const folder=await fs.mkdtemp(path.join(os.tmpdir(),'royale-api-')),require=createRequire(import.meta.url),originalNow=Date.now;let now=Date.now();Date.now=()=>now;
 try{
- const names={'config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
+ const names={'config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','chest-ledger':'src/lib/royale/chest-ledger.ts','chests':'src/lib/royale/chests.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
  const aliases={'firebase-admin':'admin','trainer-bank':'trainer','trainer-public':'public','published-trainer-server':'bank'};
  for(const [name,file]of Object.entries(names)){let source=(await fs.readFile(file,'utf8')).replace(/import ['"]server-only['"];?/g,'');source=source.replace(/from\s*(['"])([^'"]+)\1/g,(_,quote,module)=>`from ${quote}${module.startsWith('node:')?module:module.endsWith('.json')?path.resolve(path.dirname(file),module):'./'+(aliases[path.basename(module)]||path.basename(module))}${quote}`);await fs.writeFile(path.join(folder,name+'.js'),ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText);}
  await fs.writeFile(path.join(folder,'admin.js'),`
@@ -55,6 +55,49 @@ try{
  assert.deepEqual([aliceLearning.attempts,aliceLearning.solved,aliceLearning.accuracy],[1,1,100]);
  assert.deepEqual([bobLearning.attempts,bobLearning.solved,bobLearning.accuracy],[1,0,0]);
  assert(!JSON.stringify(aliceLearning).includes('private'));
+
+ const priorSwitch=process.env.ROYALE_CHESTS_ENABLED;
+ try {
+  delete process.env.ROYALE_CHESTS_ENABLED;
+  assert.deepEqual(await (await api.GET(req('GET','alice',null,'?view=chests'))).json(),{enabled:false});
+  await call('alice',{action:'chest-open',chestId:'silver-1'},404);
+  process.env.ROYALE_CHESTS_ENABLED='true';
+  assert.equal((await api.GET(req('GET',null,null,'?view=chests'))).status,401);
+  assert.equal((await api.GET(req('GET','alice',null,'?view=chests'))).status,200);
+  await call('alice',{action:'chest-open',chestId:'silver-1',coins:1000000},404);
+  await call('alice',{action:'chest-open',chestId:'silver-1/another-user'},400);
+  const {earnMatchChests}=require(path.join(folder,'chest-ledger.js'));
+  const {normalizeProfile}=require(path.join(folder,'progress.js'));
+  const store=require(path.join(folder,'admin.js')).getFirebaseAdmin().adminDb;
+  const before=normalizeProfile(db.get('royaleProfiles/alice'));
+  const sameTopic=Array.from({length:10},(_,i)=>({questionId:'new-'+i,correct:true,topics:['Механика']}));
+  const after={...before,trophies:300};
+  await store.runTransaction(tx=>earnMatchChests(store,tx,'alice','test-win',before,after,true,sameTopic,['Механика'],now));
+  const readChests=async(user)=>(await (await api.GET(req('GET',user,null,'?view=chests'))).json()).inventory;
+  assert.deepEqual(Object.values((await readChests('alice')).slots).map(slot=>slot.count),[1,1,1,1]);
+  assert.deepEqual(Object.values((await readChests('bob')).slots).map(slot=>slot.count),[0,0,0,0]);
+  await call('bob',{action:'chest-open',chestId:'silver-1'},404);
+  for(const [tier,coins,xp] of [['silver',50,20],['gold',150,50],['magic',300,100],['legendary',500,250]]){
+   const snapshot=db.get('royaleProfiles/alice');
+   const claim=await call('alice',{action:'chest-open',chestId:tier+'-1',coins:999999,xp:999999});
+   assert.equal(claim.profile.coins,snapshot.coins+coins);
+   assert.equal(claim.profile.xp,snapshot.xp+xp);
+   assert.equal(claim.inventory.slots[tier].count,0);
+   now+=5000;
+   const retry=await call('alice',{action:'chest-open',chestId:tier+'-1'});
+   assert.equal(retry.replay,true);
+   assert.deepEqual(retry.event,claim.event);
+   assert.deepEqual(retry.profile,claim.profile);
+  }
+  await store.runTransaction(tx=>earnMatchChests(store,tx,'alice','league-reentry',before,after,false,sameTopic,['Механика'],now));
+  assert.deepEqual(Object.values((await readChests('alice')).slots).map(slot=>slot.count),[0,0,0,0]);
+  const wrongFirst=Array.from({length:7},(_,i)=>({questionId:'wrong-first-'+i,correct:i>=2,topics:['Оптика']}));
+  await store.runTransaction(tx=>earnMatchChests(store,tx,'bob','test-accuracy',normalizeProfile(undefined),normalizeProfile(undefined),false,wrongFirst,['Оптика'],now));
+  await store.runTransaction(tx=>earnMatchChests(store,tx,'bob','retry-wrong',normalizeProfile(undefined),normalizeProfile(undefined),false,wrongFirst.map(a=>({...a,correct:true})),['Оптика'],now));
+  assert.equal((await readChests('bob')).slots.magic.count,0);
+ }finally{
+  if(priorSwitch===undefined)delete process.env.ROYALE_CHESTS_ENABLED;else process.env.ROYALE_CHESTS_ENABLED=priorSwitch;
+ }
 
  console.log('Royale API checks passed: real 1361-task adapter, concealed answer keys, role/owner boundaries, server grading, no reward on wrong/repeated answers, receipt chronology and retries, replay-derived outcomes, no forfeit farming, idempotent awards, stale active-match recovery, upgrade/deck constraints, teacher settings and student isolation. Firebase I/O mocked.');
 }finally{Date.now=originalNow;await fs.rm(folder,{recursive:true,force:true});}

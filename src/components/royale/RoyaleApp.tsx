@@ -9,6 +9,7 @@ import { RoyalePreferences, useRoyalePreferences } from './RoyalePreferences';
 import { KingdomShell, KingdomHome, KingdomBattleSetup, type KingdomTab } from './KingdomMenu';
 import { KingdomDialog } from './KingdomDialog';
 import { KingdomProgress } from './KingdomProgress';
+import { RoyaleChests } from './RoyaleChests';
 import { RoyaleIcon } from './RoyaleIcon';
 import { RoyaleSound } from '@/lib/royale/sound';
 import s from './Royale.module.css';
@@ -84,7 +85,8 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
  </div>:active?<div className={k.actions}>
   <p>На аккаунте есть незавершённый матч.</p><button disabled={busy} onClick={()=>void closeActive()}>Закрыть незавершённый бой</button>
  </div>:<button className={k.goldButton} disabled={busy||!catalog||!preferencesReady} onClick={()=>void start()}>{busy?'Готовим арену…':'В бой'} <RoyaleIcon name="swords"/></button>;
- return <KingdomShell tab={tab} profile={profile} name={user?.displayName} practice={practice} onNavigate={navigate} onSettings={()=>setSettingsOpen(true)}>
+ return <KingdomShell tab={tab} profile={profile} name={user?.displayName} practice={practice} onNavigate={navigate} onSettings={()=>setSettingsOpen(true)}
+  afterNavigation={profile&&tab==='home'&&user&&!practice?<RoyaleChests user={user} audio={audio} preferences={preferences} onProfile={setProfile}/>:null}>
   {error&&<p className={k.alert} role="alert">{error}</p>}
   {!profile&&error&&<button className={k.subButton} onClick={()=>{setError('');setLoadRevision(value=>value+1);}}>Повторить загрузку</button>}
   {notice&&<div className={k.notice} role="status">{notice}<button aria-label="Скрыть сообщение" onClick={()=>setNotice('')}>×</button></div>}
