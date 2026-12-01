@@ -130,7 +130,10 @@ export async function openChest(db: Firestore, uid: string, id: unknown) {
     if (!event) throw new ChestError('Сундук не найден.', 404);
     const ledger = readLedger(ledgerSnapshot.data());
     const profile = normalizeProfile(profileSnapshot.data());
-    if (event.openedAt !== null) return { event, inventory: inventory(ledger), profile, replay: true };
+    if (event.openedAt !== null) {
+      if (advancementEnabled()) profile.advancement = advancementFor(profile);
+      return { event, inventory: inventory(ledger), profile, replay: true };
+    }
     if (id !== chestId(event.tier, ledger.opened[event.tier] + 1)) throw new ChestError('Сначала откройте следующий сундук из панели.', 409);
     const opened = { ...event, openedAt: Date.now(), reward: { ...event.reward } };
     if (advancementEnabled()) {

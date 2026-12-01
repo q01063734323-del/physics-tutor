@@ -5,7 +5,6 @@ import type { User } from 'firebase/auth';
 import { chestArt, chestRules, chestTiers, chestTypes, type ChestEvent, type ChestInventory, type ChestTier } from '@/lib/royale/chests';
 import { frameArt, frames, pointsForChest, titles } from '@/lib/royale/advancement';
 import { Points } from './RoyaleAdvancement';
-import a from './RoyaleAdvancement.module.css';
 import { royaleRequest } from '@/lib/royale/client';
 import type { RoyaleProfile } from '@/lib/royale/progress';
 import type { RoyaleSound } from '@/lib/royale/sound';
@@ -17,10 +16,18 @@ const ChestScene = lazy(() => import('./RoyaleChestScene'));
 type Inbox = { enabled: false } | { enabled: true; inventory: ChestInventory };
 type Claim = { event: ChestEvent; inventory: ChestInventory; profile: RoyaleProfile; replay: boolean };
 
-function Preview({ tier }: { tier: ChestTier }) {
+function RewardMetric({ kind, amount, label }: { kind: 'coin' | 'xp' | 'points'; amount: number; label: string }) {
+  return <div className={s.metric} data-kind={kind}>
+    {/* eslint-disable-next-line @next/next/no-img-element -- Small local transparent icons. */}
+    <img src={frameArt + kind + '.webp'} alt="" width="44" height="44"/>
+    <strong>+{amount} <span>{label}</span></strong>
+  </div>;
+}
+
+function Preview({ tier, immediate = false }: { tier: ChestTier; immediate?: boolean }) {
   // Native lazy loading keeps preview art out of the arena and below-the-fold requests.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={chestArt + tier + '-v2.webp'} alt="" width="454" height="400" loading="lazy" decoding="async" />;
+  return <img src={chestArt + tier + '-v2.webp'} alt="" width="454" height="400" loading={immediate ? "eager" : "lazy"} decoding="async" />;
 }
 
 export function RoyaleChests({ user, audio, preferences, progression, onProfile }: {
@@ -183,7 +190,7 @@ function ChestReveal({ event, audio, preferences, onClose }: {
         <button type="button" className={s.close} aria-label="Закрыть сундук" onClick={revealed ? onClose : reveal}>×</button></header>
       <div className={s.scene} data-chest-model={sceneLoaded ? '3d' : 'static'}>
         <div className={s.rays} aria-hidden="true"/>
-        {!sceneLoaded && <Preview tier={event.tier}/>}
+        {!sceneLoaded && <Preview tier={event.tier} immediate/>}
         {animate && (!revealed || sceneLoaded) && <Suspense fallback={null}><ChestScene tier={event.tier} quality={preferences.quality} opened={revealed}
           onLoaded={loadScene} onFail={failScene} onOpen={soundOpening} onReveal={reveal}/></Suspense>}
         {revealed && animate && <div className={s.particles} aria-hidden="true">
@@ -191,14 +198,16 @@ function ChestReveal({ event, audio, preferences, onClose }: {
             <i key={i} style={{ rotate: (i * 137.5) + 'deg', animationDelay: (i % 5) * 55 + 'ms' }}/>)}</div>}
       </div>
       <footer className={s.result}>
-        {revealed ? <><div className={s.award} role="status"><span>+{event.reward.coins} монет</span><span>+{event.reward.xp} XP</span>
-          {event.reward.points!==undefined&&<div><Points amount={event.reward.points}/></div>}
-          {event.reward.frame&&<div className={a.rewardCard}>
+        {revealed ? <><div className={s.award} role="status">
+          <RewardMetric kind="coin" amount={event.reward.coins} label="монет"/>
+          <RewardMetric kind="xp" amount={event.reward.xp} label="XP"/>
+          {event.reward.points!==undefined&&<RewardMetric kind="points" amount={event.reward.points} label="оч. прокачки"/>}
+          {event.reward.frame&&<div className={s.cosmetic}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Local cosmetic artwork. */}
-            <img src={frameArt + event.reward.frame + '.webp'} alt="" width="66" height="66"/>
+            <img src={frameArt + event.reward.frame + '.webp'} alt="" width="82" height="82"/>
             <div><small>Рамка профиля</small><strong>{frames[event.reward.frame].name}</strong></div>
           </div>}
-          {event.reward.title&&<div className={a.rewardCard}><div><small>Титул</small>
+          {event.reward.title&&<div className={s.cosmetic}><div><small>Титул</small>
             <strong>{titles[event.reward.title].name}</strong><small>{titles[event.reward.title].condition}</small></div></div>}
         </div>
           <button type="button" className={s.continue} onClick={onClose}>Продолжить</button></>

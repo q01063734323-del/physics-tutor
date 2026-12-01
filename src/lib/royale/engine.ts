@@ -1,4 +1,4 @@
-import {balance,cards,starterDeck,isSpell,validDeck,levelScale,type CardId,type Difficulty,type Side}from'./config';
+import {balance,cards,starterDeck,isSpell,validDeck,cardCombatStats,type CardId,type Difficulty,type Side}from'./config';
 export type Unit={id:number;side:Side;card:CardId;x:number;y:number;hp:number;maxHp:number;attackAt:number;hitAt:number;level:number;lane:number;facing:number;lastAttack:number;slowUntil:number;bornAt:number;chargeReady:boolean;travelled:number};
 export type Tower={id:number;side:Side;kind:'king'|'guard';x:number;y:number;hp:number;maxHp:number;attackAt:number;hitAt:number;radius:number};
 export type Projectile={id:number;side:Side;fromX:number;fromY:number;x:number;y:number;toX:number;toY:number;targetId:number|null;damage:number;splash:number;start:number;end:number;kind:'arrow'|'fire'|'comet'|'ice';buildingScale:number;slow:number};
@@ -11,9 +11,9 @@ const distance=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(a.x-b.x
 function random(state:Battle){let x=state.seed|0;x^=x<<13;x^=x>>>17;x^=x<<5;state.seed=x>>>0;return (state.seed>>>0)/4294967296;}
 function effect(state:Battle,x:number,y:number,kind:Effect['kind'],side:Side,card?:CardId){state.effects.push({id:state.nextId++,x,y,kind,at:state.tick,side,...(card?{card}:{})});}
 function botDeck(seed:number,difficulty:Difficulty):CardId[]{if(difficulty==='novice')return starterDeck;const decks:CardId[][]=[['sentinel','spears','rider','ember','dragon','frost','meteor','hunters'],['giant','archers','skeletons','ballista','frost','mage','fireball','guardians'],['rider','hunters','sentinel','spears','ballista','ember','dragon','fireball']];return decks[(seed>>>0)%decks.length];}
-export function createBattle(seed:number,difficulty:Difficulty='novice',deck:CardId[]=starterDeck,levels:Battle['levels']={}):Battle{
+export function createBattle(seed:number,difficulty:Difficulty='novice',deck:CardId[]=starterDeck,levels:Battle['levels']={},version=balance.version):Battle{
  if(!validDeck(deck))throw Error('Нужна колода из восьми разных карт.');
- const state:Battle={version:balance.version,seed:seed||1,tick:0,nextId:10,difficulty,energy:balance.startEnergy,botEnergy:balance.startEnergy,hand:deck.slice(0,4),queue:deck.slice(4),botHand:botDeck(seed,difficulty).slice(0,4),botQueue:botDeck(seed,difficulty).slice(4),units:[],towers:[],projectiles:[],effects:[],rewardIds:[],played:{},levels:{...levels},result:null,botNextAt:60,lastBotLane:110,lastBotCard:null,damage:{player:0,bot:0}};
+ const state:Battle={version,seed:seed||1,tick:0,nextId:10,difficulty,energy:balance.startEnergy,botEnergy:balance.startEnergy,hand:deck.slice(0,4),queue:deck.slice(4),botHand:botDeck(seed,difficulty).slice(0,4),botQueue:botDeck(seed,difficulty).slice(4),units:[],towers:[],projectiles:[],effects:[],rewardIds:[],played:{},levels:{...levels},result:null,botNextAt:60,lastBotLane:110,lastBotCard:null,damage:{player:0,bot:0}};
  for(const side of ['player','bot'] as Side[]){const y=side==='player'?594:126;for(const x of [110,310])state.towers.push({id:state.nextId++,side,kind:'guard',x,y,hp:balance.tower.guardHp,maxHp:balance.tower.guardHp,attackAt:0,hitAt:-100,radius:27});state.towers.push({id:state.nextId++,side,kind:'king',x:210,y:side==='player'?658:62,hp:balance.tower.kingHp,maxHp:balance.tower.kingHp,attackAt:0,hitAt:-100,radius:33});}return state;
 }
 export function canPlace(state:Battle,card:CardId,x:number,y:number,side:Side='player'){
@@ -27,11 +27,11 @@ function spendAndDeploy(state:Battle,side:Side,card:CardId,x:number,y:number){
  if(index<0||energy<definition.cost||!canPlace(state,card,x,y,side)||state.units.length+definition.count>balance.maxUnits)return false;
  if(side==='player'){state.energy-=definition.cost;state.played[card]=(state.played[card]||0)+1;}else state.botEnergy-=definition.cost;
  hand[index]=queue.shift()!;queue.push(card);
- if(isSpell(card)){state.projectiles.push({id:state.nextId++,side,fromX:210,fromY:side==='player'?684:36,x:210,y:side==='player'?684:36,toX:x,toY:y,targetId:null,damage:definition.damage*levelScale(side==='player'?state.levels[card]||1:1),splash:definition.splash!,start:state.tick,end:state.tick+(card==='meteor'?24:14),kind:'comet',buildingScale:.35,slow:0});return true;}
+ if(isSpell(card)){state.projectiles.push({id:state.nextId++,side,fromX:210,fromY:side==='player'?684:36,x:210,y:side==='player'?684:36,toX:x,toY:y,targetId:null,damage:cardCombatStats(card,side==='player'?state.levels[card]||1:1,state.version).damage,splash:definition.splash!,start:state.tick,end:state.tick+(card==='meteor'?24:14),kind:'comet',buildingScale:.35,slow:0});return true;}
  for(let n=0;n<definition.count;n++){
   const offset=definition.count===1?0:(n-(definition.count-1)/2)*(definition.radius*2+3);let ux=clamp(x+offset,18,402),uy=clamp(y+(n%2)*13,18,702);
   for(const t of state.towers)if(t.hp>0&&distance(t,{x:ux,y:uy})<t.radius+definition.radius+3){const angle=Math.atan2(uy-t.y,ux-t.x)||Math.PI/2;ux=t.x+Math.cos(angle)*(t.radius+definition.radius+4);uy=t.y+Math.sin(angle)*(t.radius+definition.radius+4);}
-  const level=side==='player'?state.levels[card]||1:1,hp=definition.hp*levelScale(level);state.units.push({id:state.nextId++,side,card,x:clamp(ux,18,402),y:side==='player'?Math.max(balance.riverBottom+18,uy):Math.min(balance.riverTop-18,uy),hp,maxHp:hp,attackAt:state.tick+8,hitAt:-100,level,lane:x<210?110:310,facing:side==='player'?-Math.PI/2:Math.PI/2,lastAttack:-100,slowUntil:0,bornAt:state.tick,chargeReady:Boolean(definition.charge),travelled:0});effect(state,ux,uy,'spawn',side);
+  const level=side==='player'?state.levels[card]||1:1,hp=cardCombatStats(card,level,state.version).hp;state.units.push({id:state.nextId++,side,card,x:clamp(ux,18,402),y:side==='player'?Math.max(balance.riverBottom+18,uy):Math.min(balance.riverTop-18,uy),hp,maxHp:hp,attackAt:state.tick+8,hitAt:-100,level,lane:x<210?110:310,facing:side==='player'?-Math.PI/2:Math.PI/2,lastAttack:-100,slowUntil:0,bornAt:state.tick,chargeReady:Boolean(definition.charge),travelled:0});effect(state,ux,uy,'spawn',side);
  }return true;
 }
 export function applyCommand(state:Battle,command:GameCommand){
@@ -98,7 +98,7 @@ export function stepBattle(state:Battle){
  for(const tower of state.towers){if(tower.hp<=0||state.tick<tower.attackAt)continue;const target=state.units.filter(u=>u.side!==tower.side&&u.hp>0&&distance(u,tower)<balance.tower.range+cards[u.card].radius).sort((a,b)=>distance(a,tower)-distance(b,tower))[0];if(target){projectile(state,tower,target,balance.tower.damage);tower.attackAt=state.tick+Math.round(balance.tower.cooldownSeconds*1000/balance.tickMs);}}
  for(const unit of state.units){if(unit.hp<=0)continue;const definition=cards[unit.card];if(definition.lifetime&&state.tick-unit.bornAt>=definition.lifetime*20){unit.hp=0;effect(state,unit.x,unit.y,'collapse',unit.side);continue;}const target=nearestTarget(state,unit);if(!target)continue;
   if(distance(unit,target)<=definition.range+('radius'in target?target.radius:cards[target.card].radius)){if(state.tick>=unit.attackAt){unit.facing=Math.atan2(target.y-unit.y,target.x-unit.x);unit.lastAttack=state.tick;
-   const amount=definition.damage*levelScale(unit.level)*(unit.chargeReady&&unit.travelled>=40?(definition.charge||1):1);unit.chargeReady=false;
+   const amount=cardCombatStats(unit.card,unit.level,state.version).damage*(unit.chargeReady&&unit.travelled>=40?(definition.charge||1):1);unit.chargeReady=false;
    if(definition.suicide){for(const victim of [...state.units,...state.towers])if(victim.side!==unit.side&&victim.hp>0&&distance(victim,target)<=(definition.splash||0)+('radius'in victim?victim.radius:cards[victim.card].radius))damage(state,victim,amount,unit.side);unit.hp=0;effect(state,unit.x,unit.y,'fire',unit.side);}else projectile(state,unit,target,amount,definition.splash);
    unit.attackAt=state.tick+Math.round(definition.cooldown*1000/balance.tickMs*(state.tick<unit.slowUntil?1.5:1));}}else move(state,unit,target,dt);
  }
@@ -110,7 +110,7 @@ export function stepBattle(state:Battle){
  state.projectiles=state.projectiles.filter(p=>p.end>state.tick);state.units=state.units.filter(u=>u.hp>0);state.effects=state.effects.filter(e=>state.tick-e.at<20).slice(-100);finish(state);
 }
 export function advanceBattle(state:Battle,tick:number){if(!Number.isInteger(tick)||tick<state.tick||tick>balance.matchSeconds*1000/balance.tickMs)throw Error('Некорректное время матча.');while(state.tick<tick&&!state.result)stepBattle(state);return state;}
-export function replayBattle(seed:number,difficulty:Difficulty,deck:CardId[],levels:Battle['levels'],commands:GameCommand[],endTick:number){
- if(commands.length>balance.maxCommands)throw Error('Слишком много действий.');const state=createBattle(seed,difficulty,deck,levels);let last=0;
+export function replayBattle(seed:number,difficulty:Difficulty,deck:CardId[],levels:Battle['levels'],commands:GameCommand[],endTick:number,version=balance.version){
+ if(commands.length>balance.maxCommands)throw Error('Слишком много действий.');const state=createBattle(seed,difficulty,deck,levels,version);let last=0;
  for(const command of commands){if(!Number.isInteger(command.tick)||command.tick<last||command.tick>endTick)throw Error('Нарушен порядок действий.');advanceBattle(state,command.tick);if(!applyCommand(state,command))throw Error('Недопустимая карта, позиция или энергия.');last=command.tick;}return advanceBattle(state,endTick);
 }

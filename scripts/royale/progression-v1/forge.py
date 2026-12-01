@@ -5,7 +5,8 @@ import sys
 import bpy
 from mathutils import Vector
 
-OUT = Path(sys.argv[sys.argv.index("--") + 1])
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+OUT = Path(ARGS[0])
 OUT.mkdir(parents=True, exist_ok=True)
 KITS = {
     "motion":("1683ba","a6efff","64dfff","orbit"), "newton":("536378","d9ebff","9bbef2","gear"),
@@ -124,6 +125,40 @@ def insignia(symbol,m,x=0,y=1.09,s=1):
             gem(x+i*s,y+j*s,.245,.069,.069,m)
 
 
+def honor_details(key, base, edge, hot):
+    if key == 'gold':
+        crest = [(-.47,1.05),(-.38,1.24),(-.15,1.24),(0,1.41),(.15,1.24),(.38,1.24),(.47,1.05),(0,.95)]
+        tile('Champion gold brow',crest,.205,.117,base,.024)
+        for side in (-1,1):
+            path([(side*x,y,.18) for x,y in ((.42,-.99),(.73,-.84),(1.00,-.57),(1.20,-.23))],.027,edge)
+            for x,y in ((.68,-.91),(.91,-.76),(1.08,-.57),(1.19,-.36),(1.24,-.15)):
+                for offset in (-1,1):
+                    blade = [(side*x,y),(side*(x+.13*offset),y+.08),(side*(x+.09*offset),y+.20),(side*(x-.024),y+.095)]
+                    tile('Laurel fan',blade,.185,.09,edge,.021)
+    if key == 'master':
+        violet = material('Amethyst facets','833bef',.52,.47)
+        for side in (-1,1):
+            for x,y,r in ((.99,.60,.13),(1.16,.22,.11),(1.15,-.29,.15),(.95,-.66,.12)):
+                shard = [(side*(x-r),y),(side*x,y-r*.65),(side*(x+r),y+.02),(side*x,y+r*1.72)]
+                tile('Amethyst mount',shard,.165,.118,edge,.025)
+                gem(side*x,y+.037,.247,r*.78,r*1.06,violet)
+        tile('Master crest wings',[(-.53,1.10),(-.39,1.28),(-.12,1.18),(0,1.33),(.12,1.18),(.39,1.28),(.53,1.10),(0,.96)],.188,.09,edge,.022)
+        gem(0,-1.15,.269,.135,.21,violet)
+    if key == 'legend':
+        crown = [(-.52,1.035),(-.53,1.29),(-.29,1.20),(0,1.45),(.29,1.20),(.53,1.29),(.52,1.035),(.34,.977),(-.34,.977)]
+        tile('Legend forged crown',crown,.273,.157,edge,.035)
+        inlay = [(-.365,1.07),(-.36,1.18),(-.18,1.138),(0,1.331),(.18,1.138),(.36,1.18),(.365,1.07),(0,1.015)]
+        tile('Crown recessed gold',inlay,.302,.073,base,.025)
+        gem(0,1.19,.347,.082,.10,hot)
+        for side in (-1,1):
+            mount = [(side*.92,-.38),(side*1.09,-.58),(side*1.34,-.42),(side*1.38,-.13),(side*1.24,.14),(side*1.03,-.05)]
+            tile('Legend crystal flank',mount,.225,.145,edge,.038)
+            gem(side*1.18,-.21,.294,.15,.23,hot)
+            gem(side*.67,-.91,.236,.102,.127,hot)
+        tile('Legend bottom prism mount',[(-.32,-1),(-.175,-1.15),(0,-1.36),(.175,-1.15),(.32,-1),(0,-1.05)],.236,.11,edge,.029)
+        gem(0,-1.17,.302,.115,.143,hot)
+
+
 def scene(key):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     colors=KITS[key]
@@ -156,6 +191,7 @@ def scene(key):
         for i,hexcode in enumerate(('ec6bff','70fcff','ffe685')):
             band=material('Spectrum '+str(i),hexcode,.6,.35)
             ring(1.047+i*.014,.010,.143,band)
+    honor_details(key, base, edge, hot)
     return bpy.context.scene
 
 
@@ -183,7 +219,31 @@ def camera_and_lights(current, zoom=2.93):
     current.render.image_settings.color_mode='RGBA'
 
 
-for key in list(KITS)+['points']:
+for key in ARGS[1:] or [*KITS,'points','coin','xp']:
+    if key in ('coin','xp'):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        s=bpy.context.scene
+        gold=material('Bright minted gold','ffbb33',.80)
+        blue=material('Azure enamel','2580ed',.51,.19)
+        silver=material('Light edge','b5e9ff',.79)
+        dark=material('Mint relief','8d4611',.72)
+        if key=='coin':
+            disk=[(.88*math.cos(i*math.tau/64),.88*math.sin(i*math.tau/64)) for i in range(64)]
+            tile('Coin blank',disk,.11,.14,gold,.055)
+            ring(.89,.106,.183,gold,depth=.142)
+            ring(.65,.037,.164,dark,depth=.032)
+            insignia('atom',dark,y=0,s=2.2)
+            gem(0,0,.24,.084,.093,gold)
+        else:
+            star=[((.96 if i%2==0 else .44)*math.cos(math.pi/2+i*math.tau/10),
+                   (.96 if i%2==0 else .44)*math.sin(math.pi/2+i*math.tau/10)) for i in range(10)]
+            tile('XP star',star,.17,.16,silver,.04)
+            tile('XP enamel',[(x*.79,y*.79) for x,y in star],.22,.07,blue,.032)
+            gem(0,.01,.28,.18,.21,silver)
+        camera_and_lights(s,2.1)
+        s.render.filepath=str(OUT/(key+'.png'))
+        bpy.ops.render.render(write_still=True)
+        continue
     if key=='points':
         bpy.ops.wm.read_factory_settings(use_empty=True)
         s=bpy.context.scene

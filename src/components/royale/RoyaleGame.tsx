@@ -1,7 +1,7 @@
 'use client';
 import{useCallback,useEffect,useLayoutEffect,useRef,useState,type PointerEvent}from'react';import type{User}from'firebase/auth';
 import{resumeTiming}from'@/lib/royale/timeline';
-import{balance,cards,arenas,isSpell,type CardId,type RoyaleSettings,type Tier}from'@/lib/royale/config';import{createBattle,applyCommand,advanceBattle,replayBattle,canPlace,stepBattle,type GameCommand}from'@/lib/royale/engine';
+import{balance,cards,arenas,isSpell,characterLevel,unifiedBattleVersion,type CardId,type RoyaleSettings,type Tier}from'@/lib/royale/config';import{createBattle,applyCommand,advanceBattle,replayBattle,canPlace,stepBattle,type GameCommand}from'@/lib/royale/engine';
 import{royaleRequest}from'@/lib/royale/client';import{normalizeProfile,rewardMatch,type RoyaleProfile,type VerifiedAnswer}from'@/lib/royale/progress';import{updateLocalRecord,writeLocalRecord}from'@/lib/blitz/storage';import type{BattleView}from'@/lib/royale/presentation';import type{RoyaleSound}from'@/lib/royale/sound';import type{TrainerCheckResult}from'@/lib/trainer-public';
 import type{GameTask,IssuedTask,MatchDescriptor,SavedRun}from'./types';import s from'./Royale.module.css';import{FrameMeter,arenaQuality,initialAutoQuality,stepDownQuality}from'@/lib/royale/quality';import{PreferenceFields,type Preferences}from'./RoyalePreferences';
 import {CardArtwork} from './CardArtwork';
@@ -15,7 +15,7 @@ import k from './Kingdom.module.css';
 import {learningRecap,type LearningRecap} from '@/lib/royale/learning';
 type Finish={profile:RoyaleProfile;outcome:'win'|'loss'|'draw';rewarded:boolean};
 type Props={audio:RoyaleSound;preferences:Preferences;updatePreferences:(patch:Partial<Preferences>)=>void;user:User|null;match:MatchDescriptor;draft:SavedRun|null;catalog:GameTask[];settings:RoyaleSettings;profile:RoyaleProfile;storageKey:string;profileKey:string;onProfile:(profile:RoyaleProfile)=>void;onReturn:(tab?:'stats'|'progress')=>void;onRematch:()=>void;onDeck:()=>void};
-function bootBattle(match:MatchDescriptor,draft:SavedRun|null,targetTick=0){const state=draft?replayBattle(match.seed,match.difficulty,match.deck,match.levels,draft.commands,draft.tick):createBattle(match.seed,match.difficulty,match.deck,match.levels);if(draft?.forfeit)state.result='loss';if(!state.result&&targetTick>state.tick)advanceBattle(state,targetTick);return state;}
+function bootBattle(match:MatchDescriptor,draft:SavedRun|null,targetTick=0){const state=draft?replayBattle(match.seed,match.difficulty,match.deck,match.levels,draft.commands,draft.tick,match.version):createBattle(match.seed,match.difficulty,match.deck,match.levels,match.version);if(draft?.forfeit)state.result='loss';if(!state.result&&targetTick>state.tick)advanceBattle(state,targetTick);return state;}
 export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft,catalog,settings,profile,storageKey,profileKey,onProfile,onReturn,onRematch,onDeck}:Props){
  const paused=useRef(false);
  const [viewLoading,setViewLoading]=useState<number|null>(null),[placementPending,setPlacementPending]=useState(false);
@@ -260,9 +260,10 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     <div className={b.hand} aria-label="Четыре активные карты">
      {hud.hand.map(card => <button type="button" className={b.card} key={card}
       data-card={card} data-unaffordable={hud.energy < cards[card].cost} aria-pressed={selected === card}
-      aria-label={`${cards[card].name}, ${cards[card].cost} энергии${hud.energy < cards[card].cost ? `, не хватает ${cards[card].cost - hud.energy}` : ''}`}
+      aria-label={`${cards[card].name}${match.version===unifiedBattleVersion ? `, уровень ${characterLevel(match.levels[card])}` : ''}, ${cards[card].cost} энергии${hud.energy < cards[card].cost ? `, не хватает ${cards[card].cost - hud.energy}` : ''}`}
       disabled={Boolean(hud.result) || hud.catchingUp} onClick={() => choose(card)}>
       <CardArtwork id={card}/><span className={b.cardCost}>{cards[card].cost}</span>
+      {match.version===unifiedBattleVersion && <span className={b.cardLevel} aria-hidden="true">Ур. {characterLevel(match.levels[card])}</span>}
       {hud.energy < cards[card].cost && <span className={b.cardDeficit} aria-hidden="true">−{cards[card].cost - hud.energy}</span>}
       <b>{cards[card].name}</b>
      </button>)}

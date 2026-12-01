@@ -36,7 +36,21 @@ export const arenas=[
 export function isCardId(id:unknown):id is CardId{return typeof id==='string' && cardIds.includes(id as CardId);}
 export function validDeck(value:unknown):value is CardId[]{return Array.isArray(value)&&value.length===8&&new Set(value).size===8&&value.every(isCardId);}
 export function cardLevel(value:unknown){return typeof value==='number'&&Number.isInteger(value)?Math.max(1,Math.min(5,value)):1;}
-export function levelScale(level:number){return 1+.04*(cardLevel(level)-1);}
+export const unifiedBattleVersion = 3;
+export const maxCharacterLevel = 10;
+export function isBattleVersion(version: unknown) {
+ return version === balance.version || version === unifiedBattleVersion;
+}
+export function characterLevel(value: unknown) {
+ return typeof value === 'number' && Number.isInteger(value) ? Math.max(1, Math.min(maxCharacterLevel,value)) : 1;
+}
+export function levelScale(level: number, version: number = balance.version) {
+ return version === unifiedBattleVersion ? 1 + .02 * (characterLevel(level) - 1) : 1 + .04 * (cardLevel(level) - 1);
+}
+export function cardCombatStats(id: CardId, level: number, version?: number) {
+ const multiplier = levelScale(level, version);
+ return { hp: cards[id].hp * multiplier, damage: cards[id].damage * multiplier };
+}
 export const difficultyLabels:Record<Difficulty,string>={novice:'Новичок',physicist:'Физик',professor:'Профессор'};
 
 export function isSpell(id:CardId){return cards[id].count===0;}

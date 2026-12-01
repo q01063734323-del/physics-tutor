@@ -142,5 +142,41 @@ try{
   if(savedProgressionSwitch===undefined)delete process.env.ROYALE_PROGRESSION_V1;else process.env.ROYALE_PROGRESSION_V1=savedProgressionSwitch;
   if(savedChestsSwitch===undefined)delete process.env.ROYALE_CHESTS_ENABLED;else process.env.ROYALE_CHESTS_ENABLED=savedChestsSwitch;
  }
+ const v2Flag=process.env.ROYALE_PROGRESSION_V2;
+ try {
+  delete process.env.ROYALE_PROGRESSION_V2;
+  const legacy=await call('alice',{action:'start'});
+  assert.equal(legacy.match.version,2);
+  const oldProfile=db.get('royaleProfiles/alice');
+  db.set('royaleProfiles/alice',{...oldProfile,levels:{...oldProfile.levels,knight:5,archers:2},advancement:{points:150,levels:{knight:7,archers:7},frames:['gold'],titles:['expert'],frame:'gold',title:'expert'}});
+  process.env.ROYALE_PROGRESSION_V2='true';
+  const read=async()=>await (await api.GET(req('GET','alice'))).json();
+  const active=(await (await api.GET(req('GET','alice',null,'?view=active'))).json()).active;
+  assert.equal(active.version,2);
+  await call('alice',{action:'abandon',matchId:legacy.match.id});
+  const profile=(await read()).profile;
+  assert.deepEqual([profile.advancement.levels.knight,profile.advancement.levels.archers],[9,7]);
+  assert.equal(profile.advancement.points,150);
+  assert.equal(profile.advancement.frame,'gold');
+  await call('alice',{action:'upgrade',card:'knight',operationId:crypto.randomUUID()},409);
+  const upgraded=await call('alice',{action:'progression-upgrade',card:'knight',expectedLevel:9,operationId:crypto.randomUUID(),price:1,level:600});
+  assert.equal(upgraded.profile.advancement.points,5);
+  assert.equal(upgraded.profile.advancement.levels.knight,10);
+  assert.equal(upgraded.profile.coins,profile.coins);
+  const live=await call('alice',{action:'start',levels:{knight:500},version:2});
+  assert.equal(live.match.version,3);
+  assert.deepEqual(live.match.levels,upgraded.profile.advancement.levels);
+  await call('bob',{action:'finish',matchId:live.match.id,commands:[],endTick:0,forfeit:true},403);
+  const stored=db.get('royaleProfiles/alice');
+  assert.equal(stored.levels.knight,5);
+  assert.equal(stored.advancement.unified,true);
+  await call('alice',{action:'abandon',matchId:live.match.id});
+  await call('alice',{action:'start'});
+  assert.deepEqual(db.get('royaleProfiles/alice'),stored);
+  await call('alice',{action:'progression-upgrade',card:'knight',expectedLevel:10,operationId:crypto.randomUUID()},409);
+  console.log('Unified progression: legacy match version retained, mixed ranks, V2 server price and max level, snapshot isolation and idempotent migration.');
+ } finally {
+  if(v2Flag===undefined)delete process.env.ROYALE_PROGRESSION_V2;else process.env.ROYALE_PROGRESSION_V2=v2Flag;
+ }
  console.log('Royale API checks passed: real 1361-task adapter, concealed answer keys, role/owner boundaries, server grading, no reward on wrong/repeated answers, receipt chronology and retries, replay-derived outcomes, no forfeit farming, idempotent awards, stale active-match recovery, upgrade/deck constraints, teacher settings and student isolation. Firebase I/O mocked.');
 }finally{Date.now=originalNow;await fs.rm(folder,{recursive:true,force:true});}

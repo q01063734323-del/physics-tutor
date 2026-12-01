@@ -5,7 +5,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
-PREVIEW = ROOT / "public/royale/chest-preview"
+PREVIEW = Path(__file__).resolve().with_name("preview")
+MODELS = ROOT / "public/royale/chest-preview/models"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--port", type=int, default=3279)
@@ -28,6 +29,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if relative.startswith("vendor/"):
             _, _, filename = relative.partition("/")
             folder = THREE
+        elif relative.startswith("models/"):
+            folder, filename = MODELS, relative.removeprefix("models/")
         else:
             folder, filename = PREVIEW, relative or "index.html"
         target = (folder / filename).resolve()

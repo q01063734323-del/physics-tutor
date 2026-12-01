@@ -2,11 +2,12 @@ import 'server-only';
 
 import type { Firestore } from 'firebase-admin/firestore';
 import { availableCards, isCardId } from './config';
-import { awardCosmetics, isFrame, isTitle, maxCharacterLevel, normalizeAdvancement, upgradePoints, type TitleId } from './advancement';
+import { advancementPrice, awardCosmetics, isFrame, isTitle, mergeCharacterLevels, normalizeAdvancement, type TitleId } from './advancement';
 import { normalizeProfile, type RoyaleProfile } from './progress';
 import { publishedTrainerById } from '../published-trainer-server';
 
-export function advancementEnabled() { return process.env.ROYALE_PROGRESSION_V1 === 'true'; }
+export function unifiedProgressionEnabled() { return process.env.ROYALE_PROGRESSION_V2 === 'true'; }
+export function advancementEnabled() { return unifiedProgressionEnabled() || process.env.ROYALE_PROGRESSION_V1 === 'true'; }
 
 export class AdvancementError extends Error {
   constructor(message: string, readonly status: number) { super(message); }
@@ -20,6 +21,7 @@ const solvedMilestones: { topic: string; count: number; title: TitleId }[] = [
 
 export function advancementFor(profile: RoyaleProfile) {
   const data = normalizeAdvancement(profile.advancement);
+  if (unifiedProgressionEnabled()) mergeCharacterLevels(data, profile.levels);
   if (profile.correct > 0) awardCosmetics(data, { title: 'young' });
   if (solvedMilestones.every(item => data.titles.includes(item.title))) return data;
   const counts = new Map<string, number>();
@@ -63,13 +65,13 @@ export async function updateAdvancement(db: Firestore, uid: string, input: Recor
     const data = advancementFor(profile);
     if (saved.exists) {
       if (saved.get('card') !== card || saved.get('from') !== expectedLevel) throw new AdvancementError('Операция уже использована.', 409);
-      return { profile, replay: true };
+      return { profile: { ...profile, advancement: data }, replay: true };
     }
     const level = data.levels[card];
     if (!availableCards(profile.xp).includes(card)) throw new AdvancementError('Персонаж ещё закрыт.', 403);
-    if (level >= maxCharacterLevel) throw new AdvancementError('Максимальный уровень.', 409);
+    const price = advancementPrice(level, unifiedProgressionEnabled());
+    if (price === undefined) throw new AdvancementError('Максимальный уровень.', 409);
     if (level !== expectedLevel) throw new AdvancementError('Уровень уже изменился. Обновите коллекцию.', 409);
-    const price = upgradePoints[level - 1];
     if (data.points < price) throw new AdvancementError('Недостаточно очков прокачки.', 409);
     data.points -= price;
     data.levels[card]++;

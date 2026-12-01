@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import { frameArt, frames, titles, type FrameId, type TitleId } from '@/lib/royale/advancement';
+import { cardIds, cards } from '@/lib/royale/config';
 import { leagueProgress } from '@/lib/royale/leagues';
 import { achievementLabels, playerLevel, type RoyaleProfile } from '@/lib/royale/progress';
 import { CardArtwork } from './CardArtwork';
@@ -22,8 +23,8 @@ export function ProfileAvatar({ frame, portrait }: { frame?: FrameId | null; por
   </span>;
 }
 
-export function RoyaleAdvancement({ profile, name, portrait, busy, error, onSelect, onClose }: {
-  profile: RoyaleProfile; name?: string | null; portrait?: string | null; busy: boolean; error: string;
+export function RoyaleAdvancement({ profile, unified, name, portrait, busy, error, onSelect, onClose }: {
+  profile: RoyaleProfile; unified: boolean; name?: string | null; portrait?: string | null; busy: boolean; error: string;
   onSelect: (style: { frame?: FrameId | null; title?: TitleId | null }) => void; onClose: () => void;
 }) {
   const [view,setView] = useState<'frames' | 'titles'>('frames');
@@ -42,6 +43,10 @@ export function RoyaleAdvancement({ profile, name, portrait, busy, error, onSele
       <div><dt>Монеты</dt><dd>{number.format(profile.coins)}</dd></div>
       <div><dt>Прокачка</dt><dd><Points amount={data.points}/></dd></div>
     </dl>
+    {unified && <details className={s.achievements}>
+      <summary>Уровни персонажей</summary>
+      <dl className={s.levelList}>{cardIds.map(id => <div key={id}><dt>{cards[id].name}</dt><dd>{data.levels[id]} / 10</dd></div>)}</dl>
+    </details>}
     {(profile.achievements.length > 0 || data.titles.length > 0) && <details className={s.achievements}>
       <summary>Достижения и полученные титулы</summary>
       <ul>{[...new Set([...profile.achievements.map(id => achievementLabels[id]), ...data.titles.map(id => titles[id].name)])].map(label => <li key={label}>{label}</li>)}</ul>

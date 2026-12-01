@@ -1,7 +1,11 @@
-import { cardIds, type CardId } from './config';
+import { cardIds, cardLevel, characterLevel, type CardId } from './config';
+export { maxCharacterLevel } from './config';
 
-export const upgradePoints = [10, 20, 35, 50, 70, 95, 125, 160, 200] as const;
-export const maxCharacterLevel = upgradePoints.length + 1;
+export const upgradePoints = [10, 20, 35, 50, 70, 95, 100, 120, 145] as const;
+const v1UpgradePoints = [10, 20, 35, 50, 70, 95, 125, 160, 200] as const;
+export function advancementPrice(level: number, unified: boolean): number | undefined {
+ return (unified ? upgradePoints : v1UpgradePoints)[level - 1];
+}
 export const pointsForChest = { silver: 5, gold: 15, magic: 30, legendary: 50 } as const;
 export const frameArt = '/royale/progression/';
 export const frames = {
@@ -51,7 +55,7 @@ export type FrameId = keyof typeof frames;
 export type TitleId = keyof typeof titles;
 export type Advancement = {
   points: number; levels: Record<CardId, number>; frames: FrameId[]; titles: TitleId[];
-  frame: FrameId | null; title: TitleId | null;
+  frame: FrameId | null; title: TitleId | null; unified?: true;
 };
 type Cosmetic = { frame?: FrameId; title?: TitleId };
 type Inputs = Pick<Advancement, 'frames' | 'titles'>;
@@ -61,14 +65,22 @@ export function isTitle(value: unknown): value is TitleId { return typeof value 
 export function normalizeAdvancement(raw: Partial<Advancement> | undefined): Advancement {
   const levels = {} as Advancement['levels'];
   for (const id of cardIds) {
-    const level = raw?.levels?.[id];
-    levels[id] = typeof level === 'number' && Number.isInteger(level) ? Math.min(maxCharacterLevel, Math.max(1, level)) : 1;
+    levels[id] = characterLevel(raw?.levels?.[id]);
   }
   const unlocked = [...new Set(Array.isArray(raw?.frames) ? raw.frames.filter(isFrame) : [])];
   const earned = [...new Set(Array.isArray(raw?.titles) ? raw.titles.filter(isTitle) : [])];
   return { points: Number.isSafeInteger(raw?.points) && raw!.points! >= 0 ? raw!.points! : 0, levels,
     frames: unlocked, titles: earned, frame: raw?.frame && unlocked.includes(raw.frame) ? raw.frame : null,
-    title: raw?.title && earned.includes(raw.title) ? raw.title : null };
+    title: raw?.title && earned.includes(raw.title) ? raw.title : null, ...(raw?.unified === true ? { unified: true } : {}) };
+}
+
+export function mergeCharacterLevels(advancement: Advancement, legacyLevels: Partial<Record<CardId, number>>) {
+ for (const id of cardIds) {
+  const equivalent = 1 + (cardLevel(legacyLevels[id]) - 1) * 2;
+  advancement.levels[id] = Math.max(advancement.levels[id], equivalent);
+ }
+ advancement.unified = true;
+ return advancement;
 }
 
 const topics: Readonly<Record<string, Cosmetic>> = {
@@ -115,5 +127,3 @@ export function awardCosmetics(data: Inputs, reward: Cosmetic) {
   if (title) data.titles.push(title);
   return { ...(frame ? { frame } : {}), ...(title ? { title } : {}) };
 }
-
-export function proposedScale(level: number) { return 1 + .02 * (level - 1); }

@@ -37,8 +37,7 @@
 .frames li button { width: 100%; }
 .titles li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .titles li div { display: grid; gap: 2px; min-width: 0; }
-.rewardCard { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7px; min-width: 0; }
-.rewardCard img { width: 66px; height: 66px; object-fit: contain; }
-.rewardCard strong { display: block; font-size: .9rem; color: #ffe4ad; }
-.rewardCard small { display: block; color: #ded8ef; font-size: .76rem; }
 @media(max-width: 620px) { .frames { grid-template-columns: repeat(2,minmax(0,1fr)); } .balance { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.levelList { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:5px 14px; margin:0; }
+.levelList div { display:flex; gap:8px; justify-content:space-between; border-bottom:1px solid #444d6b; padding:4px; }
+.levelList dd { margin:0; color:#ecd3ff; font-weight:750; white-space:nowrap; }
