@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Сундуки · Physics Royale</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">PHYSICS <strong>ROYALE</strong></p>
+      <h1>Сундуки</h1>
+    </header>
+    <div class="layout">
+      <section class="stage" aria-label="Трёхмерная модель сундука">
+        <div id="canvas-host"></div>
+        <p id="status" role="status">Загружаем модель…</p>
+        <div class="viewport-controls" aria-label="Управление камерой">
+          <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+          <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+          <button type="button" id="orbit-left" aria-label="Повернуть влево">↶</button>
+          <button type="button" id="orbit-right" aria-label="Повернуть вправо">↷</button>
+          <button type="button" id="reset-camera" aria-label="Вернуть исходный ракурс">⤾</button>
+        </div>
+      </section>
+      <aside class="details">
+        <div class="tier-choices" aria-label="Выбор сундука">
+          <button type="button" data-tier="silver" aria-pressed="true">Серебряный</button>
+          <button type="button" data-tier="gold" aria-pressed="false">Золотой</button>
+          <button type="button" data-tier="magic" aria-pressed="false">Магический</button>
+          <button type="button" data-tier="legendary" aria-pressed="false">Легендарный</button>
+        </div>
+        <h2 id="tier-name">Серебряный сундук</h2>
+        <dl><div><dt>Размер GLB</dt><dd id="size">—</dd></div><div><dt>Треугольники</dt><dd id="triangles">—</dd></div></dl>
+        <button type="button" class="opening" id="opening" disabled>Открыть сундук</button>
+        <button type="button" class="idle" id="idle" disabled>Закрыть</button>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>
