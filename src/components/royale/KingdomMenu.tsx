@@ -7,6 +7,8 @@ import type { RoyaleProfile } from '@/lib/royale/progress';
 import { leagueProgress } from '@/lib/royale/leagues';
 import { playerLevel } from '@/lib/royale/progress';
 import { accuracy,topicRows } from '@/lib/royale/learning';
+import { titles } from '@/lib/royale/advancement';
+import { ProfileAvatar } from './RoyaleAdvancement';
 import { CardArtwork } from './CardArtwork';
 import { KingdomMark, LeagueBadge } from './KingdomMarks';
 import { KingdomMenuMedal } from './KingdomMenuMedal';
@@ -21,8 +23,8 @@ export const kingdomTabs = [
 export type KingdomTab = 'home' | typeof kingdomTabs[number][0];
 const ru = new Intl.NumberFormat('ru-RU');
 
-export function KingdomShell({tab,profile,practice,name,onNavigate,onSettings,children,afterNavigation}:{
- tab:KingdomTab; profile:RoyaleProfile|null; practice:boolean; name?:string|null;
+export function KingdomShell({tab,profile,practice,name,portrait,onProfile,onNavigate,onSettings,children,afterNavigation}:{
+ tab:KingdomTab; profile:RoyaleProfile|null; practice:boolean; name?:string|null; portrait?:string|null; onProfile?:()=>void;
  onNavigate:(tab:KingdomTab)=>void; onSettings:()=>void; children:ReactNode; afterNavigation?:ReactNode;
 }){
  const league=profile?leagueProgress(profile.trophies).current:null;
@@ -32,7 +34,11 @@ export function KingdomShell({tab,profile,practice,name,onNavigate,onSettings,ch
     <button type="button" onClick={()=>onNavigate('home')} className={k.brand} aria-label="Главное меню Physics Royale">
      <span><KingdomMark name="atom" size={31}/></span><b>PHYSICS <em>ROYALE</em></b>
     </button>
-    {profile&&league&&<div className={k.player} aria-label="Профиль игрока">
+    {profile&&league&&onProfile&&<button type="button" className={k.player+' '+k.profileButton} aria-label="Профиль и награды" onClick={onProfile}>
+     <span className={k.profileAvatar}><ProfileAvatar frame={profile.advancement?.frame} portrait={portrait}/></span>
+     <span><b>{name||'Игрок'}</b><small>{profile.advancement?.title?titles[profile.advancement.title].name:'Уровень '+playerLevel(profile.xp)+' · '+league.name}</small></span>
+    </button>}
+    {profile&&league&&!onProfile&&<div className={k.player} aria-label="Профиль игрока">
      <div className={k.avatar}><CardArtwork id="knight"/></div>
      <div><b>{name||'Игрок'}</b><small>Уровень {playerLevel(profile.xp)} · {league.name}</small></div>
     </div>}

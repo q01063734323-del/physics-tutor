@@ -1,6 +1,8 @@
 'use client';
 import { lazy, Suspense, useRef, useState, type DragEvent } from 'react';
 import { availableCards, averageCost, cardIds, cards, isCardId, isSpell, levelScale, starterDeck, validDeck, type CardId } from '@/lib/royale/config';
+import { maxCharacterLevel, proposedScale, upgradePoints, type Advancement } from '@/lib/royale/advancement';
+import { Points } from './RoyaleAdvancement';
 import { upgradeCost, type RoyaleProfile } from '@/lib/royale/progress';
 import type { KingdomQuality } from '@/lib/royale/quality';
 import { CardArtwork } from './CardArtwork';
@@ -14,7 +16,7 @@ const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const transfer='application/x-physics-royale-card';
 type Filter='all'|'owned'|'deck';
 type Props={profile:RoyaleProfile;deck:CardId[];setDeck:(deck:CardId[])=>void;busy:boolean;save:()=>void;
- upgrade:(card:CardId)=>void;quality:KingdomQuality;initialDeck?:boolean};
+ upgrade:(card:CardId)=>void;advancement?:Advancement;advance:(card:CardId,level:number)=>Promise<void>;quality:KingdomQuality;initialDeck?:boolean};
 
 function cardStats(id:CardId,level:number){
  const card=cards[id],scale=levelScale(level);
@@ -36,7 +38,7 @@ function cardStats(id:CardId,level:number){
  return rows;
 }
 
-export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,quality,initialDeck}:Props){
+export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,advancement,advance,quality,initialDeck}:Props){
  const [selected,setSelected]=useState<CardId>('knight');
  const [editing,setEditing]=useState(Boolean(initialDeck));
  const [showClips,setShowClips]=useState(false);
@@ -49,6 +51,9 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,quality
  const editor=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
  const owned=availableCards(profile.xp),card=cards[selected],level=profile.levels[selected];
+ const rank=advancement?.levels[selected] ?? level;
+ const nextCost=upgradePoints[rank-1];
+ const proposed = proposedScale(rank+1);
  const unlocked=owned.includes(selected),chosen=deck.includes(selected);
  const valid=validDeck(deck)&&deck.every(id=>owned.includes(id));
  const changed=deck.length!==profile.deck.length||deck.some((id,index)=>id!==profile.deck[index]);
@@ -99,6 +104,7 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,quality
     <span className={css.sectionLine}>Фигуры и заклинания</span>
     <h1 id="kingdom-collection">Коллекция</h1>
     <span className={css.unlocked}>{owned.length} / {cardIds.length} открыто</span>
+    {advancement&&<Points amount={advancement.points}/>}
    </header>
    <div className={css.filters}>
     <label className={css.search}><CollectionGlyph name="search"/><input type="search" aria-label="Найти карту" placeholder="Поиск персонажа…" value={query} onChange={event=>setQuery(event.target.value)}/></label>
@@ -110,11 +116,18 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,quality
    <div id="collection-rarity" className={css.rarityFilter} hidden={!filtersOpen}><label>Редкость <select aria-label="Редкость" value={rarity} onChange={event=>setRarity(event.target.value)}><option value="">Любая</option>{rarities.map(value=><option key={value}>{value}</option>)}</select></label></div>
    {visible.length===0&&<p role="status">По этим фильтрам нет карт.</p>}
    <div className={css.cards} aria-label="Карточки коллекции">
-    {visible.map(id=><button type="button" className={css.card} data-card={id} key={id} aria-pressed={selected===id}
+    {visible.map(id=><button type="button" className={css.card} data-rank={Boolean(advancement)} data-card={id} key={id} aria-pressed={selected===id}
      aria-label={cards[id].name} onClick={()=>pick(id)} draggable={editing&&!busy&&owned.includes(id)} onDragStart={event=>beginDrag(event,id)} onDragEnd={()=>setDragSlot(null)}>
      <CardArtwork id={id}/><span className={css.cost}>{cards[id].cost}</span>
      {!owned.includes(id)&&<span className={css.lock}><CollectionGlyph name="shield"/>{cards[id].unlockXp} XP</span>}
-     <span className={css.cardLabel}><strong>{cards[id].name}</strong><small>Ур. {profile.levels[id]}</small></span>
+     <span className={css.cardLabel}><strong>{cards[id].name}</strong><small>Ур. {advancement?.levels[id]??profile.levels[id]}</small>
+      {advancement&&<small className={css.upgradeLabel}>
+       {Math.round(cards[id].damage*levelScale(profile.levels[id]))} урон{cards[id].hp?(' · '+Math.round(cards[id].hp*levelScale(profile.levels[id]))+' HP'):''}
+       <span data-can-upgrade={owned.includes(id)&&advancement.points>=(upgradePoints[advancement.levels[id]-1]??Infinity)}>
+        {advancement.levels[id]===maxCharacterLevel?'Максимальный уровень':(upgradePoints[advancement.levels[id]-1]+' оч.')}
+       </span>
+      </small>}
+     </span>
     </button>)}
    </div>
   </section>
@@ -128,14 +141,33 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,quality
     <header className={css.characterName}><span className={css.cost}>{card.cost}</span><h2>{card.name}</h2></header>
     <div className={css.grade}><CollectionGlyph name="atom"/>{card.rarity} <span>·</span> {displayType}</div>
     <p>{card.description}</p>
+    {advancement&&<div className={css.rank} key={rank} aria-live="polite">
+      <strong>{rank===maxCharacterLevel?'Максимальный уровень':'Уровень '+rank+' / '+maxCharacterLevel}</strong>
+      <Points amount={advancement.points}/>
+    </div>}
     <dl className={css.stats}>
      {cardStats(selected,level).map(({label,value,icon})=><div key={label}><dt><CollectionGlyph name={icon}/>{label}</dt><dd>{typeof value==='number'?number.format(value):value}</dd></div>)}
     </dl>
+    {advancement&&nextCost!==undefined&&<section className={css.nextStats} aria-label="Характеристики следующего уровня">
+     <strong>Прогноз для уровня {rank+1}</strong>
+     <small>Расчёт с бонусом 2% за уровень. Боевые значения пока действуют по прежним правилам.</small>
+     <span>{Math.round(card.damage*proposed)} урон{card.hp?(' · '+Math.round(card.hp*proposed)+' HP'):''}</span>
+    </section>}
     <button type="button" className={css.training} onClick={()=>{setShowClips(value=>!value);reveal(stage.current);}} aria-expanded={showClips}><CollectionGlyph name="play"/>{showClips?'Скрыть анимации':'3D-просмотр'}</button>
     <div className={css.characterActions}>
      <button type="button" onClick={useSelected} disabled={busy||!unlocked}>{!unlocked?'Откроется за '+card.unlockXp+' XP':chosen?'Убрать из колоды':deck.length<slots?'Добавить в колоду':'Заменить карту'}</button>
-     {unlocked&&<button type="button" onClick={()=>upgrade(selected)} disabled={busy||level>=5||profile.coins<upgradeCost(level)}>{level>=5?'Максимальный уровень':'Улучшить · '+upgradeCost(level)+' монет'}</button>}
+     {unlocked&&advancement&&<button type="button" onClick={()=>void advance(selected,rank)}
+      disabled={busy||rank>=maxCharacterLevel||advancement.points<(nextCost??Infinity)}>
+      {rank>=maxCharacterLevel?'Максимальный уровень':advancement.points<nextCost?'Нужно '+nextCost+' оч.':'Улучшить · '+nextCost+' оч.'}
+     </button>}
+     {unlocked&&!advancement&&<button type="button" onClick={()=>upgrade(selected)} disabled={busy||level>=5||profile.coins<upgradeCost(level)}>{level>=5?'Максимальный уровень':'Улучшить · '+upgradeCost(level)+' монет'}</button>}
     </div>
+    {unlocked&&advancement&&<details className={css.battleUpgrade}>
+     <summary>Боевой уровень {level} / 5</summary>
+     <button type="button" onClick={()=>upgrade(selected)} disabled={busy||level>=5||profile.coins<upgradeCost(level)}>
+      {level>=5?'Боевой уровень максимальный':'Повысить за '+upgradeCost(level)+' монет'}
+     </button>
+    </details>}
    </div>
   </aside>
   <section className={css.deck} ref={editor} aria-labelledby="kingdom-deck">

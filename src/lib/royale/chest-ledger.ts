@@ -1,4 +1,6 @@
 import 'server-only';
+import { awardCosmetics, chestCosmetics, pointsForChest } from './advancement';
+import { advancementEnabled, advancementFor } from './advancement-server';
 
 import type { Firestore, Transaction } from 'firebase-admin/firestore';
 import { chestRules, chestTiers, chestTypes, type ChestEvent, type ChestInventory, type ChestTier } from './chests';
@@ -49,7 +51,15 @@ function inventory(ledger: Ledger): ChestInventory {
 
 export async function chestInventory(db: Firestore, uid: string) {
   const snapshot = await db.doc(ledgerPath(uid)).get();
-  return inventory(readLedger(snapshot.data()));
+  const result = inventory(readLedger(snapshot.data()));
+  if (!advancementEnabled()) return result;
+  await Promise.all(chestTiers.map(async tier => {
+    const slot = result.slots[tier];
+    if (!slot.next) return;
+    const event = (await db.doc(ledgerPath(uid)).collection('events').doc(slot.next).get()).data() as ChestEvent | undefined;
+    if (event) slot.cosmetics = chestCosmetics(event.source);
+  }));
+  return result;
 }
 
 export async function earnMatchChests(
@@ -122,12 +132,19 @@ export async function openChest(db: Firestore, uid: string, id: unknown) {
     const profile = normalizeProfile(profileSnapshot.data());
     if (event.openedAt !== null) return { event, inventory: inventory(ledger), profile, replay: true };
     if (id !== chestId(event.tier, ledger.opened[event.tier] + 1)) throw new ChestError('Сначала откройте следующий сундук из панели.', 409);
-    const opened = { ...event, openedAt: Date.now() };
+    const opened = { ...event, openedAt: Date.now(), reward: { ...event.reward } };
+    if (advancementEnabled()) {
+      const data = advancementFor(profile);
+      const points = pointsForChest[event.tier];
+      data.points += points;
+      opened.reward = { ...opened.reward, points, ...awardCosmetics(data, chestCosmetics(event.source)) };
+      profile.advancement = data;
+    }
     profile.coins += event.reward.coins;
     profile.xp += event.reward.xp;
     ledger.opened[event.tier]++;
-    tx.update(ref, { openedAt: opened.openedAt });
-    tx.set(profileRef, { coins: profile.coins, xp: profile.xp }, { merge: true });
+    tx.update(ref, { openedAt: opened.openedAt, reward: opened.reward });
+    tx.set(profileRef, { coins: profile.coins, xp: profile.xp, ...(profile.advancement ? { advancement: profile.advancement } : {}) }, { merge: true });
     tx.set(root, ledger);
     return { event: opened, inventory: inventory(ledger), profile, replay: false };
   });

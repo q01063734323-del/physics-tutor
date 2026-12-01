@@ -1,3 +1,4 @@
+import {advancementEnabled,advancementFor} from './advancement-server';
 import {chestsEnabled,earnMatchChests} from './chest-ledger';
 import {learningRecap} from './learning';
 import 'server-only';
@@ -62,6 +63,7 @@ export async function finishMatch(request:Request,input:Record<string,unknown>){
   const earned=rewardMatch(profile,outcome,answers,replay.played,match.id,{at:completedAt,arena:match.arena,difficulty:match.difficulty,crowns:replay.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,rewarded,forfeit:input.forfeit===true,learning:learningRecap(answers,replay.energy,replay.played)});if(!rewarded){earned.xp=profile.xp;earned.coins=profile.coins;earned.trophies=profile.trophies;earned.achievements=profile.achievements;}
   if(chestsEnabled())await earnMatchChests(access.db,tx,access.user.uid,match.id,profile,earned,
     rewarded&&outcome==='win', input.forfeit===true?[]:answers,royaleTopics,completedAt);
+  if(advancementEnabled())earned.advancement=advancementFor(earned);
   profile=earned;
   tx.set(profileRef,profile);tx.update(ref,{finished:true,outcome,rewarded,finishHash:fingerprint,finishedAt:Date.now(),endTick,commandCount:commands.length});if(active.get('id')===match.id)tx.delete(activeRef);
  });return{profile,outcome,rewarded};

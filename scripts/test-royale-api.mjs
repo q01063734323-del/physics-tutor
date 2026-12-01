@@ -1,9 +1,9 @@
 import assert from'node:assert/strict';import fs from'node:fs/promises';import os from'node:os';import path from'node:path';import{createRequire}from'node:module';import ts from'typescript';
 const folder=await fs.mkdtemp(path.join(os.tmpdir(),'royale-api-')),require=createRequire(import.meta.url),originalNow=Date.now;let now=Date.now();Date.now=()=>now;
 try{
- const names={'config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','chest-ledger':'src/lib/royale/chest-ledger.ts','chests':'src/lib/royale/chests.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
+ const names={'config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','advancement':'src/lib/royale/advancement.ts','advancement-server':'src/lib/royale/advancement-server.ts','chest-ledger':'src/lib/royale/chest-ledger.ts','chests':'src/lib/royale/chests.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
  const aliases={'firebase-admin':'admin','trainer-bank':'trainer','trainer-public':'public','published-trainer-server':'bank'};
- for(const [name,file]of Object.entries(names)){let source=(await fs.readFile(file,'utf8')).replace(/import ['"]server-only['"];?/g,'');source=source.replace(/from\s*(['"])([^'"]+)\1/g,(_,quote,module)=>`from ${quote}${module.startsWith('node:')?module:module.endsWith('.json')?path.resolve(path.dirname(file),module):'./'+(aliases[path.basename(module)]||path.basename(module))}${quote}`);await fs.writeFile(path.join(folder,name+'.js'),ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText);}
+ for(const [name,file]of Object.entries(names)){let source=(await fs.readFile(file,'utf8')).replace(/import ['"]server-only['"];?/g,'');source=source.replace(/(?<!['"])\bfrom\s*(['"])([^'"]+)\1/g,(_,quote,module)=>`from ${quote}${module.startsWith('node:')?module:module.endsWith('.json')?path.resolve(path.dirname(file),module):'./'+(aliases[path.basename(module)]||path.basename(module))}${quote}`);await fs.writeFile(path.join(folder,name+'.js'),ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText);}
  await fs.writeFile(path.join(folder,'admin.js'),`
  const records=new Map([['users/alice',{role:'student',status:'active'}],['users/bob',{role:'student',status:'active'}],['teacherStudents/one',{teacherId:'teacher',studentId:'alice',status:'active'}]]);exports.records=records;
  function snap(key){const data=records.get(key);return{id:key.split('/').at(-1),ref:ref(key),exists:records.has(key),data:()=>data?structuredClone(data):undefined,get:k=>data?.[k]};}
@@ -99,5 +99,48 @@ try{
   if(priorSwitch===undefined)delete process.env.ROYALE_CHESTS_ENABLED;else process.env.ROYALE_CHESTS_ENABLED=priorSwitch;
  }
 
+ const savedProgressionSwitch=process.env.ROYALE_PROGRESSION_V1;
+ const savedChestsSwitch=process.env.ROYALE_CHESTS_ENABLED;
+ try {
+  delete process.env.ROYALE_PROGRESSION_V1;
+  await call('alice',{action:'progression-upgrade',card:'knight',expectedLevel:1,operationId:crypto.randomUUID()},404);
+  process.env.ROYALE_PROGRESSION_V1='true';
+  process.env.ROYALE_CHESTS_ENABLED='true';
+  const userProfile=async(user)=>(await (await api.GET(req('GET',user))).json()).profile;
+  const before=await userProfile('alice');
+  assert.equal(before.advancement.levels.knight,1);
+  assert.equal(before.advancement.points,0);
+  await call('alice',{action:'progression-upgrade',card:'knight',expectedLevel:1,operationId:crypto.randomUUID(),price:0},409);
+  await call('alice',{action:'progression-style',frame:'legend',title:'legend'},403);
+  const event={id:'legendary-2',tier:'legendary',source:{type:'league',milestone:'Легенда Physics Royale',matchId:'synthetic'},earnedAt:now,openedAt:null,reward:{coins:500,xp:250}};
+  db.set('royaleChestLedgers/alice/events/legendary-2',event);
+  const ledger=db.get('royaleChestLedgers/alice');
+  db.set('royaleChestLedgers/alice',{...ledger,earned:{...ledger.earned,legendary:2}});
+  const receipt=await call('alice',{action:'chest-open',chestId:event.id,points:10000});
+  assert.deepEqual(receipt.event.reward,{coins:500,xp:250,points:50,frame:'legend',title:'legend'});
+  assert.equal(receipt.profile.advancement.points,50);
+  assert.equal((await call('alice',{action:'chest-open',chestId:event.id})).profile.advancement.points,50);
+  assert.equal((await call('alice',{action:'chest-open',chestId:'legendary-1'})).event.reward.points,undefined);
+  await call('bob',{action:'progression-style',frame:'legend'},403);
+  const styled=await call('alice',{action:'progression-style',frame:'legend',title:'legend'});
+  assert.equal(styled.profile.advancement.frame,'legend');
+  assert.equal((await userProfile('alice')).advancement.title,'legend');
+  const op={action:'progression-upgrade',card:'knight',expectedLevel:1,operationId:crypto.randomUUID()};
+  const upgraded=await call('alice',op);
+  assert.equal(upgraded.profile.advancement.levels.knight,2);
+  assert.equal(upgraded.profile.advancement.points,40);
+  assert.equal(upgraded.profile.levels.knight,before.levels.knight);
+  assert.equal(upgraded.profile.coins,styled.profile.coins);
+  assert.equal((await call('alice',op)).replay,true);
+  await call('alice',{...op,operationId:crypto.randomUUID()},409);
+  await call('alice',{...op,card:'archers'},409);
+  const maxed={...upgraded.profile.advancement,levels:{...upgraded.profile.advancement.levels,knight:10}};
+  db.set('royaleProfiles/alice',{...upgraded.profile,advancement:maxed});
+  await call('alice',{...op,expectedLevel:10,operationId:crypto.randomUUID()},409);
+  console.log('Progression API: legacy compatibility, one-time points, cosmetic ownership, server-defined price, capped levels and unchanged battle levels.');
+ } finally {
+  if(savedProgressionSwitch===undefined)delete process.env.ROYALE_PROGRESSION_V1;else process.env.ROYALE_PROGRESSION_V1=savedProgressionSwitch;
+  if(savedChestsSwitch===undefined)delete process.env.ROYALE_CHESTS_ENABLED;else process.env.ROYALE_CHESTS_ENABLED=savedChestsSwitch;
+ }
  console.log('Royale API checks passed: real 1361-task adapter, concealed answer keys, role/owner boundaries, server grading, no reward on wrong/repeated answers, receipt chronology and retries, replay-derived outcomes, no forfeit farming, idempotent awards, stale active-match recovery, upgrade/deck constraints, teacher settings and student isolation. Firebase I/O mocked.');
 }finally{Date.now=originalNow;await fs.rm(folder,{recursive:true,force:true});}

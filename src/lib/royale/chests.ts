@@ -1,3 +1,4 @@
+import type { FrameId, TitleId } from './advancement';
 export const chestTiers = ['silver', 'gold', 'magic', 'legendary'] as const;
 export type ChestTier = typeof chestTiers[number];
 export const chestArt = '/royale/chests/';
@@ -19,9 +20,9 @@ export type ChestEvent = {
   source: { type: 'win' | 'tasks' | 'mastery' | 'league'; matchId: string; milestone: string };
   earnedAt: number;
   openedAt: number | null;
-  reward: { coins: number; xp: number };
+  reward: { coins: number; xp: number; points?: number; frame?: FrameId; title?: TitleId };
 };
 export type ChestInventory = {
-  slots: Record<ChestTier, { count: number; next: string | null }>;
+  slots: Record<ChestTier, { count: number; next: string | null; cosmetics?: { frame?: FrameId; title?: TitleId } }>;
   solvedInBatch: number;
 };

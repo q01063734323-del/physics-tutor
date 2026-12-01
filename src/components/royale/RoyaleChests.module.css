@@ -146,3 +146,9 @@
 @media (prefers-reduced-motion: reduce) {
   .rays, .particles { display: none; }
 }
+
+.award > div { min-width:118px; max-width:192px; border:1px solid #706c90; border-radius:12px; padding:7px 10px; background:#191c3b; }
+.award > div span { min-width:0; border:0; padding:0; background:none; }
+.award > div span span { color:#e7ceff; font-size:.74rem; }
+.award > div:has(img:only-child) { align-self:center; }
+@media(max-width:540px) { .award > div { min-width:84px; max-width:45%; padding:4px 6px; } .award span { min-width:96px; padding:7px 8px; } .award > div span { padding:0; min-width:0; } }

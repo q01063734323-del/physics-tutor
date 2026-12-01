@@ -3,6 +3,9 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { chestArt, chestRules, chestTiers, chestTypes, type ChestEvent, type ChestInventory, type ChestTier } from '@/lib/royale/chests';
+import { frameArt, frames, pointsForChest, titles } from '@/lib/royale/advancement';
+import { Points } from './RoyaleAdvancement';
+import a from './RoyaleAdvancement.module.css';
 import { royaleRequest } from '@/lib/royale/client';
 import type { RoyaleProfile } from '@/lib/royale/progress';
 import type { RoyaleSound } from '@/lib/royale/sound';
@@ -20,8 +23,8 @@ function Preview({ tier }: { tier: ChestTier }) {
   return <img src={chestArt + tier + '-v2.webp'} alt="" width="454" height="400" loading="lazy" decoding="async" />;
 }
 
-export function RoyaleChests({ user, audio, preferences, onProfile }: {
-  user: User; audio: RoyaleSound; preferences: Preferences; onProfile: (profile: RoyaleProfile) => void;
+export function RoyaleChests({ user, audio, preferences, progression, onProfile }: {
+  user: User; audio: RoyaleSound; preferences: Preferences; progression: boolean; onProfile: (profile: RoyaleProfile) => void;
 }) {
   const key = 'royale-chest-pending:' + user.uid;
   const [inventory, setInventory] = useState<ChestInventory>();
@@ -96,6 +99,12 @@ export function RoyaleChests({ user, audio, preferences, onProfile }: {
     try { if (localStorage.getItem(key) === pending) localStorage.removeItem(key); } catch { /* Optional receipt recovery. */ }
     setPending(undefined);
     setEvent(undefined);
+    if (progression && event) {
+      const sequence=++revision.current;
+      void royaleRequest<Inbox>(user,undefined,'?view=chests').then(result=>{
+        if(mounted.current&&sequence===revision.current&&result.enabled)setInventory(result.inventory);
+      }).catch(()=>undefined);
+    }
   }
 
   if (!visible) return null;
@@ -117,7 +126,14 @@ export function RoyaleChests({ user, audio, preferences, onProfile }: {
         <div className={s.art}><Preview tier={tier}/><span className={s.count} aria-label={'Доступно: ' + slot.count}>×{slot.count}</span></div>
         <h3>{chest.name}</h3>
         <p>{chest.condition}</p>
-        <div className={s.value}><span>{chest.coins} монет</span><span>{chest.xp} XP</span></div>
+        <div className={s.value}><span>{chest.coins} монет</span><span>{chest.xp} XP</span>
+          {progression&&<Points amount={pointsForChest[tier]}/>}
+        </div>
+        {progression&&slot.cosmetics&&<p>
+          {slot.cosmetics.frame?frames[slot.cosmetics.frame].name:''}
+          {slot.cosmetics.frame&&slot.cosmetics.title?' · ':''}
+          {slot.cosmetics.title?titles[slot.cosmetics.title].name:''}
+        </p>}
         <button type="button" disabled={!slot.next || Boolean(pending)} aria-label={'Открыть сундук: ' + chest.name}
           onClick={() => { if (slot.next) void claim(slot.next); }}>{slot.count ? 'Открыть' : 'Пусто'}</button>
       </li>;
@@ -175,7 +191,16 @@ function ChestReveal({ event, audio, preferences, onClose }: {
             <i key={i} style={{ rotate: (i * 137.5) + 'deg', animationDelay: (i % 5) * 55 + 'ms' }}/>)}</div>}
       </div>
       <footer className={s.result}>
-        {revealed ? <><div className={s.award} role="status"><span>+{event.reward.coins} монет</span><span>+{event.reward.xp} XP</span></div>
+        {revealed ? <><div className={s.award} role="status"><span>+{event.reward.coins} монет</span><span>+{event.reward.xp} XP</span>
+          {event.reward.points!==undefined&&<div><Points amount={event.reward.points}/></div>}
+          {event.reward.frame&&<div className={a.rewardCard}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- Local cosmetic artwork. */}
+            <img src={frameArt + event.reward.frame + '.webp'} alt="" width="66" height="66"/>
+            <div><small>Рамка профиля</small><strong>{frames[event.reward.frame].name}</strong></div>
+          </div>}
+          {event.reward.title&&<div className={a.rewardCard}><div><small>Титул</small>
+            <strong>{titles[event.reward.title].name}</strong><small>{titles[event.reward.title].condition}</small></div></div>}
+        </div>
           <button type="button" className={s.continue} onClick={onClose}>Продолжить</button></>
           : <button type="button" className={s.retry} onClick={() => setRevealed(true)}>Пропустить анимацию</button>}
       </footer>

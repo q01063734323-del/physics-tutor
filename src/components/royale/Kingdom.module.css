@@ -720,3 +720,12 @@
 }
 
 .shell[data-tab=progress] .navigation {position:static}
+
+.shell .profileButton { display:flex; text-align:left; align-items:center; gap:7px; justify-self:center; min-width:0; max-width:32vw; padding:2px 7px; border-color:#ad8d604f; }
+.profileAvatar { width:44px; flex:none; }
+.profileButton>span:last-child { min-width:0; }
+.profileButton b,.profileButton small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.profileButton small { color:#e4bdf7; font-size:.71rem; }
+@media(max-width:560px) { .profileAvatar { width:32px; } .shell .profileButton { padding:1px 3px; max-width:30vw; font-size:.68rem; } .profileButton small { font-size:.59rem; } }
+
+@media (min-width:951px) { .shell[data-tab="collection"] .profileButton { display:none; } }
