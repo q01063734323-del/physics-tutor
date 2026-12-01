@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const names = { silver: 'Серебряный', gold: 'Золотой', magic: 'Магический', legendary: 'Легендарный' };
 const stage = document.querySelector('#canvas-host');
@@ -9,42 +13,70 @@ const status = document.querySelector('#status');
 const buttons = [...document.querySelectorAll('[data-tier]')];
 const opening = document.querySelector('#opening');
 const idle = document.querySelector('#idle');
+const bloomControl = document.querySelector('#bloom');
 const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.4);
+  renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = .91;
   stage.append(renderer.domElement);
   const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x132448);
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.02, 2.12, .17, 64),
+    new THREE.MeshStandardMaterial({ color: 0x162541, roughness: .34, metalness: .32 }),
+  );
+  base.position.y = -.027;
+  scene.add(base);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = new RoomEnvironment();
   scene.environment = pmrem.fromScene(environment, .045).texture;
-  scene.environmentIntensity = .8;
+  scene.environmentIntensity = .67;
   environment.dispose();
   pmrem.dispose();
-  for (const [lightColor, intensity, position] of [[0xb7d8ff, 2.1, [-3, 5, 4]], [0xffc478, 1.45, [4, 4, 1]], [0x659fff, 2, [0, 4, -4]]]) {
+  for (const [lightColor, intensity, position] of [[0xc4dcff, 1.85, [-3, 5, 4]], [0xffb862, 1.6, [4, 4, 1]], [0x5e87ff, 1.8, [0, 4, -4]]]) {
     const light = new THREE.DirectionalLight(lightColor, intensity);
     light.position.set(...position);
     scene.add(light);
   }
 
   const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, .1, 45);
+  let composer;
+  let bloom;
+  if (renderer.extensions.has('EXT_color_buffer_float')) {
+    const multisample = new THREE.WebGLRenderTarget(1, 1, {
+      type: THREE.HalfFloatType,
+      samples: Math.min(renderer.capabilities.maxSamples, 2),
+    });
+    composer = new EffectComposer(renderer, multisample);
+    composer.setPixelRatio(pixelRatio);
+    composer.addPass(new RenderPass(scene, camera));
+    bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .25, .31, 1.05);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+  } else {
+    bloomControl.checked = false;
+    bloomControl.disabled = true;
+    bloomControl.closest('label').title = 'HDR-свечение недоступно в этом браузере';
+  }
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
   controls.minDistance = 3.5;
   controls.maxDistance = 12;
   controls.maxPolarAngle = Math.PI * .54;
   const reset = () => {
-    controls.target.set(0, 1.27, 0);
-    camera.position.set(3.9, 2.95, camera.aspect < 1 ? 7.4 : 6.4);
+    controls.target.set(0, 1.56, 0);
+    camera.position.set(4.05, 3.22, camera.aspect < 1.16 ? 7.8 : 7.15);
     controls.update();
   };
   new ResizeObserver(() => {
     camera.aspect = stage.clientWidth / stage.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    composer?.setSize(stage.clientWidth, stage.clientHeight);
   }).observe(stage);
   reset();
 
@@ -112,6 +144,10 @@ function start() {
       if (!clips.Idle || !clips.Opening || !clips.Opened) { dispose(model); throw Error('Animation clips'); }
       if (active) { mixer.stopAllAction(); scene.remove(active.scene); dispose(active); }
       active = model;
+      if (bloom) {
+        bloom.strength = { silver: .15, gold: .12, magic: .27, legendary: .24 }[tier];
+        bloom.threshold = { silver: 1.55, gold: 1.65, magic: 1.25, legendary: 1.38 }[tier];
+      }
       scene.add(model.scene);
       mixer = new THREE.AnimationMixer(model.scene);
       let triangles = 0;
@@ -134,7 +170,8 @@ function start() {
   renderer.setAnimationLoop(time => {
     mixer?.update(Math.min(.05, (time - frame) / 1000));
     frame = time;
-    renderer.render(scene, camera);
+    if (composer && bloomControl.checked) composer.render();
+    else renderer.render(scene, camera);
   });
   void load('silver');
 }

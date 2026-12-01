@@ -42,3 +42,6 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
   .details { padding: 13px; }
   h2 { margin-top: 12px; }
 }
+
+#bloom-setting { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: -5px 0 6px; color: #d7e3fa; font-size: .9rem; }
+#bloom-setting input { width: 18px; height: 18px; accent-color: #ffce75; }

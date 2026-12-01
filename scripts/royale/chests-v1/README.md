@@ -1,4 +1,4 @@
-# Physics Royale Chest Preview
+# Physics Royale Chest Preview V2
 
 Run the preview locally from the repository root.
 
@@ -15,4 +15,6 @@ Blender --background --python scripts/royale/chests-v1/build.py -- /absolute/rev
 Blender --background --python scripts/royale/chests-v1/build.py -- /absolute/review/output lineup
 ```
 
-`export` rebuilds GLBs only. `renders` produces the four editable BLENDs, render views and animation frames. Either mode accepts a list of tier names. The studio scene includes all four chests. In each source BLEND, enable the appropriate NLA track for the lid to preview an action. GLB clips are named `Idle`, `Opening`, and `Opened`. Opening finishes in the Opened pose.
+`export` rebuilds GLBs only. `renders` produces the four editable BLENDs, render views and animation frames. Either mode accepts a list of tier names. The studio scene includes all four chests. In each source BLEND, enable the appropriate NLA track for the lid to preview an action. GLB clips are named `Idle`, `Opening`, and `Opened`. Opening finishes in the Opened pose. The browser preview uses an optional HDR bloom pass with a direct-render fallback. The PBR material emission is present in the GLB in both modes.
+
+Use `verify` to check hinge clearance. With `match-v1 /absolute/V1/studio.blend`, render the V1 models with the same studio lighting and V2 framing. The approved illustration is a separate reference image.
