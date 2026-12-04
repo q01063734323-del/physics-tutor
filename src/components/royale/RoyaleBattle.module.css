@@ -156,6 +156,7 @@
   transition: transform .31s var(--ease);
 }
 .arena {
+  grid-area: 1 / 1;
   display: block;
   width: min(100%, calc((100dvh - var(--dock-space)) * 1.52));
   height: 100%;
@@ -880,6 +881,12 @@
     mask-composite: intersect;
   }
 }
+
+.game[data-graphics="3d"] .healthOverlay {
+  mask-image: none;
+  pointer-events: none;
+}
+.healthOverlay[hidden] { display: none; }
 
 .arena { animation: kingdomBattleEnter .28s ease-out both; }
 @keyframes kingdomBattleEnter { from { opacity: .52; } to { opacity: 1; } }

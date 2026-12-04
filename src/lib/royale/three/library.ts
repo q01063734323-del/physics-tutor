@@ -159,7 +159,7 @@ export function createFigureLibrary(onProgress?: (ready:number,total:number,fail
    if(pose.reducedMotion)active.time=0;
    mixer.update(dt);last=pose.time;
   }
-  const instance={root,animate,dispose(){
+  const instance={root,animate,healthAnchorY:()=>spec.forward?content.position.y+spec.height*.78:spec.height,dispose(){
    mixer.stopAllAction();
    mixer.uncacheRoot(model);
    root.removeFromParent();
