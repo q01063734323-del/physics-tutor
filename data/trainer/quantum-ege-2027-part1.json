@@ -1,0 +1,2947 @@
+{
+  "questions": [
+    {
+      "id": "qnt_0001",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Строение атома",
+        "Ионы"
+      ],
+      "prompt": "На схеме показан ион фтора. Точки обозначают электроны, распределённые по группам для подсчёта. Найдите заряд иона в единицах положительного элементарного заряда $e$.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "qnt_0001",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0001.svg",
+          "alt": "Схема подсчёта частиц. В ядре 9 протонов; вне ядра показаны группы электронов."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "-1"
+      },
+      "solution": "В ядре 9 протонов, а на схеме 2+8=10 электронов. Тогда $q/e=9-10=-1$. Группы точек здесь служат для счёта электронов.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0002",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Изотопы"
+      ],
+      "prompt": "В таблице приведены три элемента и примеры их стабильных изотопов. Каково число протонов в ядре изотопа с массовым числом 23?",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Символ",
+            "Номер $Z$",
+            "Массовое число"
+          ],
+          "rows": [
+            [
+              "Ne",
+              "10",
+              "22"
+            ],
+            [
+              "Na",
+              "11",
+              "23"
+            ],
+            [
+              "Mg",
+              "12",
+              "24"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "11"
+      },
+      "solution": "Массовое число 23 в таблице относится к натрию. У натрия $Z=11$, поэтому в ядре 11 протонов.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0003",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Строение атома",
+        "Ионы"
+      ],
+      "prompt": "У иона ядро ${}^{31}_{15}\\mathrm{P}$ и заряд $+3e$. Сколько электронов в этом ионе?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "12"
+      },
+      "solution": "У фосфора 15 протонов. Положительный заряд $3e$ означает, что электронов на три меньше, чем протонов. $15-3=12$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0004",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Изотопы"
+      ],
+      "prompt": "Сколько нейтронов в ядре стабильного изотопа магния с большим массовым числом? Сравните ядра ${}^{24}_{12}\\mathrm{Mg}$ и ${}^{26}_{12}\\mathrm{Mg}$ по их обозначениям.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "14"
+      },
+      "solution": "У магния $Z=12$. Для ядра с массовым числом 26 получаем $N=A-Z=26-12=14$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0005",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Изотопы"
+      ],
+      "prompt": "В ядре одного из стабильных изотопов кремния содержатся 30 нуклонов, из них 16 нейтронов. Найдите заряд ядра в единицах $e$.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "14"
+      },
+      "solution": "Число протонов $30-16=14$. Протон имеет заряд $+e$, нейтрон электрически нейтрален. Заряд ядра составляет $+14e$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0006",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Изотопы"
+      ],
+      "prompt": "Сравните ядра ${}^{37}_{17}\\mathrm{Cl}$ и ${}^{39}_{19}\\mathrm{K}$. Найдите разность чисел нейтронов в ядре калия и в ядре хлора.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0"
+      },
+      "solution": "У калия $39-19=20$ нейтронов, у хлора $37-17=20$. Искомая разность равна нулю.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0007",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Строение атома",
+        "Ионы"
+      ],
+      "prompt": "Частица магния с ядром ${}^{25}_{12}\\mathrm{Mg}$ и зарядом $2e$ присоединила один электрон. Сколько электронов в получившемся ионе?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "11"
+      },
+      "solution": "В начальном ионе $12-2=10$ электронов. После присоединения одного электрона их станет 11. Состав ядра не меняется.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0008",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Электронный бета-распад"
+      ],
+      "prompt": "В записи превращения ${}^{14}_{6}\\mathrm{C}$ $\\to X+e^-+\\bar\\nu_e$ неизвестно дочернее ядро $X$. Укажите число протонов, затем число нейтронов в нём. Запишите ответы по порядку, без пробела.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Число протонов",
+            "Число нейтронов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "7",
+          "7"
+        ]
+      },
+      "solution": "Сохраняется суммарный электрический заряд: $6=Z_X-1$, значит $Z_X=7$. Лептоны не несут нуклонов, поэтому $A_X=14$ и $N_X=14-7=7$. Это ядро азота-14.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0009",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Гамма-излучение"
+      ],
+      "prompt": "В уравнении школьной модели ${}^{13}_{6}\\mathrm{C}$ $+p\\to X+\\gamma$ найдите число нейтронов в дочернем ядре.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "7"
+      },
+      "solution": "Протон добавляет по единице к $A$ и к $Z$, фотон не несёт заряда и нуклонов. Получаем $A_X=14$, $Z_X=7$, $N_X=14-7=7$. Дочернее ядро — азот-14.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0010",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Строение атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Позитронный бета-распад"
+      ],
+      "prompt": "В символической записи превращения ${}^{18}_{9}\\mathrm{F}$ $\\to$ ${}^{18}_{8}\\mathrm{O}$ $+k e^++\\nu_e$ коэффициент $k$ неизвестен. Найдите его по сохранению электрического заряда.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1"
+      },
+      "solution": "Начальный заряд ядра составляет $9e$. Заряд ядра кислорода $8e$, заряд позитрона $e$, у нейтрино заряд нулевой. Поэтому $9=8+k$, откуда $k=1$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0011",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "График показывает расчётное число оставшихся ядер в относительных единицах. Найдите период полураспада в минутах.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "qnt_0011",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0011.svg",
+          "alt": "Экспоненциальное убывание числа исходных ядер. Отмечены точки при 0, 12 и 24 мин."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "12",
+        "unit": "мин"
+      },
+      "solution": "В начальный момент график даёт 80 относительных единиц. Половина составляет 40. Эта ордината достигается при 12 мин, значит $T_{1/2}=12$ мин.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0012",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "По графику оставшейся доли определите, через сколько минут после начала наблюдения распадётся 87,5% первоначальных ядер.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "qnt_0012",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0012.svg",
+          "alt": "Доля нераспавшихся ядер в процентах. Точки показывают последовательное уменьшение вдвое."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "18",
+        "unit": "мин"
+      },
+      "solution": "Останется $100-87{,}5=12{,}5$%. По графику период равен 6 мин. Доля $0{,}125=1/8$ получается через три периода, то есть через 18 мин.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0013",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "В учебной модели период полураспада равен 45 мин. Через 1,5 ч электронная модель показывает 6 условных единиц исходного изотопа. Сколько единиц было в начале?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "24"
+      },
+      "solution": "$1{,}5$ ч $=90$ мин, или два периода. Оставшаяся доля равна $1/4$. Начальное количество составляло $6\\cdot4=24$ условные единицы.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0014",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "Для большого числа ядер в модели период полураспада составляет 25 с. Во сколько раз число нераспавшихся ядер в момент 25 с больше, чем в момент 100 с?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "8"
+      },
+      "solution": "Между наблюдениями проходит $100-25=75$ с, то есть три периода. За этот промежуток число оставшихся ядер уменьшается в $2^3=8$ раз.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0015",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "После двух периодов полураспада сравнивают число распавшихся ядер и число сохранившихся исходных ядер. Во сколько раз первое число больше второго?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "3"
+      },
+      "solution": "Остаётся $N_0/4$. Распалось $N_0-N_0/4=3N_0/4$. Отношение равно 3.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0016",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "В компьютерной модели период полураспада равен 2 ч. В начале задано 0,64 мкмоль исходного изотопа. На сколько микромолей уменьшится его количество через 4 ч?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.48",
+        "unit": "мкмоль"
+      },
+      "solution": "Через два периода остаётся $0{,}64/4=0{,}16$ мкмоль. Уменьшение составляет $0{,}64-0{,}16=0{,}48$ мкмоль.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0017",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "Модель начинается с 64 относительных единиц исходных ядер и без дочерних. Период полураспада равен 4 мин. Каждое распавшееся ядро даёт ровно одно стабильное дочернее. Через какую из пронумерованных точек проходит график количества дочерних ядер?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "qnt_0017",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0017.svg",
+          "alt": "Четыре точки показаны цифрами 1–4 на осях времени и количества дочерних ядер."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "3"
+      },
+      "solution": "В 4 мин образуется $64-32=32$, в 8 мин — $64-16=48$, в 12 мин — $64-8=56$ условных единиц. Из отмеченных точек подходит $(8;48)$, номер 3.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0018",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "На графике показано накопление стабильного дочернего продукта. В начальный момент дочерних ядер нет, а каждому распаду соответствует одно дочернее ядро. Исходных было 96 относительных единиц. Сколько исходных единиц осталось к 6-й минуте?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "qnt_0018",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0018.svg",
+          "alt": "Рост количества стабильных дочерних ядер в модели. Кривая начинается с нуля и приближается к 96."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "24"
+      },
+      "solution": "В 6 мин накопилось 72 относительные единицы стабильных дочерних ядер. Это число распавшихся исходных ядер. Значит, остаётся $96-72=24$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0019",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Радиоактивный распад",
+        "Период полураспада"
+      ],
+      "prompt": "Оставшаяся доля ядер в модели задаётся законом $N/N_0=2^{-at}$, где $a=0{,}125$ мин⁻¹. Сколько процентов исходных ядер распадётся за 24 мин?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "87.5",
+        "unit": "%"
+      },
+      "solution": "$at=0{,}125\\cdot24=3$. Остаётся $2^{-3}=1/8=0{,}125$. Распавшаяся доля $1-0{,}125=0{,}875$, или 87,5%.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0020",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Альфа-распад",
+        "Радиоактивный распад"
+      ],
+      "prompt": "Ядро ${}^{210}_{84}\\mathrm{Po}$ испускает альфа-частицу. На сколько нейтронов в дочернем ядре меньше, чем в исходном?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "2"
+      },
+      "solution": "Альфа-частица уносит два протона и два нейтрона. Дочернее ядро — ${}^{206}_{82}\\mathrm{Pb}$; сравнение $210-84=126$ и $206-82=124$ даёт разность 2.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0021",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Электронный бета-распад",
+        "Радиоактивный распад"
+      ],
+      "prompt": "При электронном бета-распаде фосфора-32 образуется сера-32. Порядковый номер фосфора 15. Сколько нейтронов в дочернем ядре?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "16"
+      },
+      "solution": "В β⁻-распаде один нейтрон превращается в протон. Зарядовое число увеличивается до 16, массовое остаётся 32. Число нейтронов равно $32-16=16$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0022",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Позитронный бета-распад",
+        "Радиоактивный распад"
+      ],
+      "prompt": "Один из каналов распада натрия-22 с $Z=11$ сопровождается испусканием позитрона и электронного нейтрино. Найдите число нейтронов в образовавшемся ядре.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "12"
+      },
+      "solution": "Нейтрино нейтрально, позитрон положителен. Суммарный заряд сохраняется, поэтому $Z$ дочернего ядра неона равен $11-1=10$. Число нуклонов остаётся 22, число нейтронов $22-10=12$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0023",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Гамма-излучение"
+      ],
+      "prompt": "Возбуждённое ядро кобальта-59 с $Z=27$ испускает гамма-квант и переходит на более низкий ядерный уровень. Сколько нейтронов в ядре после перехода?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "32"
+      },
+      "solution": "Гамма-квант уносит энергию и импульс, но не заряд и не нуклоны. Поэтому $A=59$, $Z=27$, $N=59-27=32$.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0024",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 16,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Краткий ответ по атомному строению или ядерному процессу, позиция №16. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Движение заряженных частиц в магнитном поле",
+        "Строение атомного ядра"
+      ],
+      "prompt": "На схеме показаны пять треков электрона, позитрона, протона, нейтрона и альфа-частицы. Влетают слева с одинаковыми скоростями, малыми по сравнению со скоростью света. Поле направлено к наблюдателю. Для частицы на треке 1 укажите число нуклонов, затем модуль заряда в единицах $e$. Запишите ответы по порядку, без пробела.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Число нуклонов",
+            "Модуль заряда в единицах $e$"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0024",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0024.svg",
+          "alt": "Поле направлено из плоскости рисунка. Из общей точки частицы летят вправо. Трек 1 отклоняется вверх, 2, 3 и 4 — вниз, 5 остаётся прямым."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "0",
+          "1"
+        ]
+      },
+      "solution": "Для скорости вправо и поля к наблюдателю вектор $\\vec v\\times\\vec B$ направлен вниз. Электрон отклоняется вверх из-за отрицательного заряда, поэтому трек 1 принадлежит электрону. У него нет нуклонов, заряд равен $-e$. У позитрона, протона и альфа-частицы заряд положительный. Их радиусы $r=mv/(|q|B)$ растут в этом порядке. Нейтрон электрически нейтрален и идёт прямо. Нуль означает число нуклонов; масса электрона ненулевая.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0025",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Электронный бета-распад"
+      ],
+      "prompt": "В учебной схеме углерод-14 превращается в азот-14 при электронном бета-распаде. Сравните дочернее ядро с исходным. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Число нейтронов",
+            "Заряд ядра"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. При превращении одного нейтрона в протон нейтронов становится на один меньше (2).\nБ. Появляется один протон, заряд ядра увеличивается на $e$ (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0026",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Законы сохранения в ядерной физике",
+        "Гамма-излучение"
+      ],
+      "prompt": "Возбуждённое ядро кальция испустило гамма-квант и больше ничего. Сравните состояния ядра до и после испускания. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Энергия внутреннего состояния ядра",
+            "Число протонов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. Переход на нижний уровень уменьшает энергию внутреннего состояния (2).\nБ. Квант не имеет электрического заряда, ядро сохраняет $Z$ и число протонов (3).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0027",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Альфа-распад",
+        "Электронный бета-распад",
+        "Законы сохранения в ядерной физике"
+      ],
+      "prompt": "Сопоставьте признак распада с видом ядерного перехода. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) $A$ уменьшилось на 4, $Z$ — на 2",
+              "1) гамма-переход"
+            ],
+            [
+              "Б) $A$ не изменилось, $Z$ увеличилось на 1",
+              "2) электронный бета-распад"
+            ],
+            [
+              "",
+              "3) позитронный бета-распад"
+            ],
+            [
+              "",
+              "4) альфа-распад"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "2"
+        ]
+      },
+      "solution": "А. Ядро теряет два протона и два нейтрона, то есть испускает альфа-частицу (4).\nБ. Один нейтрон превращается в протон, рождаются электрон и антинейтрино. Это β⁻-распад (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0028",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Позитронный бета-распад",
+        "Альфа-распад",
+        "Законы сохранения в ядерной физике"
+      ],
+      "prompt": "В таблице сопоставляются наблюдаемая частица и изменение дочернего ядра. $A$ — массовое число, $Z$ — зарядовое. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Из ядра испущено ядро гелия-4",
+              "1) $\\Delta A=0$, $\\Delta Z=-1$"
+            ],
+            [
+              "Б) Распад сопровождается испусканием позитрона и нейтрино",
+              "2) $\\Delta A=-4$, $\\Delta Z=-2$"
+            ],
+            [
+              "",
+              "3) $\\Delta A=0$, $\\Delta Z=0$"
+            ],
+            [
+              "",
+              "4) $\\Delta A=0$, $\\Delta Z=+1$"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. Ядро гелия-4 уносит четыре нуклона и заряд $+2e$, поэтому остаётся ядро с $\\Delta A=-4$, $\\Delta Z=-2$ (2).\nБ. Позитрон выносит заряд $+e$ и не несёт нуклонов. Значит, $Z$ уменьшается на единицу при неизменном $A$ (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0029",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Изотопы",
+        "Строение атомного ядра"
+      ],
+      "prompt": "Сравните ядро стабильного неона-22 с ядром стабильного неона-20. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Число нейтронов в ядре",
+            "Заряд ядра"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "3"
+        ]
+      },
+      "solution": "А. У неона $Z=10$. Число нейтронов растёт с $20-10=10$ до $22-10=12$ (1).\nБ. У изотопов одного элемента одинаковое число протонов, поэтому заряд ядра прежний (3).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0030",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Строение атома",
+        "Изотопы",
+        "Ионы"
+      ],
+      "prompt": "В справочнике сравнивают нейтральный атом кислорода-18 и однозарядный положительный ион кислорода-16. Определите изменение при переходе от первой записи ко второй. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Число нейтронов",
+            "Число электронов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "2"
+        ]
+      },
+      "solution": "А. У кислорода $Z=8$, поэтому нейтронов становится $16-8=8$ вместо $18-8=10$ (2).\nБ. В нейтральной частице 8 электронов, заряд $+e$ соответствует 7 электронам (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0031",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Строение атома",
+        "Ионы"
+      ],
+      "prompt": "Нейтральный атом аргона в модели потерял электрон с внешней оболочки. Сравните итоговый ион с нейтральным атомом. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Массовое число ядра",
+            "Заряд всей частицы"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "1"
+        ]
+      },
+      "solution": "А. Потеря электрона не меняет состав ядра и число нуклонов (3).\nБ. Уносится заряд $-e$. Заряд оставшейся частицы растёт от нуля до $+e$ (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0032",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Позитронный бета-распад",
+        "Законы сохранения в ядерной физике"
+      ],
+      "prompt": "В условной схеме позитронного бета-распада сравнивают число протонов и число нейтронов в дочернем ядре с их исходными значениями. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Число протонов",
+            "Число нейтронов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. При β⁺-переходе протон превращается в нейтрон, число протонов уменьшается (2).\nБ. Число нейтронов увеличивается на единицу. Суммарное число нуклонов сохраняется (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0033",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Альфа-распад",
+        "Законы сохранения в ядерной физике"
+      ],
+      "prompt": "В результате альфа-распада полония-210 образуется свинец-206. Сравните ядро свинца с ядром полония. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль заряда ядра",
+            "Число нейтронов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "2"
+        ]
+      },
+      "solution": "А. Альфа-частица уносит два протона. Заряд дочернего ядра меньше на $2e$ (2).\nБ. Она также содержит два нейтрона. В дочернем ядре нейтронов на два меньше (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0033",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0034",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоны",
+        "Энергия фотона"
+      ],
+      "prompt": "В вакууме сравнивают фотоны света 450 и 675 нм. Определите изменение при переходе от более короткой к более длинной волне. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Энергия фотона",
+            "Скорость фотона"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. $E=hc/\\lambda$. Энергия уменьшается до $450/675=2/3$ исходной (2).\nБ. В вакууме свет любой из этих длин волн распространяется со скоростью $c$ (3).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0034",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0035",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоны",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Запирающее напряжение"
+      ],
+      "prompt": "При неизменной частоте света увеличили его интенсивность. Поверхность, работа выхода и среднее число электронов на поглощённый фотон прежние. Доля поглощённых фотонов постоянна. Фотоэффект однофотонный. Сравните опыты при достаточно большом собирающем напряжении для измерения тока насыщения. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль запирающего напряжения",
+            "Фототок насыщения"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "1"
+        ]
+      },
+      "solution": "А. $e|U_\\text{зап}|=h\\nu-A_\\text{вых}$, ни один из членов справа не изменяется (3).\nБ. За секунду приходит больше фотонов той же энергии. При неизменном выходе фотоэлектронов на один фотон и полном их сборе ток насыщения увеличивается (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0035",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0036",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Красная граница фотоэффекта",
+        "Работа выхода",
+        "Запирающее напряжение"
+      ],
+      "prompt": "В двух опытах частота света одинакова. Второй фотокатод имеет меньшую работу выхода. Однофотонный эффект наблюдается в обоих опытах. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль запирающего напряжения",
+            "Красная граница по длине волны"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. При меньшей работе выхода $K_\\text{max}=h\\nu-A_\\text{вых}$ больше. Поэтому $|U_\\text{зап}|=K_\\text{max}/e$ возрастает (1).\nБ. Предельная длина волны $hc/A_\\text{вых}$ при уменьшении работы выхода увеличивается (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0036",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0037",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Фотоны",
+        "Запирающее напряжение"
+      ],
+      "prompt": "Один и тот же фотокатод освещают сначала светом с энергией фотона 4,0 эВ, затем 3,2 эВ. Работа выхода равна 2,0 эВ. Излучение монохроматическое, фотоэффект однофотонный. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Длина волны света в вакууме",
+            "Модуль запирающего напряжения"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. Из $\\lambda=hc/E$ следует увеличение длины волны (1).\nБ. Максимальная энергия электрона уменьшается с 2,0 до 1,2 эВ. Модуль запирающего напряжения уменьшается с 2,0 до 1,2 В (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0037",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0038",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Энергия фотона",
+        "Запирающее напряжение"
+      ],
+      "prompt": "Запирающее напряжение по модулю выросло с 0,7 до 1,5 В при смене частоты света. Фотокатод и его поверхность не менялись, фотоэффект наблюдается в обоих случаях. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Энергия фотона",
+            "Работа выхода"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "3"
+        ]
+      },
+      "solution": "А. При том же материале $E=A_\\text{вых}+e|U_\\text{зап}|$. Энергия фотона выросла на 0,8 эВ (1).\nБ. Работа выхода определяется состоянием поверхности, которое осталось прежним (3).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0038",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0039",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Фотоны",
+        "Энергия фотона"
+      ],
+      "prompt": "Модель фотоэлемента показана на схеме. Фотокатод с работой выхода 1,8 эВ поочерёдно освещают волнами 600 и 400 нм. Используйте приближение $hc=1240$ эВ·нм. Сравните второй опыт с первым. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Частота падающего света",
+            "Максимальная скорость фотоэлектронов"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0039",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0039.svg",
+          "alt": "Слева пучок света попадает на катод, справа расположен анод. В центре изображён промежуток между электродами."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. При уменьшении длины волны частота увеличивается по $\\nu=c/\\lambda$ (1).\nБ. Энергии фотонов около 2,07 и 3,10 эВ, обе выше работы выхода. Максимальная кинетическая энергия $E-A_\\text{вых}$ растёт с 0,27 до 1,30 эВ, значит скорость электронов увеличивается (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0039",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0040",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атомного ядра",
+        "Квантовая оптика",
+        "Радиоактивный распад",
+        "Фотоэффект",
+        "Уравнение Эйнштейна для фотоэффекта",
+        "Красная граница фотоэффекта"
+      ],
+      "prompt": "Для каждого графика выберите физическую зависимость. На графиках показана только область, где величина определена для данной модели. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) График А",
+              "1) максимальная энергия фотоэлектронов от частоты при фотоэффекте"
+            ],
+            [
+              "Б) График Б",
+              "2) работа выхода фиксированного металла от частоты"
+            ],
+            [
+              "",
+              "3) энергия фотона от частоты"
+            ],
+            [
+              "",
+              "4) число оставшихся ядер от времени"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0040",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0040.svg",
+          "alt": "А: плавно убывающая экспонента. Б: возрастающая прямая, начинающаяся на оси x правее нуля."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "1"
+        ]
+      },
+      "solution": "А. Начальное количество положительно, затем убывает по экспоненте $N=N_0\\,2^{-t/T}$ (4).\nБ. При однофотонном эффекте $K_\\text{max}=h\\nu-A_\\text{вых}$. Прямая начинается с порога при ненулевой частоте (1).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0040",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0041",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Энергия фотона",
+        "Фотоны",
+        "Работа выхода",
+        "Фотоэффект"
+      ],
+      "prompt": "Сопоставьте графики со свойствами одного и того же фотокатода и падающего на него света. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) График А",
+              "1) энергия фотона от частоты"
+            ],
+            [
+              "Б) График Б",
+              "2) энергия фотона от длины волны"
+            ],
+            [
+              "",
+              "3) работа выхода от частоты при неизменной поверхности"
+            ],
+            [
+              "",
+              "4) максимальная энергия фотоэлектрона от частоты выше порога"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0041",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0041.svg",
+          "alt": "А: горизонтальная прямая с ненулевой ординатой. Б: убывающая гипербола, не касающаяся осей."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. Работа выхода — свойство материала и состояния поверхности. Зависимость от частоты горизонтальна (3).\nБ. $E=hc/\\lambda$, поэтому обратная пропорциональность (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0041",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0042",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Квантовая оптика",
+        "Фотоны",
+        "Энергия фотона",
+        "Фотоэффект",
+        "Запирающее напряжение"
+      ],
+      "prompt": "Рассмотрите фотоэлемент при постоянном освещении. Для вольт-амперной кривой отсчёт горизонтальной координаты начинается с напряжения более отрицательного, чем запирающее. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) График А",
+              "1) энергия фотона от частоты"
+            ],
+            [
+              "Б) График Б",
+              "2) энергия фотона от длины волны"
+            ],
+            [
+              "",
+              "3) работа выхода фиксированного катода от частоты"
+            ],
+            [
+              "",
+              "4) фототок от напряжения между электродами"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0042",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0042.svg",
+          "alt": "А: прямая из начала координат. Б: начальный нулевой участок, затем рост с выходом на горизонтальное плато."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "4"
+        ]
+      },
+      "solution": "А. $E=h\\nu$, поэтому прямая через начало координат (1).\nБ. Пока обратное напряжение достаточно велико, электроны не достигают анода. Затем ток растёт и выходит на плато полного сбора (4).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0042",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0043",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Энергетические уровни атома",
+        "Постулаты Бора",
+        "Поглощение и испускание фотонов",
+        "Энергия фотона"
+      ],
+      "prompt": "На диаграмме модельного атома показаны четыре перехода. Выберите энергии фотонов для двух указанных процессов. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Поглощение с наименьшей частотой",
+              "1) 2 эВ"
+            ],
+            [
+              "Б) Испускание с наибольшей энергией",
+              "2) 8 эВ"
+            ],
+            [
+              "",
+              "3) 3 эВ"
+            ],
+            [
+              "",
+              "4) 5 эВ"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0043",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0043.svg",
+          "alt": "Энергетические уровни и нумерованные переходы: 1: −9 → −4 эВ, 2: −4 → −6 эВ, 3: −1 → −9 эВ, 4: −4 → −1 эВ."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. Восходящие переходы 1 и 4 требуют $(-4)-(-9)=5$ и $(-1)-(-4)=3$ эВ. Меньшая частота соответствует 3 эВ (3).\nБ. Нисходящие переходы 2 и 3 испускают 2 и 8 эВ. Максимум 8 эВ (2). Во всех случаях энергия фотона равна модулю разности уровней.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0043",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0044",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Энергетические уровни атома",
+        "Постулаты Бора",
+        "Поглощение и испускание фотонов",
+        "Фотоны"
+      ],
+      "prompt": "На диаграмме показаны переходы модельного атома. Для каждого процесса найдите номер стрелки. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Поглощение света с наибольшей частотой",
+              "1) переход 1"
+            ],
+            [
+              "Б) Испускание света с наименьшей частотой",
+              "2) переход 2"
+            ],
+            [
+              "",
+              "3) переход 3"
+            ],
+            [
+              "",
+              "4) переход 4"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0044",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0044.svg",
+          "alt": "Энергетические уровни и нумерованные переходы: 1: −11 → −8 эВ, 2: −1 → −5 эВ, 3: −8 → −1 эВ, 4: −1 → −11 эВ."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. На стрелках вверх 1 и 3 разности равны 3 и 7 эВ. Максимальная частота у стрелки 3 (3).\nБ. На стрелках вниз 2 и 4 разности равны 4 и 10 эВ. Минимальная частота у стрелки 2 (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0044",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0045",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Энергетические уровни атома",
+        "Постулаты Бора",
+        "Поглощение и испускание фотонов",
+        "Энергия фотона"
+      ],
+      "prompt": "Два одинаковых модельных атома подготовили в разных состояниях. Первый находится на основном уровне −10 эВ, второй — на уровне −1 эВ. Учитывайте только переходы со стрелками. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Энергия фотона, который может поглотить первый атом",
+              "1) 7 эВ"
+            ],
+            [
+              "Б) Энергия фотона, который может испустить второй атом",
+              "2) 3 эВ"
+            ],
+            [
+              "",
+              "3) 6 эВ"
+            ],
+            [
+              "",
+              "4) 4 эВ"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0045",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0045.svg",
+          "alt": "Энергетические уровни и нумерованные переходы: 1: −3 → −10 эВ, 2: −7 → −3 эВ, 3: −10 → −7 эВ, 4: −1 → −7 эВ."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. Из основного состояния по стрелке 3 атом поднимается с −10 до −7 эВ. Он поглощает $(-7)-(-10)=3$ эВ (2).\nБ. Из состояния с энергией −1 эВ ведёт стрелка 4 на уровень −7 эВ. При этом испускается фотон с энергией $(-1)-(-7)=6$ эВ (3). Стрелки с началом на других уровнях для этих атомов не подходят.",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0045",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0046",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Энергетические уровни атома",
+        "Постулаты Бора",
+        "Поглощение и испускание фотонов",
+        "Энергия фотона"
+      ],
+      "prompt": "Источник даёт фотоны с энергией 6 эВ. Найдите переход при поглощении такого фотона модельным атомом и переход, при котором этот атом может испустить фотон той же частоты. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Поглощение фотона источника",
+              "1) переход 1"
+            ],
+            [
+              "Б) Испускание фотона той же частоты",
+              "2) переход 2"
+            ],
+            [
+              "",
+              "3) переход 3"
+            ],
+            [
+              "",
+              "4) переход 4"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0046",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0046.svg",
+          "alt": "Энергетические уровни и нумерованные переходы: 1: −8 → −6 эВ, 2: −12 → −6 эВ, 3: −2 → −6 эВ, 4: −6 → −12 эВ."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "4"
+        ]
+      },
+      "solution": "А. Восходящий переход 1 требует 2 эВ, а переход 2 с −12 до −6 эВ требует 6 эВ. Подходит переход 2 (2).\nБ. Та же частота означает ту же энергию $E=h\\nu$. При переходе 3 испускается 4 эВ, а при обратном к переходу 2 переходе 4 испускается 6 эВ (4).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0046",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "qnt_0047",
+      "version": "quantum-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 17,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ квантового процесса, позиция №17. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Квантовая физика",
+      "topics": [
+        "Физика атома",
+        "Энергетические уровни атома",
+        "Постулаты Бора",
+        "Поглощение и испускание фотонов",
+        "Энергия фотона"
+      ],
+      "prompt": "Для атома водорода $E_n=-13{,}6/n^2$ эВ. На диаграмме стрелками обозначены некоторые переходы между первыми четырьмя уровнями. Выберите энергии фотонов с округлением до сотых. Установите соответствие. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Величины или процессы",
+            "Варианты ответа"
+          ],
+          "rows": [
+            [
+              "А) Поглощение с наибольшей частотой",
+              "1) 2,55 эВ"
+            ],
+            [
+              "Б) Испускание с наименьшей длиной волны",
+              "2) 12,09 эВ"
+            ],
+            [
+              "",
+              "3) 1,89 эВ"
+            ],
+            [
+              "",
+              "4) 10,20 эВ"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "qnt_0047",
+          "role": "diagram",
+          "url": "/trainer-assets/quantum-ege-2027-part1/qnt_0047.svg",
+          "alt": "Энергетические уровни и нумерованные переходы: 1: −13,6 → −3,4 эВ, 2: −3,4 → −0,85 эВ, 3: −1,511 → −13,6 эВ, 4: −0,85 → −3,4 эВ."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "2"
+        ]
+      },
+      "solution": "А. При поглощении возможны переходы $1\\to2$ и $2\\to4$, энергии 10,20 и 2,55 эВ. Большая частота у фотона 10,20 эВ (4).\nБ. При испускании энергии для $3\\to1$ и $4\\to2$ равны 12,09 и 2,55 эВ. Меньшая длина волны соответствует 12,09 эВ (2).",
+      "source": {
+        "id": "quantum-ege-2027-part1-original",
+        "title": "Авторские задачи по квантовой физике. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "qnt_0047",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

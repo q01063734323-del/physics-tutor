@@ -1,0 +1,2661 @@
+{
+  "questions": [
+    {
+      "id": "sh_0001",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Плечо силы",
+        "Правило моментов"
+      ],
+      "prompt": "Горизонтальная траверса опирается на стойку в точке $O$. Слева на неё действует направленная вниз сила 120 Н, справа другой груз тянет её вниз с силой 45 Н в 64 см от опоры. Траверса лёгкая и находится в равновесии. На каком расстоянии от $O$ приложена левая сила?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0001",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0001.svg",
+          "alt": "Горизонтальный рычаг на опоре O. Слева 120 Н, справа 45 Н."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "24",
+        "unit": "см"
+      },
+      "solution": "Силы поворачивают траверсу в противоположных направлениях. Из $120d=45\\cdot64$ получаем $d=24$ см.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0002",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Момент силы",
+        "Плечо силы"
+      ],
+      "prompt": "Сила в 28 Н приложена к концу воротка и перпендикулярна рукоятке. Расстояние от точки приложения до оси равно 35 см. Определите модуль момента силы.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "9.8",
+        "unit": "Н·м"
+      },
+      "solution": "Поскольку сила перпендикулярна рукоятке, плечо равно её длине: $d=0{,}35$ м. Тогда $M=Fd=28\\cdot0{,}35=9{,}8$ Н·м.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0003",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Правило моментов",
+        "Условия равновесия"
+      ],
+      "prompt": "На учебном стенде справа от оси висит гиря массой 180 г. Слева в 27 см от оси закреплён груз массой 120 г. Лёгкое коромысло горизонтально и неподвижно. Найдите расстояние от оси до правой гири.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0003",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0003.svg",
+          "alt": "Горизонтальный рычаг на опоре O. Слева 120 г, справа 180 г."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "18",
+        "unit": "см"
+      },
+      "solution": "$120g\\cdot27=180g\\cdot d$. Коэффициент $g$ и единицы массы сокращаются. Получаем $d=18$ см.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0004",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Правило моментов"
+      ],
+      "prompt": "На плечах лёгкой рейки есть метки через каждые 4 см. Груз массой 600 г закрепили на шестой метке справа от оси. На какой по счёту метке слева нужно закрепить груз массой 900 г, чтобы рейка оставалась горизонтальной?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0004",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0004.svg",
+          "alt": "Рейка с равномерным шагом меток. Справа на шестой метке закреплён груз 600 г."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "4"
+      },
+      "solution": "Если расстояние между метками равно $l$, момент правого груза равен $0{,}6g\\cdot6l$. Для левого $0{,}9g\\cdot nl$. Из равенства моментов $n=4$.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0005",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Условия равновесия",
+        "Центр тяжести",
+        "Правило моментов"
+      ],
+      "prompt": "Однородная панель длиной 1,8 м и массой 10 кг лежит на двух узких горизонтальных опорах. Левая опора находится под левым краем панели, правая — в 1,5 м от левого края. Примите $g=10$ м/с². С какой силой правая опора действует на панель?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0005",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0005.svg",
+          "alt": "Панель на двух опорах. Правая опора находится левее правого края панели."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "60",
+        "unit": "Н"
+      },
+      "solution": "Центр тяжести панели в 0,9 м от левого края. Реакция левой опоры даёт нулевой момент относительно этого края. Поэтому $N_\\text{пр}\\cdot1{,}5=100\\cdot0{,}9$ и $N_\\text{пр}=60$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0006",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Простые механизмы",
+        "Момент силы",
+        "Правило моментов"
+      ],
+      "prompt": "В учебном подъёмнике ручка ворота длиной 48 см вращает барабан радиусом 16 см. К ручке перпендикулярно ей прикладывают силу 32 Н. Груз поднимается с постоянной скоростью. Трение и массу каната не учитывайте, $g=10$ м/с². Какова масса груза?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0006",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0006.svg",
+          "alt": "Вид на барабан сбоку. Трос свисает вертикально справа от барабана, рукоятка направлена влево."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "9.6",
+        "unit": "кг"
+      },
+      "solution": "При постоянной скорости момент силы на ручке равен моменту натяжения каната: $32\\cdot0{,}48=mg\\cdot0{,}16$. Получаем $mg=96$ Н и $m=9{,}6$ кг.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0007",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Плечо силы",
+        "Момент силы"
+      ],
+      "prompt": "На ось действует момент 42 Н·м. Его создаёт перпендикулярная рычагу сила в 70 Н. Найдите плечо этой силы.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "60",
+        "unit": "см"
+      },
+      "solution": "Плечо $d=M/F=42/70=0{,}6$ м. Это 60 см.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0008",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Момент силы",
+        "Плечо силы"
+      ],
+      "prompt": "В опыте с одной и той же перпендикулярной силой меняли её плечо $d$ и измеряли момент $M$. Найдите модуль силы по графику. Выделенная точка соответствует $d=0{,}5$ м.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0008",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0008.svg",
+          "alt": "График момента силы от плеча. Прямая проходит через начало координат."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "16",
+        "unit": "Н"
+      },
+      "solution": "Из выделенной точки получаем $M=8$ Н·м при $d=0{,}5$ м. Наклон прямой равен $F=M/d=16$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0009",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Плечо силы",
+        "Центр тяжести"
+      ],
+      "prompt": "Однородный стержень $AB$ длиной 72 см составляет угол $30^\\circ$ с горизонтом. Определите плечо силы тяжести относительно оси, проходящей через нижний конец $A$ перпендикулярно плоскости рисунка. Округлите ответ до целых.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0009",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0009.svg",
+          "alt": "Однородный стержень AB наклонён на 30° к горизонтали. Сила тяжести приложена в середине."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "31",
+        "unit": "см"
+      },
+      "solution": "Линия действия силы тяжести проходит вертикально через середину стержня. Плечо равно горизонтальной проекции половины стержня: $d=36\\cos30^\\circ=18\\sqrt3\\approx31{,}18$ см.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0010",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия плавания тел",
+        "Плотность вещества"
+      ],
+      "prompt": "Пенопластовая площадка высотой 15 см свободно плавает в воде. Её плотность 240 кг/м³, плотность воды 1000 кг/м³. Площадка имеет постоянную площадь горизонтального сечения. На какую глубину погружена её нижняя грань?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0010",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0010.svg",
+          "alt": "Свободно плавающая площадка"
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "3.6",
+        "unit": "см"
+      },
+      "solution": "В равновесии $\\rho_\\text{в}gV_\\text{погр}=\\rho_\\text{п}gV$. Площади основания сокращаются: $h=15\\cdot240/1000=3{,}6$ см.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0011",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда"
+      ],
+      "prompt": "Датчик объёмом 360 см³ целиком находится в жидкости плотностью 1250 кг/м³. Стенок и дна датчик не касается. Найдите силу Архимеда, $g=10$ м/с².",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0011",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0011.svg",
+          "alt": "Полностью погружённый подвешенный датчик"
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "4.5",
+        "unit": "Н"
+      },
+      "solution": "$360$ см³ $=3{,}6\\cdot10^{-4}$ м³. По закону Архимеда $F_A=1250\\cdot10\\cdot3{,}6\\cdot10^{-4}=4{,}5$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0012",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда"
+      ],
+      "prompt": "Плавучая платформа вместе с полезной нагрузкой вытесняет 72 л пресной воды. Масса самой платформы 24 кг. Узнайте массу груза. Плотность воды 1000 кг/м³.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0012",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0012.svg",
+          "alt": "Платформа с грузом"
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "48",
+        "unit": "кг"
+      },
+      "solution": "Масса вытесненной воды равна $1000\\cdot0{,}072=72$ кг. В условиях плавания это общая масса платформы и груза. Масса груза $72-24=48$ кг.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0013",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Плотность вещества"
+      ],
+      "prompt": "Манометр на плоском дне открытого сосуда показывает избыточное давление 7,2 кПа. Уровень жидкости на 90 см выше манометра. Определите плотность жидкости. Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "800",
+        "unit": "кг/м³"
+      },
+      "solution": "Для избыточного давления $p=\\rho gh$. Переводим: $7{,}2$ кПа $=7200$ Па, $90$ см $=0{,}9$ м. Следовательно, $\\rho=7200/(10\\cdot0{,}9)=800$ кг/м³.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0014",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости"
+      ],
+      "prompt": "В пресной воде датчик измерил абсолютное давление 176 кПа. Атмосферное давление 100 кПа, а плотность воды 1000 кг/м³. На какой глубине находится датчик? Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "7.6",
+        "unit": "м"
+      },
+      "solution": "Избыточное давление равно $176-100=76$ кПа. Из $\\rho gh=76000$ Па следует $h=7{,}6$ м.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0015",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости"
+      ],
+      "prompt": "Вертикальная высота слоя раствора в резервуаре 45 см. Плотность раствора 1200 кг/м³. Сила избыточного давления на плоское горизонтальное дно равна 81 Н. Найдите площадь дна в квадратных сантиметрах. Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0015",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0015.svg",
+          "alt": "Сосуд с жидкостью, глубина 45 см, дно S."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "150",
+        "unit": "см²"
+      },
+      "solution": "На дне $p=1200\\cdot10\\cdot0{,}45=5400$ Па. Площадь $S=81/5400=0{,}015$ м². Поскольку $1$ м² $=10000$ см², получаем $150$ см².",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0016",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости"
+      ],
+      "prompt": "В открытом лабораторном сосуде с наклонными стенками вода имеет глубину 32 см. Площадь его горизонтального дна 275 см². Какова сила давления на дно, создаваемая весом воды? Примите $\\rho_\\text{в}=1000$ кг/м³, $g=10$ м/с².",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0016",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0016.svg",
+          "alt": "Сосуд с жидкостью, глубина 32 см, дно 275 см²."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "88",
+        "unit": "Н"
+      },
+      "solution": "На горизонтальном дне давление одинаково: $p=1000\\cdot10\\cdot0{,}32=3200$ Па. Площадь $275$ см² $=0{,}0275$ м². Сила $F=pS=88$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0017",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Условия равновесия",
+        "Правило моментов"
+      ],
+      "prompt": "Балансир выставки держится горизонтально на одной опоре. Слева в 30 см от опоры подвешен макет массой 3 кг. Справа техник нажимает вертикально вниз в 45 см от опоры. Балансир лёгкий, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Сила техника равна 20 Н.",
+          "Момент веса макета по модулю равен 90 Н·м.",
+          "Опора действует на балансир с силой 50 Н.",
+          "Обе силы относительно опоры поворачивают балансир в одну сторону.",
+          "Если точку нажатия приблизить к опоре, для равновесия понадобится меньшая сила."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0017",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0017.svg",
+          "alt": "Горизонтальный рычаг на опоре O. Слева макет, справа F."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. Из $F\\cdot0{,}45=30\\cdot0{,}30$ следует $F=20$ Н.\n2) Неверно. $M=30\\cdot0{,}30=9$ Н·м.\n3) Верно. Из равновесия по вертикали $N=30+20=50$ Н.\n4) Неверно. Левая направленная вниз сила поворачивает против часовой стрелки, правая — по часовой.\n5) Неверно. Вес макета создаёт прежний момент, поэтому при меньшем плече $F=M/d$ становится больше.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0018",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Центр тяжести",
+        "Плечо силы",
+        "Условия равновесия"
+      ],
+      "prompt": "Однородная рампа массой 8 кг и длиной 1,2 м закреплена шарниром в нижней точке $A$. Она составляет $30^\\circ$ с горизонтом. К верхнему концу приложена вертикально вверх сила $F$, при которой рампа покоится. Примите $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Сила тяжести приложена в середине рампы.",
+          "Плечо силы тяжести равно 0,6 м.",
+          "Сила F равна 40 Н.",
+          "Изменение угла наклона до 45° при тех же направлениях сил потребует изменить F.",
+          "Вертикальная составляющая реакции шарнира равна 40 Н и направлена вверх."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0018",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0018.svg",
+          "alt": "Однородный стержень AB наклонён на 30° к горизонтали. Сила тяжести приложена в середине."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1) Верно. У однородной рампы постоянного сечения центр тяжести находится в середине.\n2) Неверно. Плечо равно горизонтальной проекции: $0{,}6\\cos30^\\circ$, а не расстоянию вдоль рампы.\n3) Верно. $F\\cdot1{,}2\\cos30^\\circ=80\\cdot0{,}6\\cos30^\\circ$.\n4) Неверно. В обоих моментах общий множитель — косинус угла. После сокращения F равна половине веса.\n5) Верно. $N_y=mg-F=80-40=40$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0019",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Однородный прямоугольный поплавок массой 2,7 кг, площадью горизонтального сечения 300 см² и высотой 12 см свободно плавает в воде. Он не касается стенок. Примите $\\rho_\\text{в}=1000$ кг/м³, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Поплавок погружён на 9 см.",
+          "Плотность материала равна 900 кг/м³.",
+          "Сила Архимеда равна 2,7 Н.",
+          "В растворе плотностью 1200 кг/м³ глубина погружения увеличится.",
+          "Груз массой 0,6 кг на верхней грани не заставит её опуститься под воду."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0019",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0019.svg",
+          "alt": "Поплавок с вертикальными боковыми гранями"
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          5
+        ]
+      },
+      "solution": "1) Верно. $h=m/(\\rho_\\text{в}S)=2{,}7/(1000\\cdot0{,}03)=0{,}09$ м.\n2) Неверно. $\\rho=2{,}7/(0{,}03\\cdot0{,}12)=750$ кг/м³.\n3) Неверно. При плавании $F_A=mg=27$ Н.\n4) Неверно. Масса та же, поэтому из $h=m/(\\rho S)$ следует обратное.\n5) Верно. Общая масса $3{,}3$ кг меньше массы $1000\\cdot0{,}03\\cdot0{,}12=3{,}6$ кг воды при полном погружении.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0020",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия плавания тел",
+        "Плотность вещества"
+      ],
+      "prompt": "Один и тот же полый поплавок объёмом 50 см³ плавает по очереди в двух жидкостях. Обе экспериментальные точки отмечены на графике и приведены в таблице. Примите $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В опыте А вытеснено 30 г жидкости.",
+          "В опыте Б сила Архимеда больше.",
+          "Средняя плотность поплавка равна 0,60 г/см³.",
+          "В обеих жидкостях поплавок вытесняет 30 см³.",
+          "Сила Архимеда в опыте А равна 3 Н."
+        ],
+        "table": {
+          "headings": [
+            "Опыт",
+            "Плотность, г/см³",
+            "Погружённый объём, см³"
+          ],
+          "rows": [
+            [
+              "А",
+              "1,0",
+              "30"
+            ],
+            [
+              "Б",
+              "1,2",
+              "25"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "sh_0020",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0020.svg",
+          "alt": "Объём погружённой части в двух опытах. В точках A и Б объёмы соответственно 30 и 25 см³."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. $m_\\text{выт}=1{,}0\\cdot30=30$ г.\n2) Неверно. В обоих опытах она равна весу того же поплавка.\n3) Верно. Его масса 30 г, а полный объём 50 см³.\n4) Неверно. В опыте Б погружено 25 см³.\n5) Неверно. $30$ г $=0{,}03$ кг, и $F_A=0{,}03\\cdot10=0{,}3$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0021",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости"
+      ],
+      "prompt": "Из двух прямоугольных ёмкостей одна широкая, другая узкая. Площади их горизонтальных днищ 120 и 60 см², глубины воды соответственно 10 и 20 см. Сравните только избыточные давления и силы от воды. Плотность воды 1000 кг/м³, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "На дне узкой ёмкости давление вдвое больше.",
+          "В широкой ёмкости 2,4 л воды.",
+          "Сила воды на дно обеих ёмкостей одинакова.",
+          "Если заполнить обе ёмкости жидкостью меньшей плотности до тех же отметок, избыточное давление возрастёт.",
+          "На глубине 5 см давления в двух ёмкостях различаются."
+        ],
+        "table": {
+          "headings": [
+            "Ёмкость",
+            "Дно, см²",
+            "Глубина, см"
+          ],
+          "rows": [
+            [
+              "Широкая",
+              "120",
+              "10"
+            ],
+            [
+              "Узкая",
+              "60",
+              "20"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. $p=\\rho gh$. Глубина удвоена.\n2) Неверно. $120\\cdot10=1200$ см³ $=1{,}2$ л.\n3) Верно. В обоих случаях произведение $pS$ равно 12 Н.\n4) Неверно. При фиксированной глубине меньшая плотность уменьшает давление.\n5) Неверно. Одинаковые жидкость, глубина и ускорение свободного падения дают одинаковое избыточное давление.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0022",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости",
+        "Плотность вещества"
+      ],
+      "prompt": "Графики абсолютного давления в двух покоящихся жидкостях начинаются при 95 кПа. На глубине 5 м линия А показывает 110 кПа, линия Б — 155 кПа. Примите $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Плотность жидкости Б в четыре раза больше плотности жидкости А.",
+          "На свободных поверхностях давление равно нулю.",
+          "Плотность жидкости А равна 1100 кг/м³.",
+          "На глубине 2 м избыточное давление в жидкости Б равно 24 кПа.",
+          "На глубине 2 м абсолютное давление в жидкости А равно 101 кПа."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0022",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0022.svg",
+          "alt": "Две прямые для абсолютного давления, начинающиеся при 95 кПа."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4,
+          5
+        ]
+      },
+      "solution": "1) Верно. Отношение наклонов $(155-95)/(110-95)=4$.\n2) Неверно. Абсолютное давление на уровне поверхности 95 кПа.\n3) Неверно. $\\rho=15000/(10\\cdot5)=300$ кг/м³.\n4) Верно. Прибавка 60 кПа на 5 м означает наклон 12 кПа/м.\n5) Верно. Наклон линии А составляет 3 кПа/м. Поэтому $95+3\\cdot2=101$ кПа.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0023",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сообщающиеся сосуды",
+        "Гидростатическое давление",
+        "Закон Паскаля"
+      ],
+      "prompt": "На поверхности покоящейся воды в коленах U-образного сосуда находятся поршни. У левого площадь 40 см² и масса 0,8 кг, у правого — 80 см² и 2,4 кг. Поршни свободно перемещаются, внешнее давление одинаково. Трением пренебрегите. Плотность воды 1000 кг/м³, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Правый поршень расположен на 10 см ниже левого.",
+          "Если положить 0,4 кг на левый поршень, уровни сравняются.",
+          "Избыточное давление непосредственно под левым поршнем равно 800 Па.",
+          "При замене воды более плотной жидкостью разность высот увеличится.",
+          "Одинаковое дополнительное внешнее давление сверху увеличивает разность высот."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0023",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0023.svg",
+          "alt": "Сообщающиеся цилиндры с поршнями. Подписи обозначают их нагрузки или площади."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2
+        ]
+      },
+      "solution": "1) Верно. $m_\\text{пр}g/S_\\text{пр}=3000$ Па, слева 2000 Па. При разности 1000 Па перепад равен 0,1 м.\n2) Верно. Суммарная масса слева 1,2 кг. Отношения $m/S$ одинаковы.\n3) Неверно. $0{,}8\\cdot10/0{,}004=2000$ Па.\n4) Неверно. Разность нагрузочных давлений прежняя, $h=\\Delta p/(\\rho g)$ уменьшается.\n5) Неверно. Оно одинаково прибавляется к давлению под каждым поршнем и сокращается при вычитании.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0024",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Давление жидкости"
+      ],
+      "prompt": "Зонд погружают в пресное озеро. В таблице — показания датчика избыточного давления. Примите плотность воды 1000 кг/м³ и $g=10$ м/с². Выводы об экстремумах делайте только для указанных моментов. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "На отметке 12 мин зонд находится на глубине 12 м.",
+          "Самая большая глубина среди измеренных — 21 м.",
+          "При 31 мин глубина больше, чем при 24 мин.",
+          "Средний модуль перемещения по вертикали за минуту на участке с 12 до 24 мин равен 1,25 м/мин.",
+          "По данным можно однозначно определить мгновенную вертикальную скорость в 12 мин."
+        ],
+        "table": {
+          "headings": [
+            "Время, мин",
+            "Давление, кПа"
+          ],
+          "rows": [
+            [
+              "4",
+              "70"
+            ],
+            [
+              "12",
+              "120"
+            ],
+            [
+              "24",
+              "210"
+            ],
+            [
+              "31",
+              "160"
+            ],
+            [
+              "46",
+              "90"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2
+        ]
+      },
+      "solution": "1) Верно. $h=120000/(1000\\cdot10)=12$ м.\n2) Верно. Наибольшему отсчёту 210 кПа соответствует 21 м.\n3) Неверно. 160 кПа меньше 210 кПа.\n4) Неверно. Средний модуль вертикальной составляющей перемещения в расчёте на минуту равен $(21-12)/12=0{,}75$ м/мин.\n5) Неверно. Таблица не даёт производную в конкретный момент: между отсчётами возможны разные траектории.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0025",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия плавания тел",
+        "Плотность вещества"
+      ],
+      "prompt": "Герметичный буй объёмом 4 л и массой 1,8 кг удерживает на невесомом тросе груз объёмом 0,25 л и массой 0,95 кг. Груз целиком под водой и не касается дна, буй плавает. Плотность воды 1000 кг/м³, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Натяжение троса равно 9,5 Н.",
+          "Выталкивающая сила на буй равна 25 Н.",
+          "Под водой находится 2,5 л объёма буя.",
+          "Суммарный вес буя и груза превышает суммарную силу Архимеда.",
+          "При разрыве троса, после успокоения буя он погрузится глубже."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0025",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0025.svg",
+          "alt": "Буй частично погружён в воду. Под ним на тросе висит полностью погружённый груз."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          3
+        ]
+      },
+      "solution": "1) Неверно. На груз действует и выталкивающая сила 2,5 Н. Натяжение равно $9{,}5-2{,}5=7$ Н.\n2) Верно. Она уравновешивает вес буя 18 Н и натяжение 7 Н.\n3) Верно. $V=25/(1000\\cdot10)=0{,}0025$ м³.\n4) Неверно. Вся система покоится, поэтому эти силы равны по модулю.\n5) Неверно. Исчезает дополнительная нагрузка; объём погружения буя уменьшается до 1,8 л.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0026",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия плавания тел",
+        "Плотность вещества"
+      ],
+      "prompt": "Калибровочный брусок объёмом 800 см³ свободно плавает в воде. В двух опытах его медленно вдавливают вниз и удерживают вертикальной силой $F$. Во втором опыте он целиком под водой. Брусок не касается сосуда. Плотность воды 1000 кг/м³, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Масса бруска составляет 0,32 кг.",
+          "При свободном плавании погружено 60% объёма.",
+          "В первом опыте сила Архимеда равна 4,4 Н.",
+          "Плотность бруска равна 600 кг/м³.",
+          "При перемещении полностью погружённого бруска глубже сила удержания увеличится."
+        ],
+        "table": {
+          "headings": [
+            "Опыт",
+            "Сила F, Н"
+          ],
+          "rows": [
+            [
+              "Первый",
+              "1,2"
+            ],
+            [
+              "Второй",
+              "4,8"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. При полном погружении $F_A=8$ Н, тогда $mg=8-4{,}8=3{,}2$ Н.\n2) Неверно. $F_A=3{,}2$ Н из максимально возможных 8 Н. Доля составляет 40%.\n3) Верно. $F_A=mg+F=3{,}2+1{,}2=4{,}4$ Н.\n4) Неверно. $0{,}32/0{,}0008=400$ кг/м³.\n5) Неверно. Объём вытесненной воды и её плотность постоянны. Сила Архимеда и сила удержания не меняются.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0027",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Момент силы",
+        "Правило моментов"
+      ],
+      "prompt": "Лёгкую балку с закреплённым слева грузом удерживают горизонтально силой, направленной вниз в правом конце. Точку опоры переносят ближе к правому концу, не меняя положения груза и точки приложения правой силы. Балку вновь уравновешивают. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль момента силы груза",
+            "Модуль силы в правом конце"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "sh_0027",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0027.svg",
+          "alt": "Горизонтальный рычаг на опоре O. Слева груз, справа F."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. Опора отдалилась от груза. При неизменном весе $M=Pd_\\text{лев}$ увеличивается (1).\nБ. Плечо справа уменьшается. Чтобы уравновесить больший момент на меньшем плече, нужна большая сила (1).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0028",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Условия равновесия",
+        "Правило моментов",
+        "Плечо силы"
+      ],
+      "prompt": "Лёгкий горизонтальный стержень подвешен на двух вертикальных тросах, прикреплённых к его концам $A$ и $B$. Фонарь висит между концами. Его перемещают ближе к $A$. Сравните равновесные состояния. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Натяжение троса у A",
+            "Модуль момента веса фонаря относительно B"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. Обозначим расстояние от фонаря до $B$ через $d$. Из баланса моментов относительно $B$ следует $T_A=Pd/AB$. При приближении к $A$ расстояние $d$ растёт, и натяжение увеличивается (1).\nБ. Момент веса $Pd$ также увеличивается (1).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0029",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия плавания тел",
+        "Плотность вещества"
+      ],
+      "prompt": "Один и тот же жёсткий буй закреплён на дне натянутым тросом и целиком погружён в воду. Трос перерезают. Когда буй успокоился, он свободно плавает и частично выступает над поверхностью. Масса буя и плотность воды прежние. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Сила Архимеда на буй",
+            "Вес вытесненной буем воды"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "2"
+        ]
+      },
+      "solution": "А. В исходном состоянии вниз действовали тяжесть и натяжение троса, поэтому $F_A=mg+T$. После всплытия $F_A=mg$, то есть сила уменьшается (2).\nБ. Вес вытесненной воды равен силе Архимеда. Он также уменьшается (2).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0030",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Два цилиндрических поплавка имеют одинаковую массу. Оба независимо плавают в одном озере, оси вертикальны. Площадь основания второго поплавка вдвое больше площади основания первого. Сравните второй поплавок с первым. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Глубина нижнего основания",
+            "Масса вытесненной воды"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. При плавании $h=m/(\\rho_\\text{в}S)$. Вдвое большее основание означает вдвое меньшую глубину (2).\nБ. $m_\\text{выт}=m$, а массы поплавков равны. Вытесненная масса не меняется (3).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0031",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Сила Архимеда",
+        "Условия плавания тел"
+      ],
+      "prompt": "В открытом цилиндрическом сосуде на воде плавает цилиндрический кусок чистого льда, не касаясь стенок. Часть льда растаяла, оставшийся кусок продолжает плавать. Температуру и плотность воды считайте постоянными, испарения нет. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Сила Архимеда на оставшийся лёд",
+            "Избыточное давление у дна"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. С уменьшением массы оставшегося льда уменьшается его вес и равная ему сила Архимеда (2).\nБ. Масса талой воды равна массе растаявшего льда. Её объём равен объёму, который эта масса раньше вытесняла при плавании. Уровень воды и давление $\\rho gh$ не меняются (3).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0032",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Плавающий шар из лёгкого материала переносят из жидкости плотностью 1150 кг/м³ в жидкость плотностью 920 кг/м³. В обоих случаях он плавает свободно, частично погружённый. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Масса вытесненной жидкости",
+            "Объём погружённой части шара"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "1"
+        ]
+      },
+      "solution": "А. Масса вытесненной жидкости равна массе шара и не меняется (3).\nБ. $V_\\text{погр}=m/\\rho$ растёт при переходе в менее плотную жидкость (1).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0033",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда"
+      ],
+      "prompt": "Одинаковый поплавок в воде исследуют на двух станциях. На второй станции местное ускорение свободного падения меньше. Сосуд покоится, плотность жидкости и условия плавания одинаковы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Доля погружённого объёма",
+            "Сила Архимеда"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. Из $\\rho_\\text{ж}gV_\\text{погр}=mg$ следует $V_\\text{погр}=m/\\rho_\\text{ж}$, так что доля не меняется (3).\nБ. $F_A=mg$ уменьшается при меньшем $g$ (2).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0033",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0034",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Гидростатическое давление"
+      ],
+      "prompt": "Жёсткий подводный зонд полностью погружён в однородную воду. Он равномерно перемещается от более глубокой точки к менее глубокой, не приближаясь к свободной поверхности настолько, чтобы выйти из воды. Вода несжимаема. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Кинетическая энергия зонда",
+            "Гидростатическая сила Архимеда"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "3"
+        ]
+      },
+      "solution": "А. Масса и модуль скорости постоянны, поэтому $E_k=mv^2/2$ не меняется (3).\nБ. Объём зонда и плотность воды прежние, значит $F_A=\\rho gV$ не меняется (3).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0034",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0035",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сила Архимеда",
+        "Условия равновесия"
+      ],
+      "prompt": "Металлическая деталь на вертикальной нити полностью погружена в солевой раствор. Затем её целиком погружают в масло меньшей плотности. Деталь в обоих опытах покоится и не касается стенок или дна. Нить не провисает. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Сила Архимеда",
+            "Сила натяжения нити"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "sh_0035",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0035.svg",
+          "alt": "Деталь удерживается нитью под поверхностью"
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. При постоянном объёме вытесненной жидкости $F_A=\\rho gV$ уменьшается с плотностью жидкости (2).\nБ. Для покоя $T=mg-F_A$. Сила тяжести прежняя, сила Архимеда меньше, поэтому натяжение растёт (1).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0035",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0036",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Рычаги",
+        "Условия равновесия",
+        "Правило моментов"
+      ],
+      "prompt": "Лёгкая штанга длиной 1,4 м лежит на оси в 0,35 м от левого конца. На левый конец нажимают вертикально вниз с силой 54 Н. Какова направленная вниз сила в правом конце, необходимая для равновесия?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0036",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0036.svg",
+          "alt": "Горизонтальный рычаг на опоре O. Слева 54 Н, справа F."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "18",
+        "unit": "Н"
+      },
+      "solution": "Правое плечо равно $1{,}4-0{,}35=1{,}05$ м. Из $54\\cdot0{,}35=F\\cdot1{,}05$ получаем $F=18$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0036",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0037",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Статика",
+        "Условия равновесия",
+        "Центр тяжести",
+        "Правило моментов"
+      ],
+      "prompt": "Кронштейн рекламного стенда представляет собой однородную горизонтальную балку массой 6 кг. Один конец закреплён шарниром, к другому подвешено оборудование массой 2 кг. Этот же конец поддерживает вертикальный трос. Найдите его натяжение, $g=10$ м/с².",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0037",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0037.svg",
+          "alt": "Слева горизонтальная балка закреплена шарниром. Справа к ней прикреплены верхний трос и груз."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "50",
+        "unit": "Н"
+      },
+      "solution": "Если длина балки $L$, её вес создаёт момент $60L/2$, а вес оборудования — $20L$. Из $TL=60L/2+20L$ получаем $T=50$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0037",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0038",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Давление жидкости",
+        "Гидростатическое давление"
+      ],
+      "prompt": "Круглый горизонтальный иллюминатор подводной камеры установлен на глубине 2,4 м в пресной воде. Площадь иллюминатора 350 см². Воздух внутри камеры имеет атмосферное давление. Определите модуль разности сил давления воды и воздуха, если $\\rho_\\text{в}=1000$ кг/м³, $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "840",
+        "unit": "Н"
+      },
+      "solution": "Снаружи давление больше на $\\rho gh=24000$ Па. Площадь $350$ см² $=0{,}035$ м². Разность равна $\\Delta pS=840$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0038",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0039",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по статике или гидростатике, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Закон Паскаля",
+        "Гидравлический пресс",
+        "Гидростатическое давление"
+      ],
+      "prompt": "В гидравлическом подъёмнике горизонтальные поршни одинаково заглублены в покоящуюся жидкость. На меньший поршень площадью 60 см² дополнительно нажимают с силой 24 Н. Больший поршень площадью 210 см² удерживают на месте. На сколько увеличится сила давления жидкости на больший поршень?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "sh_0039",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0039.svg",
+          "alt": "Сообщающиеся цилиндры с поршнями. Подписи обозначают их нагрузки или площади."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "84",
+        "unit": "Н"
+      },
+      "solution": "На одном уровне избыточные давления в сообщающейся жидкости одинаковы. Добавка давления $\\Delta p=24/0{,}006=4000$ Па. Отсюда добавка силы $\\Delta F=4000\\cdot0{,}021=84$ Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0039",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0040",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Поплавок объёмом 2 л и массой 0,9 кг свободно плавает в жидкости плотностью 750 кг/м³. Ось поплавка вертикальна, площадь сечения постоянна. Примите $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Погружено 60% полного объёма.",
+          "Выталкивающая сила равна 15 Н.",
+          "При переносе в пресную воду глубина погружения увеличится.",
+          "После добавления сухого груза массой 0,2 кг погружённый объём вырастет.",
+          "При полном погружении в жидкость плотностью 400 кг/м³ максимальная сила Архимеда больше веса поплавка."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4
+        ]
+      },
+      "solution": "1) Верно. $V_\\text{погр}=0{,}9/750=0{,}0012$ м³, то есть 1,2 л из 2 л.\n2) Неверно. 15 Н соответствовали бы полному погружению. При плавании $F_A=9$ Н.\n3) Неверно. При большей плотности воды для того же веса нужен меньший вытесненный объём.\n4) Верно. $V_\\text{погр}$ пропорционален общей массе. Новая масса 1,1 кг меньше массы 1,5 кг при полном погружении.\n5) Неверно. $400\\cdot10\\cdot0{,}002=8$ Н, что меньше веса 9 Н.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0040",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0041",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Сообщающиеся сосуды",
+        "Гидростатическое давление",
+        "Давление жидкости",
+        "Закон Паскаля"
+      ],
+      "prompt": "Два открытых сосуда разных форм соединены трубкой у дна. В них покоится одна и та же жидкость. Площади горизонтальных днищ 40 и 90 см². Днища находятся на одном уровне. Сравнивайте силы избыточного давления жидкости. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Свободные поверхности находятся на одной высоте.",
+          "Сила на большее дно в 2,25 раза больше.",
+          "В сосудах обязательно одинаковый объём жидкости.",
+          "При росте атмосферного давления на 2 кПа абсолютные давления у обоих днищ увеличатся на 2 кПа.",
+          "При сообщении обоим сосудам ускорения вверх избыточное давление на той же глубине уменьшится."
+        ]
+      },
+      "assets": [
+        {
+          "id": "sh_0041",
+          "role": "diagram",
+          "url": "/trainer-assets/statics-hydrostatics-ege-2027/sh_0041.svg",
+          "alt": "Сосуды разной формы открыты сверху и соединены трубкой внизу; поверхность жидкости на одном уровне."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2,
+          4
+        ]
+      },
+      "solution": "1) Верно. Одинаковое давление над одной жидкостью в сообщающихся сосудах устанавливает общий горизонтальный уровень.\n2) Верно. Глубина и давление на обоих днищах одинаковы. $F_2/F_1=S_2/S_1=90/40=2{,}25$.\n3) Неверно. Объём зависит от площади сечения на каждой высоте, поэтому равные уровни не означают равных объёмов.\n4) Верно. По $p=p_0+\\rho gh$ при неизменных уровнях добавка равна изменению $p_0$.\n5) Неверно. В системе сосудов эффективное ускорение направлено вниз и по модулю равно $g+a$. При том же $h$ давление увеличится.",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0041",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0042",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Условия плавания тел",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Цилиндрический поплавок переносит на себе металлический груз. Груз снимают, а поплавок оставляют плавать в той же жидкости. До снятия груза верхняя грань поплавка была выше поверхности. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Доля объёма поплавка над жидкостью",
+            "Сила Архимеда на поплавок"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. Снятие груза уменьшает общую массу, которую нужно удержать. Меньшая погружённая доля означает большую долю над жидкостью (1).\nБ. После снятия груза поплавок уравновешивает только свой вес, сила Архимеда становится меньше (2).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0042",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "sh_0043",
+      "version": "statics-hydrostatics-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Гидростатика",
+        "Гидростатическое давление",
+        "Сила Архимеда",
+        "Плотность вещества"
+      ],
+      "prompt": "Небольшую жёсткую капсулу переносят из покоящейся воды в покоящийся солевой раствор большей плотности. Капсула в обоих опытах целиком погружена, а её центр находится на одной и той же ненулевой глубине. Ускорение свободного падения прежнее. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Избыточное давление на глубине центра",
+            "Сила Архимеда на капсулу"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. При фиксированной глубине $p_\\text{изб}=\\rho gh$ растёт с плотностью (1).\nБ. Объём вытесненной жидкости равен прежнему объёму капсулы, поэтому $F_A=\\rho gV$ растёт с плотностью (1).",
+      "source": {
+        "id": "statics-hydrostatics-ege-2027-original",
+        "title": "Авторский набор по статике и гидростатике",
+        "pdfPage": null,
+        "taskLabel": "sh_0043",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

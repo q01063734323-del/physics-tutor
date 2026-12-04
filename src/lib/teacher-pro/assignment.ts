@@ -1,7 +1,10 @@
 import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 import { publishedTrainerById } from "@/lib/published-trainer-server";
-import { gradeTrainerAnswer, type TrainerQuestion } from "@/lib/trainer-bank";
+import { checkTheory, statementAssignmentQuestion } from "@/lib/theory/theory-bank";
+import { statementPrefix, type TheoryResult } from "@/lib/theory/theory-model";
+import { prepareTheoryWrite } from "@/lib/theory/progress-server";
+import { type TrainerQuestion } from "@/lib/trainer-bank";
 import { checkPublishedAnswer, publicTrainerQuestion } from "@/lib/trainer-public";
 import { canReadAssignment } from "@/lib/push/homework";
 import { cancelled, dueTime, validId } from "@/lib/push/policy";
@@ -18,9 +21,9 @@ export function assignmentQuestions(value: unknown) {
   });
 }
 function storedQuestions(value: unknown) {
-  if (!Array.isArray(value) || !value.length || value.length > 20) throw new PushError("В работе нет задач.", 404);
+  if (!Array.isArray(value) || !value.length || value.length > 50) throw new PushError("В работе нет задач.", 404);
   return value.map(({ id, version }) => {
-    const q = typeof id === "string" ? publishedTrainerById.get(id) : undefined;
+    const q = typeof id === "string" ? publishedTrainerById.get(id) ?? statementAssignmentQuestion(id) : undefined;
     if (!q || q.version !== version) throw new PushError("Версия задачи изменилась. Попросите преподавателя обновить работу.", 409);
     return q;
   });
@@ -53,10 +56,19 @@ export async function submitStructured(actor: Actor, body: Record<string, unknow
   const { ref, questions } = await load(actor, body.id);
   if (!Array.isArray(body.answers) || body.answers.length !== questions.length) throw new PushError("Ответьте на все задачи.");
   const inputs = body.answers;
+  const theoryResults: TheoryResult[] = [];
   const trainerAnswers = questions.map((q, i) => {
     const text = inputs[i];
     if (typeof text !== "string" || !text.trim() || text.length > 1000) throw new PushError("Ответ должен содержать от 1 до 1000 символов.");
-    return { id: q.id, text: text.trim(), correct: gradeTrainerAnswer(q, text).correct };
+    const entered = text.trim();
+    const statement = q.id.startsWith(statementPrefix);
+    if (statement && !["0", "1"].includes(entered)) throw new PushError("Для каждого утверждения выберите «Верно» или «Неверно».");
+    const theory = statement ? checkTheory(q.id, entered === "1") : q.examNumber === 18
+      ? checkTheory(q.id, entered.replace(/[\s,;]/g, "")) : undefined;
+    if (theory) theoryResults.push(theory);
+    const grade = checkPublishedAnswer(q, entered);
+    const correct = theory?.correct ?? grade.correct;
+    return { id: q.id, text: entered, correct, points: theory?.points ?? grade.points ?? Number(correct), maxPoints: theory?.maxPoints ?? grade.maxPoints ?? 1 };
   });
   const manual = trainerAnswers.some(answer => answer.correct === null);
   const target = actor.db.doc(`submissions/tpro_${ref.id}_${actor.user.uid}`);
@@ -72,9 +84,12 @@ export async function submitStructured(actor: Actor, body: Record<string, unknow
     const link = await tx.get(actor.db.collection("teacherStudents").where("teacherId", "==", data.teacherId).where("studentId", "==", actor.user.uid));
     if (!link.docs.some(doc => [undefined, "active"].includes(doc.get("status")))) throw new PushError("Задание недоступно.", 403);
     if (old.exists && old.get("status") !== "Возвращено на доработку") throw new PushError("Ответы уже отправлены.", 409);
+    const update = theoryResults.length ? await prepareTheoryWrite(actor.db, tx, actor.user.uid,
+      ref.id + "-" + (Number(old.get("reviewRevision")) || 0), JSON.stringify(trainerAnswers.map(a => a.text)), theoryResults) : null;
+    update?.commit();
     if (old.exists) tx.set(target.collection("revisions").doc(String(Number(old.get("reviewRevision")) || 0)), old.data()!);
     tx.set(target, { assignmentId: ref.id, assignment: data.title, teacherId: data.teacherId, userId: actor.user.uid, user: actor.user.email ?? "",
-      status: manual ? "На проверке" : "Проверено", score: manual ? "" : trainerAnswers.filter(x=>x.correct).length, maxScore: trainerAnswers.length,
+      status: manual ? "На проверке" : "Проверено", score: manual ? "" : trainerAnswers.reduce((sum, row) => sum + row.points, 0), maxScore: trainerAnswers.reduce((sum, row) => sum + row.maxPoints, 0),
       trainerAnswers, comment: "", createdAt: FieldValue.serverTimestamp(),
       reviewedBy: null, reviewRevision: Number(old.get("reviewRevision")) || 0 });
   });

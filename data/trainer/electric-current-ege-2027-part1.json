@@ -1,0 +1,2255 @@
+{
+  "questions": [
+    {
+      "id": "dc_0001",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Сила тока и электрический заряд",
+        "Постоянный ток",
+        "Анализ графиков"
+      ],
+      "prompt": "На графике показаны показания счётчика заряда после начала наблюдения. При $t=0$ счётчик уже показывал 2 Кл. Какова сила постоянного тока, который проходит через проводник? Ответ дайте в А.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0001",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0001.svg",
+          "alt": "График накопленного заряда. Точки (0; 2), (2; 7), (4; 12), (6; 17) в секундах и кулонах."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.5",
+        "unit": "А"
+      },
+      "solution": "Сила тока равна приросту заряда за единицу времени. От $t=2$ с до $t=6$ с счётчик вырос с 7 до 17 Кл. Поэтому $I=(17-7)/(6-2)=2{,}5$ А. Начальное показание сокращается при вычитании.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0002",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Сила тока и электрический заряд",
+        "Постоянный ток",
+        "Анализ графиков"
+      ],
+      "prompt": "Ток изменяется по графику. Какой заряд проходит через поперечное сечение от 2 до 12 с? Ответ дайте в Кл.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0002",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0002.svg",
+          "alt": "Ток на 0–4 с равен 4 А, к 8 с линейно растёт до 8 А, к 10 с линейно падает до нуля. Затем ток нулевой."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "40",
+        "unit": "Кл"
+      },
+      "solution": "Заряд равен площади под графиком. От 2 до 4 с прямоугольник даёт $4\\cdot2=8$ Кл. От 4 до 8 с трапеция даёт $(4+8)\\cdot4/2=24$ Кл. От 8 до 10 с треугольник даёт $8\\cdot2/2=8$ Кл. После 10 с ток нулевой. Общий заряд 40 Кл.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0003",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Закон Ома",
+        "Постоянный ток",
+        "Сопротивление проводников",
+        "Анализ графиков"
+      ],
+      "prompt": "Вольт-амперные характеристики двух резисторов А и Б даны на одном графике. На сколько сопротивление Б больше сопротивления А? Ответ дайте в Ом.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0003",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0003.svg",
+          "alt": "Для A при 0,4 кВ ток 4 А. Для Б при том же напряжении ток 2 А. Обе зависимости линейны."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "100",
+        "unit": "Ом"
+      },
+      "solution": "При 0,4 кВ, то есть 400 В, токи равны 4 А и 2 А. По $R=U/I$ получаем $R_A=100$ Ом и $R_\\text{Б}=200$ Ом. Разность равна 100 Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0004",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Работа и мощность тока",
+        "Постоянный ток",
+        "Реостаты и ключи",
+        "Закон Ома",
+        "Анализ графиков"
+      ],
+      "prompt": "Реостат питается от источника с неизменным напряжением. На сколько уменьшается мощность реостата при увеличении его сопротивления с 3 до 6 кОм? Используйте график. Ответ дайте в мВт.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0004",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0004.svg",
+          "alt": "График тока через реостат. Отмечены точки (1; 9), (3; 3), (6; 1,5) в кОм и мА."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "13.5",
+        "unit": "мВт"
+      },
+      "solution": "На графике токи равны 3 и 1,5 мА. Напряжение в обоих состояниях одинаково: $0{,}003\\cdot3000=0{,}0015\\cdot6000=9$ В. Разность мощностей $U(I_1-I_2)=9\\cdot0{,}0015=0{,}0135$ Вт. Ответ — 13,5 мВт.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0005",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "ЭДС и внутреннее сопротивление",
+        "Постоянный ток",
+        "Закон Ома для полной цепи",
+        "Реостаты и ключи",
+        "Анализ графиков"
+      ],
+      "prompt": "Реостат составляет всю внешнюю нагрузку источника с ЭДС 12 В. По графику определите, при каком сопротивлении реостата на нём падает половина ЭДС. Ответ дайте в Ом.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0005",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0005.svg",
+          "alt": "График тока через реостат. При 0 Ом ток 8 А, при 1,5 Ом ток 4 А, при 4,5 Ом ток 2 А."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5",
+        "unit": "Ом"
+      },
+      "solution": "Когда на реостате 6 В, на внутреннем сопротивлении тоже 6 В, так что $R=r$. Нулевая внешняя нагрузка на графике показывает теоретический предельный ток 8 А. Из $r=\\mathcal E/I_0$ получаем $12/8=1{,}5$ Ом. Проверка: при 1,5 Ом график даёт 4 А, поэтому $IR=6$ В.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0006",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Работа и мощность тока",
+        "Постоянный ток",
+        "Анализ графиков"
+      ],
+      "prompt": "В учебной модели лампа работает 5 с при 4 В и 10 с при 8 В. На каждом участке режим установившийся. По вольт-амперной характеристике определите суммарную работу тока. Ответ дайте в Дж.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0006",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0006.svg",
+          "alt": "Измеренная ВАХ лампы. При 4 В ток 0,80 А, при 8 В ток 1,15 А."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "108",
+        "unit": "Дж"
+      },
+      "solution": "График даёт 0,80 А при 4 В и 1,15 А при 8 В. Работа равна сумме работ на участках: $4\\cdot0{,}80\\cdot5+8\\cdot1{,}15\\cdot10=16+92=108$ Дж. Сопротивление лампы между режимами меняется.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0007",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Сила тока и электрический заряд",
+        "Постоянный ток"
+      ],
+      "prompt": "Через датчик первые три минуты течёт ток 0,5 А. Затем ток скачком возрастает до 2 А. Через сколько секунд после увеличения тока общий прошедший заряд достигнет 210 Кл?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "60",
+        "unit": "с"
+      },
+      "solution": "За 180 с прошло $0{,}5\\cdot180=90$ Кл. Осталось $210-90=120$ Кл. При токе 2 А время $120/2=60$ с.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0008",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Работа и мощность тока",
+        "Постоянный ток",
+        "Параллельное соединение"
+      ],
+      "prompt": "В условной модели источник 12 В питает три параллельные нагрузки. Общий ток может достигать 2,5 А. Две нагрузки потребляют 0,80 и 0,45 А. Какова максимальная мощность третьей нагрузки при соблюдении ограничения? Ответ дайте в Вт.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "15",
+        "unit": "Вт"
+      },
+      "solution": "Общий ток равен сумме токов ветвей. Для третьей доступно $2{,}50-0{,}80-0{,}45=1{,}25$ А. В каждой ветви напряжение 12 В. Тогда $P=12\\cdot1{,}25=15$ Вт.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0009",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Закон Джоуля — Ленца",
+        "Постоянный ток",
+        "Последовательное соединение"
+      ],
+      "prompt": "Два резистора 8 и 12 Ом включены последовательно. Сравните теплоту на первом за 24 с с теплотой на втором за 8 с в том же неизменном режиме. Вычислите отношение первой теплоты ко второй.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "2"
+      },
+      "solution": "Ток через резисторы одинаковый. Закон Джоуля — Ленца даёт $Q=I^2Rt$. Поэтому $Q_1/Q_2=(8\\cdot24)/(12\\cdot8)=2$.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0010",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Работа и мощность тока",
+        "Постоянный ток",
+        "Сила тока и электрический заряд"
+      ],
+      "prompt": "Через нагреватель при неизменных 6 В прошли две порции заряда. Первая составила 40 Кл. Суммарная работа тока за оба этапа равна 900 Дж. Каков заряд второй порции? Ответ дайте в Кл.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "110",
+        "unit": "Кл"
+      },
+      "solution": "При постоянном напряжении $A=Uq$, поэтому полный заряд равен $900/6=150$ Кл. После вычитания первой порции получаем 110 Кл.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0011",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Закон Джоуля — Ленца",
+        "Постоянный ток",
+        "Работа и мощность тока"
+      ],
+      "prompt": "В первом опыте резистивную нагрузку питали напряжением $U$. Во втором напряжение уменьшили вдвое, а полное сопротивление нагрузки удвоили. Во сколько раз больше времени требуется во втором опыте, чтобы выделилась та же теплота?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "8"
+      },
+      "solution": "Тепловая мощность $P=U^2/R$. Замена на $U/2$ и $2R$ уменьшает мощность в 8 раз. При одинаковом $Q=Pt$ время увеличивается в 8 раз.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0012",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Последовательное соединение",
+        "Постоянный ток",
+        "Сопротивление проводников",
+        "Закон Ома"
+      ],
+      "prompt": "В цепочке уже стоят три последовательных резистора 3, 7 и 2 Ом. После добавления четвёртого последовательно при напряжении 12 В через всю цепочку течёт 0,4 А. Каково сопротивление добавленного резистора?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "18",
+        "unit": "Ом"
+      },
+      "solution": "Общее сопротивление после добавления $R=12/0{,}4=30$ Ом. Известные резисторы дают $3+7+2=12$ Ом, поэтому добавленный имеет сопротивление $30-12=18$ Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0013",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Смешанное соединение",
+        "Постоянный ток",
+        "Последовательное соединение",
+        "Параллельное соединение"
+      ],
+      "prompt": "На схеме $R_1=2$ Ом, $R_2=6$ Ом, $R_3=3$ Ом, $R_4=9$ Ом и $R_5=3$ Ом. Найдите эквивалентное сопротивление между А и Б в омах.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0013",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0013.svg",
+          "alt": "От А через R₁ к узлу X. Между X и Y ветви R₂ и R₃ + R₄. От Y через R₅ к Б."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "9",
+        "unit": "Ом"
+      },
+      "solution": "Между узлами разветвления одна ветвь даёт 6 Ом, другая $3+9=12$ Ом. Параллельный участок имеет сопротивление $6\\cdot12/(6+12)=4$ Ом. Снаружи с ним последовательно стоят 2 и 3 Ом. Всего 9 Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0014",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Реостаты и ключи",
+        "Постоянный ток",
+        "Параллельное соединение",
+        "Смешанное соединение"
+      ],
+      "prompt": "По схеме $R_1=2$ Ом, $R_2=6$ Ом, $R_3=8$ Ом. На сколько ом уменьшается сопротивление между А и Б после замыкания идеального ключа?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0014",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0014.svg",
+          "alt": "Между А и Б верхняя ветвь с R₁ и R₂, нижняя с R₃. Ключ шунтирует только R₂."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.4",
+        "unit": "Ом"
+      },
+      "solution": "До замыкания две ветви по 8 Ом дают 4 Ом. После замыкания выводы $R_2$ оказываются соединены идеальным проводником и напряжение на нём равно нулю. Сопротивление верхней ветви 2 Ом. Участок $2\\parallel8$ даёт 1,6 Ом. Уменьшение равно 2,4 Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0015",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Смешанное соединение",
+        "Постоянный ток",
+        "Реостаты и ключи",
+        "Параллельное соединение"
+      ],
+      "prompt": "На схеме $R_1=3$ Ом, $R_2=8$ Ом, $R_3=6$ Ом и $R_4=8$ Ом. Определите эквивалентное сопротивление между А и Б после замыкания идеального ключа.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0015",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0015.svg",
+          "alt": "Две ветви между А и Б. Верхняя R₁ и R₂, нижняя R₃ и R₄. Ключ К соединяет середины ветвей."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "Ом"
+      },
+      "solution": "Ключ соединяет середины ветвей в один узел. От А до этого узла параллельны 3 и 6 Ом, что даёт 2 Ом. От общего узла до Б параллельны два резистора по 8 Ом, что даёт 4 Ом. Эти два участка соединены последовательно. Ответ — 6 Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0016",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Смешанное соединение",
+        "Постоянный ток",
+        "Параллельное соединение"
+      ],
+      "prompt": "Три лампы работают в режиме, в котором сопротивление каждой равно 18 Ом. Каково сопротивление показанного участка между А и Б? Не учитывайте изменение температуры при расчёте.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0016",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0016.svg",
+          "alt": "Первая лампа последовательно с двумя параллельными лампами."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "27",
+        "unit": "Ом"
+      },
+      "solution": "На схеме после первой лампы ток делится между двумя одинаковыми параллельными лампами. Их эквивалентное сопротивление $18/2=9$ Ом. После последовательного сложения получаем $18+9=27$ Ом.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0017",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Параллельное соединение",
+        "Смешанное соединение"
+      ],
+      "prompt": "Общий ток через участок равен 6 А. До разветвления стоит резистор 2 Ом. В верхней ветви два резистора по 3 Ом, в нижней один резистор 12 Ом. Найдите показание идеального амперметра на схеме.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0017",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0017.svg",
+          "alt": "Последовательный R₀ перед разветвлением. Верхняя ветвь содержит R₁, R₂ и амперметр, нижняя R₃."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "4",
+        "unit": "А"
+      },
+      "solution": "Верхняя ветвь даёт 6 Ом, нижняя — 12 Ом. Амперметр имеет нулевое сопротивление. При одинаковом напряжении ток верхней ветви вдвое больше. Из $I_\\text{верх}+I_\\text{низ}=6$ А получаем 4 А и 2 А. Резистор до узла не влияет на доли уже заданного общего тока.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0018",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Параллельное соединение",
+        "Смешанное соединение"
+      ],
+      "prompt": "Через участок течёт ток 1,5 А. Сопротивления $R_1,R_2,R_3,R_4$ равны 2, 6, 3 и 4 Ом соответственно. Чему равно показание идеального вольтметра?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0018",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0018.svg",
+          "alt": "Вольтметр измеряет разность потенциалов между узлами параллельных резисторов R₂ и R₃. R₁ стоит до ветвей, R₄ после."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "3",
+        "unit": "В"
+      },
+      "solution": "Вольтметр подключён к узлам разветвления и ток через него отсутствует. Параллельный участок $6\\parallel3$ даёт 2 Ом. Через весь блок входит ток 1,5 А, поэтому напряжение равно $1{,}5\\cdot2=3$ В.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0019",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Смешанное соединение",
+        "Параллельное соединение"
+      ],
+      "prompt": "На вход участка поступает ток 4 А. Сопротивления $R_1,R_2,R_3,R_4$ равны 3, 6, 6 и 3 Ом соответственно. Найдите модуль показания идеального вольтметра.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0019",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0019.svg",
+          "alt": "Две параллельные ветви. Сверху слева направо R₁ и R₂, снизу R₃ и R₄. Вольтметр соединяет середины ветвей."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "В"
+      },
+      "solution": "Вольтметр не проводит ток. Обе ветви имеют по 9 Ом, поэтому по ним течёт по 2 А. Если потенциал правого вывода принять за нуль, потенциал верхней точки вольтметра равен $2\\cdot6=12$ В, нижней — $2\\cdot3=6$ В. Разность по модулю 6 В.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0020",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Смешанное соединение",
+        "Параллельное соединение"
+      ],
+      "prompt": "Идеальный вольтметр показывает 14 В. Резистор до разветвления имеет сопротивление 2 Ом. В верхней ветви стоят 4 и 2 Ом слева направо, в нижней — 12 Ом. Чему равен входящий в участок ток?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0020",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0020.svg",
+          "alt": "R₀ стоит перед разветвлением. Верхняя ветвь R₁ затем R₂, нижняя R₃. Вольтметр подключён от входа участка до точки между R₁ и R₂."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "3",
+        "unit": "А"
+      },
+      "solution": "Верхние 6 Ом и нижние 12 Ом делят общий ток в отношении 2 к 1. Через 4 Ом идёт $2I/3$. Вольтметр измеряет падение от входа до середины верхней ветви: $U=2I+4(2I/3)=14I/3$. При 14 В общий ток составляет 3 А.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0021",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 11,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по цепям постоянного тока, позиция №11. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Последовательное соединение",
+        "Закон Ома"
+      ],
+      "prompt": "В учебной цепи три резистора соединены последовательно, как на схеме. Вольтметр на резисторе 3 Ом показывает 1,8 В. Какое напряжение покажет тот же идеальный вольтметр, если его подключить параллельно резистору 5 Ом?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "dc_0021",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0021.svg",
+          "alt": "Замкнутая цепь с источником и тремя последовательными резисторами. Вольтметр подключён параллельно R₁."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "3",
+        "unit": "В"
+      },
+      "solution": "Идеальный вольтметр не изменяет ток в цепи. По первому показанию ток равен $1{,}8/3=0{,}6$ А. Тот же ток течёт через 5 Ом. Вольтметр покажет $0{,}6\\cdot5=3$ В.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0022",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Анализ графиков",
+        "Постоянный ток",
+        "Анализ экспериментальных данных",
+        "Закон Ома"
+      ],
+      "prompt": "Измерены напряжения на реостате при четырёх его настройках. Погрешности по обеим осям показаны на графике и равны 0,3 Ом и 0,2 В. Используйте крайние значения интервалов. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Напряжение в третьем опыте выше, чем в первом.",
+          "Данные совместимы с одним и тем же током во всех опытах.",
+          "В первом опыте ток мог составлять 3 А.",
+          "В четвёртом опыте ток меньше 0,85 А.",
+          "Ток в первом опыте больше тока в четвёртом."
+        ]
+      },
+      "assets": [
+        {
+          "id": "dc_0022",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0022.svg",
+          "alt": "Точки (3; 6), (6; 8), (9; 9), (12; 9,6). Погрешности 0,3 Ом и 0,2 В."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4,
+          5
+        ]
+      },
+      "solution": "1. Верно. В третьем минимальное напряжение 8,8 В, в первом максимальное 6,2 В.\n\n2. Неверно. В первом опыте $I\\ge5{,}8/3{,}3>1{,}75$ А, а в четвёртом $I\\le9{,}8/11{,}7<0{,}84$ А.\n\n3. Неверно. Наибольший допустимый ток в первом опыте $6{,}2/2{,}7<2{,}30$ А.\n\n4. Верно. Даже верхняя оценка $9{,}8/11{,}7\\approx0{,}838$ А меньше 0,85 А.\n\n5. Верно. Интервалы токов первого и четвёртого опытов не пересекаются. Нижняя граница первого больше верхней границы четвёртого.\n\nОтвет — 145.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0023",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Анализ графиков",
+        "Постоянный ток",
+        "Анализ экспериментальных данных",
+        "Работа и мощность тока",
+        "Сопротивление проводников"
+      ],
+      "prompt": "На графике показаны установившиеся значения тока в лампе. Для сравнения используйте отмеченные точки. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "От 3 до 6 В сопротивление $U/I$ увеличивается.",
+          "При 6 В лампа выделяет 6 Вт.",
+          "При 12 В мощность равна 15 Вт.",
+          "От 3 до 6 В ток увеличивается вдвое.",
+          "При 3 В сопротивление равно 0,2 Ом."
+        ]
+      },
+      "assets": [
+        {
+          "id": "dc_0023",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0023.svg",
+          "alt": "Точки ВАХ (0; 0), (3; 0,6), (6; 0,9), (9; 1,1), (12; 1,25) в вольтах и амперах."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1. Верно. $3/0{,}6=5$ Ом, а $6/0{,}9\\approx6{,}67$ Ом. Сопротивление в рабочей точке находят как $U/I$.\n\n2. Неверно. $P=6\\cdot0{,}9=5{,}4$ Вт.\n\n3. Верно. $P=12\\cdot1{,}25=15$ Вт.\n\n4. Неверно. Ток вырос от 0,6 до 0,9 А, то есть в 1,5 раза.\n\n5. Неверно. $R=3/0{,}6=5$ Ом. Число 0,2 было бы отношением $I/U$ в сименсах.\n\nОтвет — 13.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0024",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Смешанное соединение",
+        "Постоянный ток",
+        "Параллельное соединение",
+        "Работа и мощность тока",
+        "Закон Джоуля — Ленца"
+      ],
+      "prompt": "Идеальный источник даёт 24 В. Сопротивления $R_1,R_2,R_3,R_4$ равны 4, 6, 3 и 9 Ом. Используйте схему. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Общее сопротивление равно 8 Ом.",
+          "Через $R_2$ течёт 1 А.",
+          "Через $R_3$ и $R_4$ течёт по 1 А.",
+          "Мощность резистора $R_4$ равна 12 Вт.",
+          "За 5 с на $R_1$ выделяется 180 Дж."
+        ]
+      },
+      "assets": [
+        {
+          "id": "dc_0024",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0024.svg",
+          "alt": "Источник, R₁ последовательно с разветвлением. Вверху разветвления R₂, внизу последовательно R₃ и R₄."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1. Верно. В нижней ветви $3+9=12$ Ом. Параллельное соединение с 6 Ом даёт 4 Ом. После добавления последовательных 4 Ом получаем 8 Ом.\n\n2. Неверно. $I=24/8=3$ А. На параллельном блоке $3\\cdot4=12$ В. По верхней ветви течёт $12/6=2$ А.\n\n3. Верно. Ток нижней ветви $12/12=1$ А, одинаковый в двух последовательных резисторах.\n\n4. Неверно. $P_{R_4}=1^2\\cdot9=9$ Вт.\n\n5. Верно. $Q_{R_1}=3^2\\cdot4\\cdot5=180$ Дж.\n\nОтвет — 135.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0025",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Зарядка конденсатора",
+        "Постоянный ток",
+        "Анализ экспериментальных данных",
+        "Закон Ома"
+      ],
+      "prompt": "Идеальный источник заряжает сначала разряженный конденсатор через резистор 20 кОм. Ключ замыкают при $t=0$. Показания округлены до ближайшего микроампера. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "ЭДС источника приблизительно 3 В.",
+          "Через 2 с заряд конденсатора меньше, чем в начале.",
+          "В момент 4 с напряжение на резисторе находится между 0,39 и 0,41 В.",
+          "В момент 8 с ток уже равен нулю.",
+          "Напряжение на конденсаторе в ходе измерений убывает."
+        ],
+        "table": {
+          "headings": [
+            "$t$, с",
+            "$I$, мкА"
+          ],
+          "rows": [
+            [
+              "0",
+              "150"
+            ],
+            [
+              "2",
+              "55"
+            ],
+            [
+              "4",
+              "20"
+            ],
+            [
+              "6",
+              "7"
+            ],
+            [
+              "8",
+              "3"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0025",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0025.svg",
+          "alt": "Источник, ключ, резистор и конденсатор соединены последовательно."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1. Верно. Сразу после замыкания $U_C=0$. Начальный ток 150 мкА даёт $\\mathcal E=150\\cdot10^{-6}\\cdot20000=3$ В.\n\n2. Неверно. Положительный ток увеличивает заряд; начальный заряд нулевой.\n\n3. Верно. При 20 мкА и шаге округления 1 мкА истинный ток лежит между 19,5 и 20,5 мкА. После умножения на 20 кОм получаем нужный интервал.\n\n4. Неверно. Показание 3 мкА даже с округлением отличается от нуля.\n\n5. Неверно. Для фиксированной ЭДС $U_C=\\mathcal E-IR$. Ток уменьшается, поэтому $U_C$ растёт.\n\nОтвет — 13.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0026",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "ЭДС и внутреннее сопротивление",
+        "Постоянный ток",
+        "Закон Ома для полной цепи",
+        "Анализ графиков",
+        "Анализ экспериментальных данных"
+      ],
+      "prompt": "Для двух источников построены зависимости клеммного напряжения от тока. Прямые продолжены до пересечения с осями. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "ЭДС второго источника выше ЭДС первого.",
+          "Внутреннее сопротивление первого равно 1,5 Ом.",
+          "По этому графику можно сравнить скорость передвижения ползунка в опытах.",
+          "Теоретические токи при нулевом сопротивлении нагрузки равны 6 А и 12 А.",
+          "При 4 А напряжение второго источника выше, чем первого."
+        ]
+      },
+      "assets": [
+        {
+          "id": "dc_0026",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0026.svg",
+          "alt": "Источник 1: от (0 А; 9 В) до (6 А; 0 В). Источник 2: от (0 А; 6 В) до (12 А; 0 В)."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          4,
+          5
+        ]
+      },
+      "solution": "1. Неверно. Пересечения с осью напряжения дают 9 В для первого и 6 В для второго.\n\n2. Верно. Модуль наклона $U(I)=\\mathcal E-Ir$ равен $r_1=9/6=1{,}5$ Ом.\n\n3. Неверно. Данных о времени нет. Оси показывают ток и напряжение.\n\n4. Верно. На оси тока $U=0$. Получаем 6 А и 12 А по прямым.\n\n5. Верно. При 4 А первый даёт $9-4\\cdot1{,}5=3$ В, второй $6-4\\cdot0{,}5=4$ В.\n\nОтвет — 245.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0027",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Работа и мощность тока",
+        "Постоянный ток",
+        "Анализ графиков",
+        "Анализ экспериментальных данных"
+      ],
+      "prompt": "Лампа выходит на установившийся тепловой режим при каждом напряжении. В модели вся электрическая мощность превращается в тепло, а график показывает суммарные потери в окружающую среду. Оцените значения по двум зависимостям. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "При 4 В электрическая мощность составляет 4 Вт.",
+          "При 2 В температура нити ниже 900 К.",
+          "При токе 1,2 А температура нити выше 2100 К.",
+          "При 8 В тепловые потери превышают 12 Вт.",
+          "Если увеличить напряжение с 4 до 6 В, установившаяся температура уменьшается."
+        ]
+      },
+      "assets": [
+        {
+          "id": "dc_0027-power",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0027-power.svg",
+          "alt": "Мощность потерь при 300, 900, 1500, 2100 и 2700 К равна 0, 1, 3, 6 и 12 Вт."
+        },
+        {
+          "id": "dc_0027-current",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0027-current.svg",
+          "alt": "При 2, 4, 6 и 8 В ток равен 0,6, 1,0, 1,2 и 1,4 А."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1. Верно. График даёт 1 А при 4 В, поэтому $P=4\\cdot1=4$ Вт.\n\n2. Неверно. При 2 В ток 0,6 А, мощность 1,2 Вт. Потери при 900 К равны 1 Вт. Равновесие достигается при большей температуре.\n\n3. Верно. Току 1,2 А соответствует 6 В. Мощность 7,2 Вт превышает потери 6 Вт при 2100 К, так что равновесная температура выше.\n\n4. Неверно. При 8 В ток 1,4 А. В равновесии потери равны $8\\cdot1{,}4=11{,}2$ Вт.\n\n5. Неверно. Электрическая мощность растёт от 4 до 7,2 Вт. График потерь монотонно растёт, потому температура повышается.\n\nОтвет — 13.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0028",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 14,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ электродинамического процесса, множественный выбор, позиция №14. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Удельное сопротивление",
+        "Постоянный ток",
+        "Сопротивление проводников",
+        "Работа и мощность тока"
+      ],
+      "prompt": "Проволоку заменили проволокой из того же материала при той же температуре. Длина уменьшилась вдвое, площадь сечения уменьшилась вчетверо. Во втором опыте ток составлял три четверти первого. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Сопротивление увеличилось вдвое.",
+          "Удельное сопротивление увеличилось вчетверо.",
+          "Напряжение возросло в полтора раза.",
+          "Тепловая мощность уменьшилась.",
+          "Плотность тока, то есть отношение тока к площади сечения, утроилась."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1. Верно. По $R=\\rho l/S$ множитель равен $(1/2)/(1/4)=2$.\n\n2. Неверно. Материал и температура остались прежними, поэтому $\\rho$ не меняется.\n\n3. Верно. Для $U=IR$ отношение равно $(3/4)\\cdot2=1{,}5$.\n\n4. Неверно. Для $P=I^2R$ отношение равно $(3/4)^2\\cdot2=9/8>1$.\n\n5. Верно. Отношение плотностей тока равно $(3/4)/(1/4)=3$.\n\nОтвет — 135.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0029",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "ЭДС и внутреннее сопротивление",
+        "Постоянный ток",
+        "Закон Ома для полной цепи",
+        "Закон Ома"
+      ],
+      "prompt": "Источник с ЭДС 12 В и постоянным $r=2$ Ом питает единственный резистор. Его сопротивление увеличивают с 2 до 6 Ом. Сравните второй установившийся режим с первым. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Ток цепи",
+            "Клеммное напряжение"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. По $I=\\mathcal E/(R+r)$ ток меняется с $12/4=3$ до $12/8=1{,}5$ А. Он уменьшается (2).\n\nБ. Падение $Ir$ внутри источника становится меньше. Клеммное напряжение $U=\\mathcal E-Ir$ растёт с 6 до 9 В (1). Ответ — 21.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0030",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Реостаты и ключи",
+        "Постоянный ток",
+        "Работа и мощность тока",
+        "Закон Ома"
+      ],
+      "prompt": "Идеальный источник 9 В питает резистор $R_1=3$ Ом и последовательный реостат. По схеме задействованы левый вывод и ползунок. Ползунок сдвинули вправо, сопротивление включённой части выросло с 1 до 6 Ом. Сравните два режима. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Ток цепи",
+            "Мощность на $R_1$"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0030",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0030.svg",
+          "alt": "Источник и резистор последовательно с реостатом. Включены левый вывод и ползунок. Ползунок сдвигается вправо."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "2"
+        ]
+      },
+      "solution": "А. Полное сопротивление растёт с 4 до 9 Ом, поэтому ток падает с $9/4=2{,}25$ до 1 А (2).\n\nБ. Мощность на неизменном $R_1$ равна $I^2R_1$. Она уменьшается с $2{,}25^2\\cdot3\\approx15{,}19$ до 3 Вт (2). Ответ — 22.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0031",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Параллельное соединение",
+        "Постоянный ток",
+        "Реостаты и ключи",
+        "Смешанное соединение",
+        "Работа и мощность тока"
+      ],
+      "prompt": "Идеальный источник 12 В питает цепь на рисунке. Сопротивления $R_1=R_2=6$ Ом. Сопротивление параллельного реостата $R_3$ уменьшают с 12 до 3 Ом. Сравните режимы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Напряжение на $R_1$",
+            "Мощность на $R_2$"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0031",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0031.svg",
+          "alt": "Идеальный источник, R₁ последовательно с параллельной парой R₂ и R₃. Ползунок реостата связан с правым узлом, левый вывод резистивного элемента с левым."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. Параллельное сопротивление $6\\parallel12=4$ Ом уменьшается до $6\\parallel3=2$ Ом. Ток через последовательный $R_1$ увеличивается с 1,2 до 1,5 А. Напряжение на нём растёт с 7,2 до 9 В (1).\n\nБ. На параллельном участке остаётся сначала 4,8 В, затем 3 В. При постоянном $R_2$ мощность $U_2^2/R_2$ падает с 3,84 до 1,5 Вт (2). Ответ — 12.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0032",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Удельное сопротивление",
+        "Постоянный ток",
+        "Сопротивление проводников",
+        "Закон Ома",
+        "Последовательное соединение"
+      ],
+      "prompt": "Идеальный источник 12 В питает цепочку из эталонного резистора 6 Ом и медного провода сопротивлением 6 Ом. Провод заменяют медным проводом при той же температуре. Его длина вдвое больше, сечение втрое больше. Сравните второй режим с первым. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Ток цепи",
+            "Напряжение на проводе"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. По $R=\\rho l/S$ сопротивление провода становится $6\\cdot2/3=4$ Ом. Суммарное сопротивление уменьшается с 12 до 10 Ом. Ток растёт с 1 до 1,2 А (1).\n\nБ. Напряжение на проводе равно $IR_\\text{пр}$: сначала $1\\cdot6=6$ В, затем $1{,}2\\cdot4=4{,}8$ В. Оно уменьшается (2). Ответ — 12.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0033",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Реостаты и ключи",
+        "Постоянный ток",
+        "ЭДС и внутреннее сопротивление",
+        "Закон Ома для полной цепи"
+      ],
+      "prompt": "В схеме источник имеет ЭДС 24 В и внутреннее сопротивление 2 Ом. Переключатель переводят из положения 1 в положение 2. Сопротивления $R_1,R_2,R_3$ равны 4, 6 и 8 Ом соответственно. Сравните режимы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Клеммное напряжение",
+            "Напряжение на $R_2$"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0033",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0033.svg",
+          "alt": "Источник со своим внутренним сопротивлением. Переключатель подаёт ток на ветвь с R₁ или R₃. Обе ветви сходятся перед общим R₂."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. До переключения $R_1$ и $R_2$ последовательны, после работают $R_3$ и $R_2$. С учётом $r$ полный ток падает с $24/12=2$ до $24/16=1{,}5$ А. Напряжение $\\mathcal E-Ir$ растёт с 20 до 21 В (1).\n\nБ. На неизменном $R_2$ напряжение уменьшается с $2\\cdot6=12$ до $1{,}5\\cdot6=9$ В (2). Ответ — 12.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0033",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0034",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Измерительные приборы",
+        "Постоянный ток",
+        "Параллельное соединение",
+        "Реостаты и ключи"
+      ],
+      "prompt": "Идеальный источник поддерживает напряжение 12 В. На схеме $R_1=R_2=R_3=4$ Ом. Ключ закрывают. Определите изменения показаний идеальных приборов. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Показание амперметра",
+            "Показание вольтметра"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0034",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0034.svg",
+          "alt": "Амперметр перед участком измеряет общий ток. Вольтметр параллелен постоянному последовательному резистору R₁. Замыкание К добавляет параллельную R₃ к R₂."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. Изначально $R_1$ и $R_2$ последовательны, всего 8 Ом. Замыкание добавляет $R_3$ параллельно $R_2$. Новый итог $4+2=6$ Ом. Общий ток растёт с 1,5 до 2 А (1).\n\nБ. Вольтметр измеряет $U_1=IR_1$. Показание увеличивается с 6 до 8 В (1). Ответ — 11.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0034",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0035",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Реостаты и ключи",
+        "Постоянный ток",
+        "Закон Ома для полной цепи",
+        "Работа и мощность тока",
+        "ЭДС и внутреннее сопротивление"
+      ],
+      "prompt": "Источник с ЭДС 12 В имеет внутреннее сопротивление 6 Ом. Во внешней цепи $R_1=2$ Ом и $R_2=10$ Ом. Идеальный ключ замыкают. Сравните установившиеся режимы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Ток через $R_1$",
+            "Внешняя тепловая мощность"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "dc_0035",
+          "role": "diagram",
+          "url": "/trainer-assets/electric-current-ege-2027-part1/dc_0035.svg",
+          "alt": "Внешний участок содержит два последовательных резистора R₁ и R₂. Ключ К соединяет два вывода R₂. Внутреннее сопротивление показано рядом с источником."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. Ключ шунтирует $R_2$. Внешнее сопротивление уменьшается с 12 до 2 Ом. Ток через $R_1$ растёт с $12/18=2/3$ до $12/8=1{,}5$ А (1).\n\nБ. Внешняя мощность сначала $(2/3)^2\\cdot12=16/3$ Вт. После замыкания $1{,}5^2\\cdot2=4{,}5$ Вт. Она уменьшается (2). При ненулевом $r$ клеммное напряжение меняется. Ответ — 12.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0035",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0036",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Удельное сопротивление",
+        "Постоянный ток",
+        "Сопротивление проводников",
+        "Работа и мощность тока"
+      ],
+      "prompt": "Стабилизатор поддерживает ток 0,5 А через единственный резистивный провод. Его заменяют проводом той же длины и сечения, но с вдвое большим удельным сопротивлением при рабочей температуре. Сравните режимы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Сопротивление провода",
+            "Тепловая мощность"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. Геометрия прежняя. Из $R=\\rho l/S$ получаем удвоение сопротивления (1).\n\nБ. Ток поддерживается на прежнем уровне, поэтому $P=I^2R$ удваивается вместе с сопротивлением (1). Ответ — 11.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0036",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "dc_0037",
+      "version": "current-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 15,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Изменение величин или соответствие в электродинамике, позиция №15. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Электродинамика",
+      "topics": [
+        "Параллельное соединение",
+        "Постоянный ток",
+        "ЭДС и внутреннее сопротивление",
+        "Закон Ома для полной цепи"
+      ],
+      "prompt": "Два одинаковых резистора по 12 Ом подключены параллельно к источнику с ЭДС 12 В и внутренним сопротивлением 2 Ом. Добавляют третий такой же параллельный резистор. Сравните режимы. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Ток в одной старой ветви",
+            "Общий ток источника"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. Внешнее сопротивление меняется с 6 до 4 Ом. Общий ток растёт с 1,5 до 2 А, и падение $Ir$ внутри источника увеличивается. Клеммное напряжение уменьшается с 9 до 8 В. Поэтому ток в старой ветви падает с $9/12=0{,}75$ до $8/12\\approx0{,}67$ А (2).\n\nБ. Общий ток растёт, потому что полное сопротивление с учётом $r$ уменьшилось (1). Ответ — 21.",
+      "source": {
+        "id": "electric-current-ege-2027-part1-original",
+        "title": "Авторские задачи по постоянному току. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "dc_0037",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

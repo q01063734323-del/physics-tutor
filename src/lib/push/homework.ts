@@ -58,14 +58,16 @@ export async function mutateHomework(actor: Actor, body: Record<string, unknown>
     const description = text(raw.description ?? raw.text, 12_000);
     const filePrefix = 'Файл загружен: ';
     const attachmentId = homeworkFileId(description.startsWith(filePrefix) ? description.slice(filePrefix.length) : undefined);
-    const questions = raw.trainerTasks === undefined ? [] : (await import("../teacher-pro/assignment")).assignmentQuestions(raw.trainerTasks);
+    if (raw.theoryFilter !== undefined && raw.trainerTasks !== undefined) throw new PushError("Выберите формат домашней работы.");
+    const questions = raw.theoryFilter !== undefined ? (await import("../theory/theory-bank")).theoryHomework(raw.theoryFilter)
+      : raw.trainerTasks === undefined ? [] : (await import("../teacher-pro/assignment")).assignmentQuestions(raw.trainerTasks);
     if (questions.length && raw.audience === "class") throw new PushError("Выберите получателей работы с задачами.");
     const trainer = questions.length ? { trainerTasks: questions.map(q => ({ id: q.id, version: q.version })), revealTrainerSolutions: raw.revealTrainerSolutions === true } : {};
 
     const data = { title, text: description, description, topic: text(raw.topic, 200), level: text(raw.level, 40, 'school'), dueDate, due: dueDate ? `Сдать до ${dueDate}` : 'Без дедлайна',
       assignedTo: raw.audience === 'class' ? 'Все ученики' : recipients[0].email, assignedToId: raw.audience === 'class' ? null : recipients[0].id,
       audience: raw.audience === 'class' ? 'class' : 'student', teacherId: actor.user.uid, createdById: actor.user.uid, status: 'new',
-      ...trainer, ...(attachmentId ? { attachmentId } : {}), icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, questions.length || Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
+      ...trainer, ...(attachmentId ? { attachmentId } : {}), icon: '📄', tone: 'blue', time: text(raw.time, 30, '15 мин'), maxScore: Math.max(1, Math.min(1000, questions.reduce((sum, task) => sum + (task.examNumber === 18 ? 2 : 1), 0) || Number(raw.maxScore) || 10)), createdAt: FieldValue.serverTimestamp() };
     const ref = db.doc(`assignments/${digest(`assignment:${actor.user.uid}:${body.requestId}`)}`);
     await db.runTransaction(async tx => {
       const old = await tx.get(ref);

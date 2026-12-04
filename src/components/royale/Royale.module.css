@@ -136,3 +136,6 @@
 }
 .cardArt[data-premium-knight] > small { bottom: 8px; left: 8px; }
 .premiumCardCost { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.examPreview { background: #fff; padding: 14px; border-radius: 6px; }
+.examSolution { white-space: pre-line; }

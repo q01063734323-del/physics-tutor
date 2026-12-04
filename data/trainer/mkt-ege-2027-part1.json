@@ -1,0 +1,2264 @@
+{
+  "questions": [
+    {
+      "id": "mkt_0001",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "Считайте газ идеальным. В калибровочной камере газ нагрели от 7 °C до 147 °C. Примите $T=t+273$ К. Чему равно отношение средней кинетической энергии поступательного движения молекул после нагрева к её начальному значению?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5"
+      },
+      "solution": "Абсолютные температуры равны 280 и 420 К. Так как $\\langle E\\rangle=3kT/2$, искомое отношение равно $420/280=1{,}5$. Делить температуры в градусах Цельсия нельзя.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0002",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "Считайте газ идеальным. При обработке данных датчик выдал среднюю энергию поступательного движения частицы газа $6{,}21\\cdot10^{-21}$ Дж. Считайте $k=1{,}38\\cdot10^{-23}$ Дж/К. Какова абсолютная температура газа?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "300",
+        "unit": "К"
+      },
+      "solution": "Из $\\langle E\\rangle=3kT/2$ следует $T=2\\langle E\\rangle/(3k)$. Подстановка даёт $2\\cdot6{,}21\\cdot10^{-21}/(3\\cdot1{,}38\\cdot10^{-23})=300$ К.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0003",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Концентрация молекул",
+        "Уравнение состояния идеального газа",
+        "Изохорный процесс"
+      ],
+      "prompt": "Считайте газ идеальным. В двух опытах один и тот же жёсткий сосуд заполнен разным числом молекул газа. Во втором опыте молекул втрое больше, а суммарная энергия их поступательного движения больше в 1,8 раза. Найдите отношение температуры во втором опыте к температуре в первом.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.6"
+      },
+      "solution": "Суммарная поступательная энергия равна $N\\langle E\\rangle=(3/2)NkT$. Из $1{,}8=3T_2/T_1$ получаем $T_2/T_1=0{,}6$. Средняя энергия одной молекулы уменьшилась, хотя суммарная выросла.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0004",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Концентрация молекул",
+        "Основное уравнение МКТ",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "Считайте газ идеальным. В камере абсолютное давление газа меняют со 140 до 210 кПа, а температуру — с 490 до 350 К. Во сколько раз изменилась концентрация молекул? Ответ дайте как отношение конечной концентрации к начальной.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.1"
+      },
+      "solution": "$n=p/(kT)$. Тогда $n_2/n_1=(210/140)(490/350)=1{,}5\\cdot1{,}4=2{,}1$. Отношение давлений одинаковое в Па и кПа.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0005",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Концентрация молекул",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "Считайте газ идеальным. Два газа разделены герметичным лёгким поршнем, который скользит горизонтально без трения и не проводит тепло. Независимые термостаты поддерживают температуры. В механическом равновесии температура в левой камере равна 480 К, в правой — 320 К. Во сколько раз концентрация справа больше концентрации слева?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5"
+      },
+      "solution": "На свободный горизонтально движущийся поршень в равновесии действуют равные по модулю силы давления. Площадь с обеих сторон одинакова, значит $p_L=p_R$. По $p=nkT$ получаем $n_R/n_L=T_L/T_R=480/320=1{,}5$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0006",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Основное уравнение МКТ",
+        "Средняя кинетическая энергия молекул",
+        "Концентрация молекул"
+      ],
+      "prompt": "Считайте газ идеальным. В камере сравнивают два равновесных состояния газа. Концентрации равны $2\\cdot10^{25}$ и $5\\cdot10^{25}$ м⁻³, а средние энергии поступательного движения одной молекулы равны $9\\cdot10^{-21}$ и $4\\cdot10^{-21}$ Дж соответственно. Чему равно давление во втором состоянии? Округлите ответ до целых кПа.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "133",
+        "unit": "кПа"
+      },
+      "solution": "Для второго состояния $p=(2/3)n\\langle E\\rangle=(2/3)\\cdot5\\cdot10^{25}\\cdot4\\cdot10^{-21}=133333{,}3$ Па. Это 133 кПа после округления.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0007",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Среднеквадратичная скорость молекул",
+        "Молярная масса",
+        "Средняя кинетическая энергия молекул"
+      ],
+      "prompt": "Считайте газ идеальным. В двух камерах температуры гелия и неона равны 250 и 500 К соответственно. Молярные массы равны 4 и 20 г/моль. Чему равно отношение среднеквадратичной скорости атомов гелия к скорости атомов неона? Округлите до сотых.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.58"
+      },
+      "solution": "$v_\\mathrm{rms}=\\sqrt{3RT/M}$. Отношение равно $\\sqrt{(250/4)/(500/20)}=\\sqrt{2{,}5}\\approx1{,}58$. При делении одинаковые единицы молярной массы сокращаются.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0008",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Основное уравнение МКТ",
+        "Средняя кинетическая энергия молекул",
+        "Концентрация молекул",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "Считайте газ идеальным. В измерительной ячейке давление упало с 360 до 240 кПа, а концентрация после выпуска газа стала в 2 раза меньше. Найдите отношение средней энергии поступательного движения одной молекулы после выпуска к её начальному значению. Округлите до сотых.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.33"
+      },
+      "solution": "Из $p=(2/3)n\\langle E\\rangle$ следует $\\langle E_2\\rangle/\\langle E_1\\rangle=(240/360)/0{,}5=4/3\\approx1{,}33$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0009",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Количество вещества",
+        "Уравнение состояния идеального газа",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Камера под управляемым поршнем прошла из состояния 1 в состояние 2. В процессе она соединялась с газовым резервуаром. При этом абсолютная температура выросла в 2 раза. По графику определите отношение числа молекул в состоянии 2 к числу молекул в состоянии 1.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0009",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0009.svg",
+          "alt": "Два состояния газа в координатах V и p. Давление и объём увеличиваются."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5"
+      },
+      "solution": "$N_2/N_1=(p_2V_2)/(p_1V_1)\\cdot T_1/T_2=(144\\cdot5)/(120\\cdot2)\\cdot1/2=1{,}5$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0010",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Уравнение Менделеева — Клапейрона",
+        "Уравнение состояния идеального газа",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Газ в герметичном цилиндре переводят из состояния 1 в состояние 2 по графику. Начальная температура равна 12 °C. Примите $T=t+273$ К. Найдите конечную абсолютную температуру.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0010",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0010.svg",
+          "alt": "Давление газа падает при увеличении объёма. Обе координаты состояний отмечены."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "380",
+        "unit": "К"
+      },
+      "solution": "$T_1=285$ К. Масса и состав постоянны, поэтому $T_2/T_1=p_2V_2/(p_1V_1)=(120\\cdot6)/(180\\cdot3)=4/3$. Конечная температура $285\\cdot4/3=380$ К.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0011",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изобарный процесс",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Газ в цилиндре с герметичным скользящим поршнем идёт по показанному на графике изобарному процессу. В состоянии 1 он занимает 9 л. Какой объём занимает газ в состоянии 2?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0011",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0011.svg",
+          "alt": "На графике p(T) давление постоянно; температура уменьшается."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "л"
+      },
+      "solution": "При постоянных давлении и количестве вещества $V/T$ постоянно. Поэтому $V_2=9\\cdot360/540=6$ л. Стрелка показывает уменьшение температуры.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0012",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изохорный процесс",
+        "Уравнение Менделеева — Клапейрона",
+        "Количество вещества",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. В жёсткой герметичной ячейке 0,40 моль газа. График описывает его нагревание. Определите объём ячейки в литрах по любому состоянию. Возьмите $R=8{,}4$ Дж/(моль·К).",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0012",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0012.svg",
+          "alt": "На p–T диаграмме прямая через начало координат. У точек разные температуры и давления."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "8.4",
+        "unit": "л"
+      },
+      "solution": "В первом состоянии $T=210$ К, $p=84000$ Па. $V=\\nu RT/p=0{,}40\\cdot8{,}4\\cdot210/84000=0{,}0084$ м³. Это 8,4 л. По второму состоянию получается тот же объём.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0013",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изохорный процесс",
+        "Изобарный процесс",
+        "Графики газовых процессов",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Герметичная камера прошла три состояния по графику. Найдите, во сколько раз конечная температура больше начальной.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0013",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0013.svg",
+          "alt": "Три состояния на диаграмме p–V. Сначала объём растёт, затем при фиксированном объёме давление падает."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.25"
+      },
+      "solution": "$T\\sim pV$ при неизменном количестве газа. $T_3/T_1=(90\\cdot6)/(120\\cdot2)=2{,}25$. Состояние 2 нужно лишь для чтения направления процесса.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0014",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Концентрация молекул",
+        "Основное уравнение МКТ",
+        "Уравнение состояния идеального газа",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Для двух образцов получают прямые $p(n)$ при двух фиксированных температурах. Каково отношение средней поступательной кинетической энергии молекул образца I к соответствующей энергии молекул образца II?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0014",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0014.svg",
+          "alt": "Две прямые из начала координат на графике давления от концентрации. I — сплошная, II — штриховая."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2"
+      },
+      "solution": "Наклон графика $p(n)$ равен $kT$. При $n=4\\cdot10^{25}$ м⁻³ давления 120 и 60 кПа. Температура и средняя энергия в I выше в $120/60=2$ раза.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0015",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изотермический процесс",
+        "Изобарный процесс",
+        "Изохорный процесс",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Газ постоянной массы проходит состояния 1–2–3–4. Во сколько раз меняется давление на участке изотермического сжатия? Укажите отношение давления в конце этого участка к давлению в его начале.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "mkt_0015",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0015.svg",
+          "alt": "Три последовательных участка V–T. Вертикальный участок направлен вниз, горизонтальный — вправо."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5"
+      },
+      "solution": "Изотермическое сжатие идёт вниз по вертикали 1–2, при 250 К объём уменьшается с 6 до 4 л. При постоянном $T$ выполняется $p_1V_1=p_2V_2$, поэтому $p_2/p_1=6/4=1{,}5$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0016",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изобарный процесс",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Под поршнем газ изобарно охлаждают. При 87 °C он занимал 18 л, а после охлаждения стал занимать 14 л. Примите $T=t+273$ К. Какова конечная температура в градусах Цельсия?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "7",
+        "unit": "°C"
+      },
+      "solution": "$T_1=360$ К. При неизменных $p$ и $\\nu$ имеем $T_2=T_1V_2/V_1=360\\cdot14/18=280$ К. После перехода к шкале Цельсия получаем $280-273=7$ °C.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0017",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Количество вещества",
+        "Уравнение Менделеева — Клапейрона",
+        "Уравнение состояния идеального газа"
+      ],
+      "prompt": "В исходном опыте 4 моль идеального газа при $T_0$ и $p_0$ занимают 18 л. В новом опыте при температуре $2T_0$, давлении $1{,}5p_0$ и объёме 27 л сколько молей газа?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "4.5",
+        "unit": "моль"
+      },
+      "solution": "По $\\nu=pV/(RT)$ отношение количеств равно $1{,}5\\cdot(27/18)/2=1{,}125$. Следовательно, $\\nu_2=4\\cdot1{,}125=4{,}5$ моль.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0018",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Уравнение состояния идеального газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Данные для одной запаянной камеры приведены в таблице. Количество вещества постоянно. Какое значение температуры надо поставить вместо вопросительного знака?",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Состояние",
+            "p, кПа",
+            "V, л",
+            "T, К"
+          ],
+          "rows": [
+            [
+              "А",
+              "120",
+              "4",
+              "320"
+            ],
+            [
+              "Б",
+              "240",
+              "3",
+              "?"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "480",
+        "unit": "К"
+      },
+      "solution": "$pV/T$ постоянно. Поэтому $T_B=320\\cdot(240\\cdot3)/(120\\cdot4)=480$ К.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0019",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Плотность газа",
+        "Уравнение состояния идеального газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. При изменении состояния гелия в закрытой камере его давление выросло с 90 до 135 кПа, а плотность стала меньше в 2 раза. Чему равно отношение абсолютных температур после и до изменения?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "3"
+      },
+      "solution": "$p=\\rho RT/M$. Молярная масса прежняя, поэтому $T_2/T_1=(135/90)/(1/2)=3$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0020",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Количество вещества",
+        "Изохорный процесс",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. В жёсткой ёмкости было 2,4 моль газа при 280 К. Через клапан часть газа вышла. После закрытия клапана температуру довели до 350 К, и давление стало равным исходному. Сколько молей вышло?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.48",
+        "unit": "моль"
+      },
+      "solution": "Одинаковые давление и объём означают $\\nu_1T_1=\\nu_2T_2$. Осталось $2{,}4\\cdot280/350=1{,}92$ моль, вышло $2{,}4-1{,}92=0{,}48$ моль.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0021",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 7,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой расчёт параметров идеального газа, позиция №7. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Количество вещества",
+        "Молярная масса",
+        "Плотность газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Газ при 300 К под давлением 140 кПа занимает 9 л. Масса порции равна 22 г. Найдите молярную массу в г/моль. Возьмите $R=8{,}4$ Дж/(моль·К).",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "44",
+        "unit": "г/моль"
+      },
+      "solution": "$pV=140000\\cdot0{,}009=1260$ Дж. Тогда $\\nu=1260/(8{,}4\\cdot300)=0{,}5$ моль и $M=22/0{,}5=44$ г/моль.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0022",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Концентрация молекул",
+        "Уравнение Менделеева — Клапейрона",
+        "Изобарный процесс",
+        "Изохорный процесс",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. В герметичном цилиндре с подвижной стенкой газ переводят через состояния 1, 2, 3. Давление и объём указаны на графике. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "На первом участке концентрация молекул постоянна.",
+          "На втором участке давление увеличивается.",
+          "От состояния 1 к состоянию 3 средняя энергия поступательного движения выросла в 3,75 раза.",
+          "В состоянии 3 температура ниже, чем в состоянии 2.",
+          "На участке 2–3 концентрация падает."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0022",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0022.svg",
+          "alt": "Изохорный рост давления, затем изобарное расширение."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1) Верно. График вертикален: $V$ прежний, $N$ постоянно, следовательно, $N/V$ постоянно.\n2) Неверно. Участок 2–3 горизонтальный и проходит при 120 кПа.\n3) Верно. $T_3/T_1=120\\cdot5/(80\\cdot2)=3{,}75$, а средняя энергия пропорциональна $T$.\n4) Неверно. При одном и том же $p$ объём вырос, а $T\\sim V$.\n5) Верно. При постоянном $N$ газ занимает больший объём.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0023",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Концентрация молекул",
+        "Плотность газа",
+        "Среднеквадратичная скорость молекул",
+        "Уравнение состояния идеального газа",
+        "Основное уравнение МКТ",
+        "Изотермический процесс",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Одну и ту же порцию разреженного газа переводят из состояния 1 в состояние 2. Состав газа сохраняется. Пунктир на графике продолжает прямую до нуля. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Объём уменьшился в 2,5 раза.",
+          "Абсолютная температура одинакова во всех точках сплошного участка.",
+          "Плотность во втором состоянии равна 40% исходной.",
+          "Среднеквадратичная скорость увеличилась.",
+          "В опыте из сосуда выпускали газ."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0023",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0023.svg",
+          "alt": "График p(n) идеального газа, направление от большей концентрации к меньшей. Пунктир продолжает прямую до начала координат."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          3
+        ]
+      },
+      "solution": "1) Неверно. При неизменном $N$ объём обратно пропорционален концентрации, которая уменьшилась.\n2) Верно. На прямой через нуль $p/n$ постоянно. Из $p=nkT$ следует постоянство $T$.\n3) Верно. Для того же сорта газа $\\rho=m_0n$. Отношение равно $2/5=0{,}4$.\n4) Неверно. Скорость зависит от $\\sqrt{T/M}$, а $T$ и $M$ неизменны.\n5) Неверно. По условию в процессе участвовала неизменная порция. Концентрация менялась при изменении объёма.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0024",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Плотность газа",
+        "Концентрация молекул",
+        "Среднеквадратичная скорость молекул",
+        "Средняя кинетическая энергия молекул",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Герметичная ёмкость содержит один и тот же газ и может менять объём. Сравните только конечное и начальное состояние по графику. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Абсолютная температура выросла в 2,25 раза.",
+          "В конечном состоянии объём составляет треть начального.",
+          "Число молекул снизилось.",
+          "Среднеквадратичная скорость молекул уменьшилась.",
+          "Концентрация молекул осталась прежней."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0024",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0024.svg",
+          "alt": "На графике p от плотности стрелка направлена к состоянию с большим давлением и большей плотностью."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          4
+        ]
+      },
+      "solution": "1) Неверно. $T\\sim p/\\rho$ для одного газа, поэтому отношение равно $(180/80)/(2{,}4/0{,}8)=0{,}75$.\n2) Верно. Плотность увеличилась втрое. Масса постоянна, значит $V=m/\\rho$ уменьшился втрое.\n3) Неверно. Сосуд герметичен, состав газа не меняется.\n4) Верно. $v_\\mathrm{rms}\\sim\\sqrt T$ для одного газа, а температура снизилась.\n5) Неверно. При постоянной массе молекулы $n=\\rho/m_0$. Она выросла втрое.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0025",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Концентрация молекул",
+        "Среднеквадратичная скорость молекул",
+        "Уравнение Менделеева — Клапейрона",
+        "Изохорный процесс",
+        "Графики газовых процессов"
+      ],
+      "prompt": "В жёстком закрытом сосуде находится одноатомный идеальный газ. На графике показаны состояния до и после опыта. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Абсолютная температура уменьшилась вдвое.",
+          "Средняя энергия теплового движения атома удвоилась.",
+          "Объём сосуда уменьшился.",
+          "Концентрация атомов не изменилась.",
+          "Среднеквадратичная скорость уменьшилась вдвое."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0025",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0025.svg",
+          "alt": "При неизменном объёме газ переходит к меньшему давлению."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4
+        ]
+      },
+      "solution": "1) Верно. При фиксированных $V$ и $\\nu$ абсолютная температура пропорциональна давлению, которое уменьшилось вдвое.\n2) Неверно. Она пропорциональна $T$, поэтому уменьшилась вдвое.\n3) Неверно. Участок вертикальный на диаграмме p–V, объём постоянен.\n4) Верно. Число атомов и объём неизменны, поэтому отношение $N/V$ прежнее.\n5) Неверно. $v_\\mathrm{rms}\\sim\\sqrt{T}$. Отношение скоростей равно $1/\\sqrt2$, а не $1/2$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0026",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изотермический процесс",
+        "Уравнение Менделеева — Клапейрона",
+        "Плотность газа",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Два процесса проводят с одинаковым количеством одного и того же идеального газа. Стрелки указывают направление, сплошная кривая обозначена I, штриховая — II. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В процессе I температура выше, чем в процессе II.",
+          "Оба процесса идут при одной температуре.",
+          "В процессе I газ сжимается.",
+          "На кривой II при расширении плотность газа растёт.",
+          "Вдоль каждой кривой температура растёт."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0026",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0026.svg",
+          "alt": "Две изотермы p–V. Верхняя изотерма I сплошная, стрелка направлена влево; нижняя II штриховая, стрелка вправо."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. Для одинакового объёма на I давление выше. Из $pV=\\nu RT$ следует большая $T$.\n2) Неверно. Произведения pV на гиперболах различаются.\n3) Верно. Стрелка I направлена влево, к меньшему объёму.\n4) Неверно. При неизменной массе $\\rho=m/V$ падает с ростом объёма.\n5) Неверно. На каждой отдельной кривой произведение $pV$ постоянно, значит, постоянна температура.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0027",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изобарный процесс",
+        "Концентрация молекул",
+        "Плотность газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Газ под вертикальным поршнем занимает 12 л. Поршень свободно скользит без трения, площадь и нагрузка постоянны, атмосферное давление неизменно. Газ удерживают при 300 К. Через клапан медленно выпускают четверть газа, поршень не касается упоров. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Абсолютное давление газа после выпуска уменьшается на четверть.",
+          "Объём газа уменьшается до 9 л.",
+          "Концентрация молекул остаётся прежней.",
+          "Средняя кинетическая энергия поступательного движения одной молекулы возрастает.",
+          "Плотность оставшегося газа уменьшается."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0027",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0027.svg",
+          "alt": "Газ под вертикальным поршнем. Снаружи на поршень действуют атмосферное давление и вес."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          3
+        ]
+      },
+      "solution": "1) Неверно. $p=p_\\text{атм}+F/S$ при равновесии. Атмосфера, нагрузка и площадь не меняются.\n2) Верно. При постоянных $p$ и $T$ объём пропорционален количеству: $12\\cdot3/4=9$ л.\n3) Верно. $n=p/(kT)$ неизменна.\n4) Неверно. $\\langle E\\rangle=3kT/2$ при прежней температуре не меняется.\n5) Неверно. Ни концентрация, ни масса частицы не меняются, следовательно, плотность постоянна.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0028",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Смеси идеальных газов",
+        "Закон Дальтона",
+        "Парциальное давление",
+        "Плотность газа",
+        "Концентрация молекул",
+        "Количество вещества"
+      ],
+      "prompt": "Считайте оба газа идеальными. Резервуар объёмом 12 л содержал 0,60 моль неона и 0,20 моль аргона. Объём уменьшили до 6 л и ввели 0,20 моль аргона. Неон не выходит. Сравните конечное и исходное состояния при одной температуре. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Парциальное давление неона удвоилось.",
+          "Парциальное давление аргона увеличилось в 4 раза.",
+          "Общее давление выросло ровно вдвое.",
+          "Массовая плотность смеси увеличилась.",
+          "В конце неона и аргона одинаковое число атомов."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2,
+          4
+        ]
+      },
+      "solution": "1) Верно. Неона столько же, объём вдвое меньше. По $p_\\mathrm{Ne}=\\nu_\\mathrm{Ne}RT/V$ давление удваивается.\n2) Верно. Количество аргона выросло вдвое, а объём вдвое уменьшился.\n3) Неверно. $p_2/p_1=\\big((0{,}60+0{,}40)/(0{,}60+0{,}20)\\big)(12/6)=2{,}5$.\n4) Верно. Общая масса стала больше из-за добавленного аргона, а объём стал меньше.\n5) Неверно. В конце их 0,60 и 0,40 моль. Число атомов пропорционально количеству вещества.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0029",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Средняя кинетическая энергия молекул",
+        "Среднеквадратичная скорость молекул",
+        "Концентрация молекул",
+        "Молярная масса",
+        "Плотность газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте оба газа идеальными. Сосуд X объёмом 3 л содержит 0,20 моль гелия при 27 °C. Сосуд Y объёмом 6 л содержит 0,40 моль аргона при 450 К. Молярные массы гелия и аргона 4 и 40 г/моль. Примите $T=t+273$ К. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Концентрация атомов в сосудах одинакова.",
+          "Средняя поступательная энергия атома аргона меньше, чем атома гелия.",
+          "Давление в Y в 1,5 раза больше давления в X.",
+          "Среднеквадратичная скорость атомов гелия меньше, чем атомов аргона.",
+          "Массовая плотность газа в Y в 10 раз больше, чем в X."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1) Верно. Отношения $\\nu/V$ одинаковы, поэтому $n=\\nu N_A/V$ совпадает.\n2) Неверно. 450 К больше 300 К. Средняя поступательная энергия пропорциональна температуре.\n3) Верно. При одинаковой концентрации $p_Y/p_X=450/300=1{,}5$.\n4) Неверно. $300/4>450/40$, а квадрат скорости пропорционален $T/M$.\n5) Верно. Плотность равна $(\\nu/V)M$. Молярная масса аргона в 10 раз больше при равных $\\nu/V$.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0030",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 9,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о молекулярной физике или газовом процессе, позиция №9. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Смеси идеальных газов",
+        "Закон Дальтона",
+        "Парциальное давление",
+        "Концентрация молекул",
+        "Количество вещества"
+      ],
+      "prompt": "Считайте оба газа идеальными. В жёстком сосуде левая камера имеет объём 4 л, правая — 8 л. Слева первоначально 0,90 моль гелия, справа 0,40 моль неона. Неподвижная перегородка пропускает только гелий. Температура в обеих камерах одинакова и поддерживается постоянной. Сравните состояния после установления равновесия. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В правую камеру перейдёт 0,60 моль гелия.",
+          "Общие давления после установления равновесия совпадут.",
+          "Неон равномерно распределится между камерами.",
+          "Полное давление справа в 2,5 раза больше начального давления справа.",
+          "Концентрация гелия справа втрое выше, чем слева."
+        ]
+      },
+      "assets": [
+        {
+          "id": "mkt_0030",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0030.svg",
+          "alt": "Две камеры жёсткого сосуда с неподвижной избирательно проницаемой перегородкой."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4
+        ]
+      },
+      "solution": "1) Верно. Равновесие гелия требует одинакового парциального давления. При равной $T$ количества делятся пропорционально объёмам 1:2. Справа $0{,}90\\cdot2/3=0{,}60$ моль.\n2) Неверно. Парциальное давление гелия одинаково, но справа к нему добавляется давление неона. Неподвижная перегородка выдерживает эту разность.\n3) Неверно. Перегородка непроницаема для неона. Все 0,40 моль остаются справа.\n4) Верно. Справа при неизменных $V,T$ количество газа изменилось с 0,40 до 1,00 моль. Отношение давлений $1{,}00/0{,}40=2{,}5$.\n5) Неверно. В установившемся состоянии парциальные давления и температура одинаковы, следовательно, концентрации гелия равны.",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0031",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Смеси идеальных газов",
+        "Закон Дальтона",
+        "Парциальное давление",
+        "Количество вещества"
+      ],
+      "prompt": "Считайте оба газа идеальными. В жёстком резервуаре при постоянной температуре было 0,50 моль гелия и 0,80 моль неона. Через селективный клапан удалили только 0,30 моль неона, затем ввели 0,10 моль гелия. Сравните первоначальное состояние и состояние после обеих операций. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Парциальное давление гелия",
+            "Полное давление смеси"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. При неизменных $T,V$ давление гелия растёт вместе с его количеством, с 0,50 до 0,60 моль (1).\nБ. Полное количество уменьшилось с 1,30 до 1,10 моль, значит, суммарное давление упало (2).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0032",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изобарный процесс",
+        "Уравнение состояния идеального газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Газ в вертикальном закрытом цилиндре под поршнем охлаждают в термостате. Внешнее давление и вес поршня постоянны. Поршень движется без трения, к упорам не подходит. Сравните конечное и начальное равновесные состояния. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Давление газа",
+            "Объём газа"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "mkt_0032",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0032.svg",
+          "alt": "Газ под вертикальным поршнем. Снаружи на поршень действуют атмосферное давление и вес."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. Сила газа на поршень уравновешивает постоянные внешнее давление и вес. Давление газа не меняется (3).\nБ. Масса постоянна. При прежнем давлении объём пропорционален абсолютной температуре, поэтому уменьшается (2).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0033",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Плотность газа",
+        "Уравнение состояния идеального газа",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. Давление одной и той же порции газа увеличилось в 1,2 раза, а массовая плотность — в 1,5 раза. Состав газа постоянен. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Объём газа",
+            "Абсолютная температура"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "2"
+        ]
+      },
+      "solution": "А. При постоянной массе $V=m/\\rho$. Плотность растёт, значит объём уменьшается (2).\nБ. Для одного газа $T=pM/(\\rho R)$. Отношение равно $1{,}2/1{,}5=0{,}8$, температура уменьшается (2).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0033",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0034",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изобарный процесс",
+        "Концентрация молекул",
+        "Средняя кинетическая энергия молекул",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. В цилиндр со скользящим без трения нагруженным поршнем медленно подают тот же газ из резервуара. Абсолютная температура газа в цилиндре фиксирована термостатом. Внешнее давление и вес поршня постоянны, упоров нет, поршень всё время в механическом равновесии. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Концентрация молекул",
+            "Средняя кинетическая энергия поступательного движения одной молекулы"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "3"
+        ]
+      },
+      "solution": "А. Давление задаётся постоянной внешней нагрузкой. При неизменной $T$ концентрация $n=p/(kT)$ та же (3).\nБ. Средняя поступательная энергия молекулы пропорциональна $T$, которая постоянна (3).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0034",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0035",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изотермический процесс",
+        "Плотность газа",
+        "Концентрация молекул",
+        "Количество вещества",
+        "Уравнение Менделеева — Клапейрона"
+      ],
+      "prompt": "Считайте газ идеальным. В цилиндре под поршнем без трения газ поддерживают при постоянной температуре. Сначала часть газа выпускают при прежней нагрузке. Затем клапан закрывают и увеличивают груз на поршне. Атмосферное давление и площадь поршня постоянны, поршень не касается упоров. Сравните равновесные состояния до выпуска и после добавления груза. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Объём оставшегося газа",
+            "Массовая плотность газа"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. После выпуска при прежней нагрузке и температуре объём уменьшается, так как уменьшается количество газа. Добавление груза повышает давление при уже постоянных температуре и количестве, что ещё уменьшает объём (2).\nБ. Плотность при прежней нагрузке не меняется. Когда груз добавляют, давление увеличивается на $\\Delta F/S$. При постоянных $T,M$ плотность $\\rho=pM/(RT)$ растёт (1).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0035",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0036",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изохорный процесс",
+        "Изобарный процесс",
+        "Плотность газа",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Порция идеального газа неизменной массы проходит два последовательных участка по графику. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Абсолютная температура на участке 1–2",
+            "Плотность газа на участке 2–3"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "mkt_0036",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0036.svg",
+          "alt": "Два участка в координатах p–V. Сначала давление увеличивается при постоянном объёме, затем объём уменьшается при постоянном давлении."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "1"
+        ]
+      },
+      "solution": "А. Объём постоянен, давление растёт, значит $T=pV/(\\nu R)$ растёт (1).\nБ. Газ изобарно сжимают, объём падает с 5 до 2 л. При постоянной массе $m/V$ увеличивается (1).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0036",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0037",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изохорный процесс",
+        "Изобарный процесс",
+        "Концентрация молекул",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Одна порция газа поочерёдно проходит 1–2 и 2–3. Диаграмма показывает зависимость давления от абсолютной температуры. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Объём на участке 1–2",
+            "Концентрация молекул на участке 2–3"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "mkt_0037",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0037.svg",
+          "alt": "На p–T диаграмме первый участок продолжен пунктиром до начала координат, второй горизонтален."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. На прямой через нуль $p/T$ постоянно. Из $V=\\nu RT/p$ следует неизменность объёма (3).\nБ. Второй участок изобарный. Температура растёт с 300 до 540 К, так что $n=p/(kT)$ уменьшается (2).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0037",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "mkt_0038",
+      "version": "mkt-part1-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 10,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №10. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Молекулярная физика и термодинамика",
+      "topics": [
+        "Молекулярно-кинетическая теория",
+        "Изотермический процесс",
+        "Изобарный процесс",
+        "Концентрация молекул",
+        "Уравнение Менделеева — Клапейрона",
+        "Графики газовых процессов"
+      ],
+      "prompt": "Считайте газ идеальным. Герметичный цилиндр позволяет менять объём. На диаграмме показаны два последовательных равновесных процесса при постоянной массе газа. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Концентрация на участке 1–2",
+            "Давление на участке 2–3"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "mkt_0038",
+          "role": "diagram",
+          "url": "/trainer-assets/mkt-ege-2027-part1/mkt_0038.svg",
+          "alt": "На графике V–T сначала объём увеличивается при неизменной температуре, затем температура и объём пропорционально увеличиваются."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. При 250 К объём увеличивается вдвое. При прежнем числе молекул $N/V$ уменьшается (2).\nБ. На прямой 2–3 отношение $V/T$ постоянно: $4/250=6/375$. При постоянном количестве газа давление $p=\\nu RT/V$ не меняется (3).",
+      "source": {
+        "id": "mkt-ege-2027-part1-original",
+        "title": "Авторские задачи по МКТ. Часть 1",
+        "pdfPage": null,
+        "taskLabel": "mkt_0038",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

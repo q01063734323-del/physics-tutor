@@ -1,0 +1,61 @@
+.paper {
+  background: #fff;
+  color: #141414;
+  min-width: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.statement {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.statement p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid currentColor;
+  line-height: 1;
+}
+
+.options {
+  list-style: decimal outside;
+  margin: 1em 0;
+  padding-inline-start: 1.6em;
+}
+
+.options li {
+  padding-inline-start: .25em;
+  margin-block: .3em;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 1em;
+  line-height: 1.4;
+  font-size: .94em;
+}
+
+.table th, .table td {
+  border: 1px solid #b1b8c2;
+  padding: .4em .5em;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.figure {
+  max-width: 540px;
+  margin: 1em auto 0;
+}

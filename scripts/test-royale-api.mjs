@@ -1,7 +1,7 @@
 import assert from'node:assert/strict';import fs from'node:fs/promises';import os from'node:os';import path from'node:path';import{createRequire}from'node:module';import ts from'typescript';
 const folder=await fs.mkdtemp(path.join(os.tmpdir(),'royale-api-')),require=createRequire(import.meta.url),originalNow=Date.now;let now=Date.now();Date.now=()=>now;
 try{
- const names={'config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','advancement':'src/lib/royale/advancement.ts','advancement-server':'src/lib/royale/advancement-server.ts','chest-ledger':'src/lib/royale/chest-ledger.ts','chests':'src/lib/royale/chests.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
+ const names={'theory-bank':'src/lib/theory/theory-bank.ts','theory-model':'src/lib/theory/theory-model.ts','theory-score':'src/lib/theory/theory-score.ts','http':'src/lib/push/http.ts','config':'src/lib/royale/config.ts','engine':'src/lib/royale/engine.ts','tasks':'src/lib/royale/tasks.ts','progress':'src/lib/royale/progress.ts','leagues':'src/lib/royale/leagues.ts','learning':'src/lib/royale/learning.ts','analytics':'src/lib/command-center/analytics.ts','server':'src/lib/royale/server.ts','advancement':'src/lib/royale/advancement.ts','advancement-server':'src/lib/royale/advancement-server.ts','chest-ledger':'src/lib/royale/chest-ledger.ts','chests':'src/lib/royale/chests.ts','route':'src/app/api/royale/route.ts','access':'src/lib/command-center/access.ts','trainer':'src/lib/trainer-bank.ts','public':'src/lib/trainer-public.ts','grading':'src/lib/grading.ts','bank':'src/lib/published-trainer-server.ts'};
  const aliases={'firebase-admin':'admin','trainer-bank':'trainer','trainer-public':'public','published-trainer-server':'bank'};
  for(const [name,file]of Object.entries(names)){let source=(await fs.readFile(file,'utf8')).replace(/import ['"]server-only['"];?/g,'');source=source.replace(/(?<!['"])\bfrom\s*(['"])([^'"]+)\1/g,(_,quote,module)=>`from ${quote}${module.startsWith('node:')?module:module.endsWith('.json')?path.resolve(path.dirname(file),module):'./'+(aliases[path.basename(module)]||path.basename(module))}${quote}`);await fs.writeFile(path.join(folder,name+'.js'),ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText);}
  await fs.writeFile(path.join(folder,'admin.js'),`
@@ -12,10 +12,44 @@ try{
  const db={doc:ref,collection,async runTransaction(fn){const ops=[];const result=await fn({async get(r){if(ops.length)throw Error('Firestore read after write');return snap(r.key);},set(r,v,o){ops.push(()=>records.set(r.key,{...(o?.merge?records.get(r.key):{}),...structuredClone(v)}));},create(r,v){if(records.has(r.key))throw Error('Already exists');ops.push(()=>records.set(r.key,structuredClone(v)));},update(r,v){ops.push(()=>records.set(r.key,{...records.get(r.key),...structuredClone(v)}));},delete(r){ops.push(()=>records.delete(r.key));}});ops.forEach(op=>op());return result;}};
  exports.getFirebaseAdmin=()=>({adminDb:db,adminAuth:{verifyIdToken:async token=>['teacher','alice','bob'].includes(token)?{uid:token,email:token==='teacher'?'e.galkin07@mail.ru':token+'@example.test'}:null}});
  `);
- const api=require(path.join(folder,'route.js')),db=require(path.join(folder,'admin.js')).records,bank=require(path.join(folder,'bank.js')),engine=require(path.join(folder,'engine.js'));
+ const bankPath=path.join(folder,'bank.js');
+ const api=require(path.join(folder,'route.js')),db=require(path.join(folder,'admin.js')).records,bank=require(bankPath),engine=require(path.join(folder,'engine.js'));
+ assert.equal(bank.publishedTrainerQuestions.length,1970);
  const req=(method='GET',user=null,body=null,query='')=>new Request('https://example.test/api/royale'+query,{method,headers:{Origin:'https://example.test',...(user?{Authorization:'Bearer '+user}:{}),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  async function call(user,body,status=200){const response=await api.POST(req('POST',user,body));assert.equal(response.status,status,await response.clone().text());return response.json();}
- const catalog=await(await api.GET(req('GET',null,null,'?view=catalog'))).json();assert.equal(catalog.questions.length,1361);assert(catalog.questions.every(q=>q.solution===null&&q.answer.type!=='manual'&&(q.answer.expected===''||q.answer.expected.length===0)));
+ const catalog=await(await api.GET(req('GET',null,null,'?view=catalog'))).json();assert.equal(catalog.questions.length,1871);assert(catalog.questions.every(q=>q.solution===null&&q.answer.type!=='manual'&&(q.answer.expected===''||q.answer.expected.length===0)));
+ const dynamics=catalog.questions.filter(q=>q.id.startsWith('dyn_'));assert.equal(dynamics.length,16);assert.deepEqual([2,5,6].map(number=>dynamics.filter(q=>q.examNumber===number&&q.topics.includes('Динамика')).length),[0,8,8]);
+ const kinematics=catalog.questions.filter(q=>q.id.startsWith('kin_'));
+ assert.equal(kinematics.length,0);
+ assert(catalog.questions.some(q=>q.topics.includes('Движение по окружности')));
+ const conservation=catalog.questions.filter(q=>q.id.startsWith('cons_'));
+ assert.deepEqual([3,5,6].map(number=>conservation.filter(q=>q.examNumber===number&&q.topics.includes('Законы сохранения')).length),[25,9,9]);
+ const staticsHydrostatics = catalog.questions.filter(q => q.id.startsWith('sh_'));
+ assert.deepEqual([4, 5, 6].map(number => staticsHydrostatics.filter(q => q.examNumber === number).length), [20, 12, 11]);
+ assert.equal(staticsHydrostatics.filter(q => q.topics.includes('Статика')).length, 15);
+ assert.equal(staticsHydrostatics.filter(q => q.topics.includes('Гидростатика')).length, 28);
+ const oscillationsWaves = catalog.questions.filter(q => q.id.startsWith('ow_'));
+ assert.deepEqual([4, 5, 6].map(number => oscillationsWaves.filter(q => q.examNumber === number).length), [20, 5, 7]);
+ assert.equal(oscillationsWaves.filter(q => q.topics.includes('Механические колебания')).length, 24);
+ assert.equal(oscillationsWaves.filter(q => q.topics.includes('Механические волны')).length, 8);
+ const thermalPhenomena = catalog.questions.filter(q => q.id.startsWith('th_') && q.topics.includes('Тепловые явления'));
+ assert.deepEqual([8, 9, 10].map(number => thermalPhenomena.filter(q => q.examNumber === number).length), [5, 5, 3]);
+ const molecularKineticTheory = catalog.questions.filter(q => q.id.startsWith('mkt_') && q.topics.includes('Молекулярно-кинетическая теория'));
+ assert.deepEqual([7, 9, 10].map(number => molecularKineticTheory.filter(q => q.examNumber === number).length), [21, 9, 8]);
+ const quantumPhysics = catalog.questions.filter(q => q.id.startsWith('qnt_') && q.section === 'Квантовая физика');
+ assert.deepEqual([16, 17].map(number => quantumPhysics.filter(q => q.examNumber === number).length), [24, 23]);
+ const electromagneticInduction = catalog.questions.filter(q => q.id.startsWith('ind_') && q.section === 'Электродинамика');
+ assert.deepEqual([12, 14, 15].map(number => electromagneticInduction.filter(q => q.examNumber === number).length), [14, 7, 2]);
+ const magnetism = catalog.questions.filter(q => q.id.startsWith('mag_') && q.section === 'Электродинамика');
+ assert.deepEqual([12, 14, 15].map(number => magnetism.filter(q => q.examNumber === number).length), [7, 2, 7]);
+ const electricCurrent = catalog.questions.filter(q => q.id.startsWith('dc_') && q.section === 'Электродинамика');
+ assert.deepEqual([11, 14, 15].map(number => electricCurrent.filter(q => q.examNumber === number).length), [21, 7, 9]);
+ const optics = catalog.questions.filter(q => q.id.startsWith('opt_') && q.section === 'Электродинамика');
+ assert.deepEqual([13, 14, 15].map(number => optics.filter(q => q.examNumber === number).length), [14, 4, 11]);
+ const lcCircuit = catalog.questions.filter(q => q.id.startsWith('lc_') && q.section === 'Электродинамика');
+ assert.deepEqual([13, 14, 15].map(number => lcCircuit.filter(q => q.examNumber === number).length), [11, 5, 7]);
+ assert.equal(catalog.questions.filter(q => q.id.startsWith('ege18_')).length,150);
+ assert(!catalog.questions.some(q => q.id.startsWith('th18_')));
  assert.equal((await api.GET(req())).status,401);await call('alice',{action:'teacher-balance',rewards:{easy:6,medium:6,hard:6},focusScale:.2},403);
  const first=await call('alice',{action:'start',difficulty:'physicist',arena:'academy',xp:999999});const id=first.match.id;await call('alice',{action:'start'},409);await call('bob',{action:'question',matchId:id,tick:0},403);
  const active=await(await api.GET(req('GET','alice',null,'?view=active'))).json();assert.equal(active.active.id,id);assert.equal(active.active.settings,undefined);
@@ -33,6 +67,9 @@ try{
  const currentBank=await call('alice',{action:'start'});
  assert.notEqual(currentBank.match.id,previousBank.match.id);
  assert.equal(db.get('royaleMatches/'+previousBank.match.id).bankVersion,'previous-release');
+ await call('alice',{action:'question',matchId:currentBank.match.id,examNumber:6.5,tick:0},400);
+ const filtered=await call('alice',{action:'question',matchId:currentBank.match.id,examNumber:6,section:'Механика',topic:'Связь физических величин и формул',tick:0});
+ assert.equal(filtered.question.examNumber,6);assert.match(filtered.question.id,/^dyn_e6_0[78]$/);
  await call('alice',{action:'abandon',matchId:currentBank.match.id});
  const stale=await call('alice',{action:'start'});db.set('royaleMatches/'+stale.match.id,{...db.get('royaleMatches/'+stale.match.id),version:999});await call('bob',{action:'abandon',matchId:stale.match.id},403);await call('alice',{action:'abandon',matchId:stale.match.id});assert(!db.has('royaleActive/alice'));
  const game=await call('alice',{action:'start',difficulty:'novice'}),challenge=await call('alice',{action:'question',matchId:game.match.id,tier:'easy',tick:0});now+=10000;const solution=bank.publishedTrainerById.get(challenge.question.id).answer.expected;const graded=await call('alice',{action:'answer',matchId:game.match.id,challengeId:challenge.challengeId,answer:solution,tick:200});const commands=[{kind:'reward',tick:200,id:graded.receipt.id,amount:graded.receipt.amount},{kind:'deploy',tick:200,card:'knight',x:110,y:440}];now+=190000;
@@ -178,5 +215,5 @@ try{
  } finally {
   if(v2Flag===undefined)delete process.env.ROYALE_PROGRESSION_V2;else process.env.ROYALE_PROGRESSION_V2=v2Flag;
  }
- console.log('Royale API checks passed: real 1361-task adapter, concealed answer keys, role/owner boundaries, server grading, no reward on wrong/repeated answers, receipt chronology and retries, replay-derived outcomes, no forfeit farming, idempotent awards, stale active-match recovery, upgrade/deck constraints, teacher settings and student isolation. Firebase I/O mocked.');
+ console.log('Royale API checks passed: real 1871-task production catalog, concealed answer keys, role/owner boundaries, server grading, no reward on wrong/repeated answers, receipt chronology and retries, replay-derived outcomes, no forfeit farming, idempotent awards, stale active-match recovery, upgrade/deck constraints, teacher settings and student isolation. Firebase I/O mocked.');
 }finally{Date.now=originalNow;await fs.rm(folder,{recursive:true,force:true});}

@@ -967,3 +967,5 @@
 .cardLevel { position:absolute; top:4px; right:4px; white-space:nowrap; padding:2px 4px; border-radius:5px; background:#141824e8; color:#f8e6bf; font:750 clamp(.58rem,1.1vw,.73rem)/1.2 system-ui; }
 
 .card[data-unaffordable="true"] .cardLevel { top:24px; }
+
+.multilineSolution { white-space: pre-line; }

@@ -1,3 +1,4 @@
+import { scoreTheoryExam } from "./theory/theory-score";
 import { gradeTrainerAnswer, type TrainerAnswer, type TrainerAsset, type TrainerQuestion } from "./trainer-bank";
 
 export type TrainerCheckResult = {
@@ -6,6 +7,8 @@ export type TrainerCheckResult = {
   answer: TrainerAnswer | null;
   solution: string | null;
   assets: TrainerAsset[];
+  points?: number;
+  maxPoints?: number;
 };
 
 // A reverse proxy can give Next.js an internal request URL. Compare with an
@@ -42,8 +45,15 @@ export function publicTrainerQuestion(question: TrainerQuestion): TrainerQuestio
 }
 
 export function checkPublishedAnswer(question: TrainerQuestion, input: string): TrainerCheckResult {
+  const grade = gradeTrainerAnswer(question, input);
+  const number18 = question.examNumber === 18 && question.answer?.type === "multi_select"
+    && question.answer.expected.length >= 2 && question.answer.expected.length <= 3
+    && question.answer.expected.every(position => position >= 1 && position <= 5);
+  const points = number18 && question.answer?.type === "multi_select" ? scoreTheoryExam(question.answer.expected, input) : undefined;
   return {
-    ...gradeTrainerAnswer(question, input), answer: question.answer, solution: question.solution,
+    ...grade, ...(points === undefined ? {} : {
+      points, maxPoints: 2, feedback: `${points}/2 балла. ${points === 1 ? "Частично верно." : grade.feedback}`,
+    }), answer: question.answer, solution: question.solution,
     assets: question.assets.filter(asset => asset.role === "solution"),
   };
 }

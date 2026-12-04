@@ -7,6 +7,8 @@ import type { Workspace } from "@/lib/teacher-pro/model";
 import { taskTier } from "@/lib/royale/tasks";
 import { defaultSettings } from "@/lib/royale/config";
 import { Card, request } from "./shared";
+import { TheoryHomework } from "./TheoryHomework";
+import { statementPrefix } from "@/lib/theory/theory-model";
 import { TaskContent } from "./AssignmentWork";
 import s from "./TeacherPro.module.css";
 
@@ -48,7 +50,7 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
   function filter(update:()=>void){update();setPage(0);setPreview("");}
   const label=(q:TrainerQuestion)=>q.examNumber?"№ "+q.examNumber:q.source.taskLabel;
   return <>
-    <div className={s.segmented}>{[["build","Конструктор"],["mine","Мои задания"],["review","Проверка"],["archive","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}</div>
+    <div className={s.segmented}>{[["build","Конструктор"],["theory","Блиц №18"],["mine","Мои задания"],["review","Проверка"],["archive","Архив"]].map(([value,name])=><button key={value} className={s.button} aria-pressed={tab===value} onClick={()=>setTab(value)}>{name}</button>)}</div>
     {notice&&<p className={s.status} role="status">{notice}</p>}
     {error&&<p className={s.error} role="alert">{error} {!questions.length&&<button className={s.button} onClick={()=>{setError("");setRetry(x=>x+1);}}>Повторить загрузку</button>}</p>}
     {tab==="build"?<>
@@ -97,11 +99,11 @@ export function Homework({data,user,refresh,prefill}:{data:Workspace;user:User;r
         {!chosen.length?<p className={s.quiet}>Добавьте задачи из банка.</p>:<ol className={s.list}>{chosen.map((q,i)=><li key={q.id}><div className={s.actions}>{label(q)} · {q.section}<button className={s.button} disabled={!i} aria-label={"Поднять "+label(q)} onClick={()=>setSelected(ids=>{const next=[...ids];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>↑</button><button className={s.button} onClick={()=>setSelected(ids=>ids.filter(id=>id!==q.id))}>Убрать</button></div>{previewAll&&<TaskContent question={q}/>}</li>)}</ol>}
         <button className={s.button} disabled={!chosen.length} onClick={()=>setPreviewAll(x=>!x)}>{previewAll?"Скрыть предпросмотр":"Предпросмотр работы"}</button>
       </Card>
-    </>:<Card title={tab==="review"?"Работы на проверку":tab==="archive"?"Архив":"Назначенные работы"}>
+    </>:tab==="theory"?<TheoryHomework data={data} user={user} onCreated={()=>{setNotice("Работа назначена."); refresh(); setTab("mine");}}/>:<Card title={tab==="review"?"Работы на проверку":tab==="archive"?"Архив":"Назначенные работы"}>
       <ul className={s.list}>{data.assignments.filter(x=>tab==="archive"?x.status==="cancelled":x.status!=="cancelled").map(x=><li key={x.id}><div className={s.actions}><button className={s.button} onClick={()=>void inspect(x.id)}>{x.title}</button>{x.due&&new Date(x.due).toLocaleString("ru")}{x.status!=="cancelled"&&tab!=="review"&&<button disabled={busy} className={s.button} onClick={()=>void action({action:"edit",assignmentId:x.id,patch:{status:"cancelled"}})}>В архив</button>}</div>
         {opened===x.id&&(busy?<p role="status">Загружаем…</p>:<ul className={s.list}>{!work.length&&<li>Ответов пока нет.</li>}{work.filter(w=>tab!=="review"||w.status==="На проверке").map(w=><li key={w.id}>
           <p>{data.students.find(x=>x.id===w.userId)?.name??"Ученик"} · {w.status}</p>
-          {w.trainerAnswers&&<ol>{w.trainerAnswers.map(a=><li key={a.id}>{a.text} {a.correct===true?"✓":a.correct===false?"✗":"· нужна проверка"}</li>)}</ol>}
+          {w.trainerAnswers&&<ol>{w.trainerAnswers.map(a=><li key={a.id}>{a.id.startsWith(statementPrefix) ? a.text==="1"?"Верно":"Неверно" : a.text} {a.correct===true?"✓":a.correct===false?"✗":"· нужна проверка"}</li>)}</ol>}
           {w.fileUrl && <HomeworkFile url={w.fileUrl}>Открыть решение</HomeworkFile>}
           <form className={s.form} onSubmit={async e=>{
             e.preventDefault();const form=new FormData(e.currentTarget);

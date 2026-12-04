@@ -1,0 +1,1939 @@
+{
+  "questions": [
+    {
+      "id": "ow_0001",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Пружинный маятник"
+      ],
+      "prompt": "В учебном осцилляторе пружина с закреплённым грузом колеблется с периодом 0,40 с. С этой пружиной груз массой 240 г заменяют так, чтобы период стал 0,60 с. Найдите массу нового груза.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "540",
+        "unit": "г"
+      },
+      "solution": "Для одной пружины $T=2\\pi\\sqrt{m/k}$, поэтому $m_2/m_1=(T_2/T_1)^2$. Новая масса $240\\cdot(0{,}60/0{,}40)^2=540$ г.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0002",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Пружинный маятник"
+      ],
+      "prompt": "К пружине опытной установки подвесили кассету массой 180 г. Требуется увеличить частоту её малых свободных колебаний в 3 раза, меняя лишь массу кассеты. Какой должна стать масса?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "20",
+        "unit": "г"
+      },
+      "solution": "При неизменной жёсткости $\\nu=\\frac1{2\\pi}\\sqrt{k/m}$. Увеличение частоты втрое требует уменьшения массы в 9 раз. $180/9=20$ г.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0003",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Математический маятник",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Математический маятник длиной 0,64 м отпускают без толчка из крайнего положения. Через какое время груз впервые достигнет нижней точки? Примите $g=10$ м/с² и $\\pi^2=10$. Угол отклонения мал.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0003",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0003.svg",
+          "alt": "Нить математического маятника показана в положении пуска и в нижней точке."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.4",
+        "unit": "с"
+      },
+      "solution": "Период $T=2\\pi\\sqrt{l/g}=1{,}6$ с при заданном приближении. От крайнего положения до нижнего нужно пройти четверть цикла. $T/4=0{,}40$ с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0004",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Графики механических колебаний",
+        "Циклическая частота и начальная фаза"
+      ],
+      "prompt": "Датчик записал первый цикл колебаний каретки, начав отсчёт при первом прохождении нуля в положительном направлении. В таблице приведены последовательные четверти цикла. Найдите частоту.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Время, с",
+            "Координата, мм"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0,20",
+              "12"
+            ],
+            [
+              "0,40",
+              "0"
+            ],
+            [
+              "0,60",
+              "−12"
+            ],
+            [
+              "0,80",
+              "0"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.25",
+        "unit": "Гц"
+      },
+      "solution": "В начале и в конце опыта координата равна нулю, и каретка движется в положительном направлении. Между этими состояниями один период $T=0{,}80$ с. $\\nu=1/T=1{,}25$ Гц.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0005",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Графики механических колебаний",
+        "Математический маятник"
+      ],
+      "prompt": "Координата груза математического маятника меняется по графику. Пользуйтесь подписями шкалы времени. Найдите частоту колебаний. Округлите ответ до сотых.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0005",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0005.svg",
+          "alt": "График x(t) математического маятника. Временная шкала дана в секундах."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.31",
+        "unit": "Гц"
+      },
+      "solution": "Первый максимум находится при $t=0$, следующий — при $t=3{,}2$ с. Поэтому $T=3{,}2$ с и $\\nu=1/3{,}2=0{,}3125$ Гц, после округления 0,31 Гц.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0006",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Амплитуда колебаний",
+        "Графики механических колебаний"
+      ],
+      "prompt": "Датчик следит за одной точкой длинного шнура, по которому идёт бегущая волна. Скорость волны 0,8 м/с. Найдите её длину по графику смещения датчика.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0006",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0006.svg",
+          "alt": "График смещения одной точки шнура от времени."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.2",
+        "unit": "м"
+      },
+      "solution": "Два ближайших одинаковых максимума графика разделены 1,5 с. Это период колебаний точки, а значит и волны. $\\lambda=vT=0{,}8\\cdot1{,}5=1{,}2$ м. Амплитуда 3 мм на расчёт не влияет.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0007",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Амплитуда колебаний",
+        "Графики механических колебаний"
+      ],
+      "prompt": "Две независимые тележки совершают колебания. Запись показывает их координаты. Чему равно отношение частоты второй тележки к частоте первой?",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0007",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0007.svg",
+          "alt": "Графики координат двух осцилляторов. Кривая 2 имеет более частые колебания."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2"
+      },
+      "solution": "Первая кривая возвращается к нулю с положительным наклоном от 0 до 4 с. Для второй одинаковое нулевое состояние повторяется от 0 до 2 с. Поэтому $\\nu_2/\\nu_1=T_1/T_2=4/2=2$. Высота кривой задаёт амплитуду, а не частоту.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0008",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Пружинный маятник",
+        "Графики механических колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Груз массой 0,60 кг движется на горизонтальной лёгкой пружине. Показана проекция скорости груза. По графику определите жёсткость пружины. Примите $\\pi^2=10$.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0008",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0008.svg",
+          "alt": "График скорости груза пружинного осциллятора. По времени соседних максимумов читается период."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "Н/м"
+      },
+      "solution": "Соседние максимумы скорости при $t=0$ и $t=2$ с дают $T=2$ с. Из $T=2\\pi\\sqrt{m/k}$ получаем $k=4\\pi^2m/T^2=6$ Н/м. Максимум кинетической энергии совпадает с максимумом модуля скорости и равен $0{,}60\\cdot1^2/2=0{,}30$ Дж.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0009",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Циклическая частота и начальная фаза",
+        "Период и частота колебаний"
+      ],
+      "prompt": "В отчёте координата груза записана как $x(t)=0{,}06\\cos(5\\pi t+\\pi/3)$ в единицах СИ. Найдите период колебаний.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.4",
+        "unit": "с"
+      },
+      "solution": "Коэффициент перед временем — циклическая частота $5\\pi$ рад/с. Начальная фаза $\\pi/3$ задаёт начальное состояние. $T=2\\pi/(5\\pi)=0{,}4$ с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0010",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Пружинный маятник массой 0,25 кг имеет жёсткость 10 Н/м. В начальный момент груз проходит положение равновесия. Через сколько времени впервые после этого потенциальная энергия колебаний достигнет максимума? Примите $\\pi^2=10$.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.25",
+        "unit": "с"
+      },
+      "solution": "$T^2=4\\pi^2m/k=4\\cdot10\\cdot0{,}25/10=1$ с². Из равновесия до ближайшего края траектории проходит $T/4=0{,}25$ с. Там скорость равна нулю, а потенциальная энергия максимальна.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0011",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Энергия механических колебаний",
+        "Период и частота колебаний"
+      ],
+      "prompt": "Горизонтальный пружинный маятник начинает колебаться из положения максимального растяжения. Частота 0,625 Гц. Когда впервые после пуска энергия пружины составит четверть начального значения? Округлите ответ до сотых.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.27",
+        "unit": "с"
+      },
+      "solution": "В горизонтальном маятнике $E_p/E_{p0}=x^2/A^2=\\cos^2(2\\pi t/T)$. При первом достижении четверти $\\cos(2\\pi t/T)=1/2$, то есть $2\\pi t/T=\\pi/3$. $T=1/0{,}625=1{,}6$ с. $t=T/6\\approx0{,}27$ с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0012",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Математический маятник",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Маятник малой амплитуды совершил 4 полных колебания за 12 с. Потенциальная энергия отсчитывается от нижней точки. Какой наименьший положительный промежуток отделяет два последовательных минимума потенциальной энергии?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5",
+        "unit": "с"
+      },
+      "solution": "Механический период $12/4=3$ с. Минимум потенциальной энергии наступает каждый раз в нижней точке. За полный цикл груз проходит её дважды, значит соседние минимумы разделены $T/2=1{,}5$ с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0013",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Графики механических колебаний",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "На графике показана кинетическая энергия свободно колеблющегося груза. Найдите частоту колебаний самого груза.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0013",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0013.svg",
+          "alt": "График кинетической энергии осциллятора. Нулевые значения повторяются через равные интервалы."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.2",
+        "unit": "Гц"
+      },
+      "solution": "Скорость нулевая при $t=0$ и $t=2{,}5$ с. Это два соседних крайних положения, разделённых половиной периода. $T=5$ с, поэтому $\\nu=0{,}2$ Гц. Период изменения энергии составляет 2,5 с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0014",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Резонанс",
+        "Амплитуда колебаний",
+        "Графики механических колебаний"
+      ],
+      "prompt": "Экспериментатор меняет частоту периодической силы. График показывает амплитуду установившегося отклика. Найдите период вынуждающей силы при наибольшем отклике, считав частоту максимума по графику.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0014",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0014.svg",
+          "alt": "Резонансная кривая установившейся амплитуды в зависимости от частоты возбуждения. Максимум отмечен точкой."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.25",
+        "unit": "с"
+      },
+      "solution": "При резонансе амплитуда наибольшая. Отмеченный максимум расположен при $\\nu=4$ Гц. Период внешнего воздействия $T=1/4=0{,}25$ с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0015",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Звук",
+        "Распространение звука в средах",
+        "Длина, частота и скорость волны"
+      ],
+      "prompt": "Эхолот на лодке регистрирует отражение короткого звукового импульса через 0,24 с после возбуждения импульса. Дно горизонтальное, луч идёт вертикально. Скорость звука в воде 1500 м/с. Найдите глубину.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "180",
+        "unit": "м"
+      },
+      "solution": "Импульс прошёл до дна и обратно. Его путь равен $1500\\cdot0{,}24=360$ м; глубина вдвое меньше, 180 м.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0016",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Графики механических колебаний"
+      ],
+      "prompt": "На графике показан профиль поперечной бегущей волны на шнуре в один момент. Скорость распространения волны 5 м/с. Найдите частоту.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "ow_0016",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0016.svg",
+          "alt": "Снимок бегущей волны на шнуре, горизонтальная координата дана в метрах."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.5",
+        "unit": "Гц"
+      },
+      "solution": "Соседние гребни находятся в 0 и 2 м, поэтому $\\lambda=2$ м. Из $v=\\lambda\\nu$ следует $\\nu=5/2=2{,}5$ Гц.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0017",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Звук",
+        "Распространение звука в средах"
+      ],
+      "prompt": "Два микрофона в воздухе регистрируют один тон. Расстояние между ближайшими точками луча с одинаковыми фазами равно 0,85 м. Скорость звука 340 м/с. Найдите частоту тона.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "400",
+        "unit": "Гц"
+      },
+      "solution": "Расстояние между соседними точками одинаковой фазы равно длине волны. $\\nu=v/\\lambda=340/0{,}85=400$ Гц.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0018",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Звук"
+      ],
+      "prompt": "Два громкоговорителя в одном помещении издают тоны. Длины волн 1,36 м для первого и 0,34 м для второго. Чему равно отношение частоты второго тона к частоте первого?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "4"
+      },
+      "solution": "Оба тона распространяются в одном воздухе с одинаковой скоростью. $\\nu_2/\\nu_1=\\lambda_1/\\lambda_2=1{,}36/0{,}34=4$.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0019",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Звук"
+      ],
+      "prompt": "Подводный излучатель работает на одной из частот от 250 до 750 Гц. В воде скорость звука 1500 м/с. Определите наибольшую длину волны, которую можно получить.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "м"
+      },
+      "solution": "При фиксированной скорости $\\lambda=v/\\nu$. Максимум достигается при минимальных 250 Гц. $1500/250=6$ м.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0020",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 4,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ на период, частоту, волны или звук, позиция №4. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Длина, частота и скорость волны",
+        "Звук",
+        "Период и частота колебаний"
+      ],
+      "prompt": "Мембрана громкоговорителя совершает 1020 полных колебаний за 3 с. В воздухе звук идёт со скоростью 340 м/с. Какова длина создаваемой звуковой волны?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1",
+        "unit": "м"
+      },
+      "solution": "Источник задаёт частоту $\\nu=N/t=1020/3=340$ Гц. Тогда $\\lambda=v/\\nu=340/340=1$ м.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0021",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Энергия механических колебаний",
+        "Амплитуда колебаний"
+      ],
+      "prompt": "На гладкой горизонтальной дорожке груз колеблется на идеальной пружине. Левое крайнее положение А находится на отметке −6 см, правое Б — на отметке +6 см. Нуль соответствует равновесию. Диссипацией пренебрегите. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "За один полный период груз проходит путь 12 см.",
+          "В равновесии скорость имеет максимальный модуль за цикл.",
+          "На пути из Б к нулю потенциальная энергия пружины возрастает.",
+          "В крайних положениях кинетическая энергия одинакова и равна нулю.",
+          "Полная механическая энергия в А больше, чем в Б."
+        ]
+      },
+      "assets": [
+        {
+          "id": "ow_0021",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0021.svg",
+          "alt": "Горизонтальный груз на пружине. Метки А и Б — крайние положения, O — равновесие."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          4
+        ]
+      },
+      "solution": "1) Неверно. За период груз идёт от одного края до другого и обратно: $4A=24$ см.\n2) Верно. В равновесии энергия пружины минимальна, значит кинетическая максимальна.\n3) Неверно. Расстояние от нуля убывает, как и $kx^2/2$.\n4) Верно. Это точки разворота, в них груз на мгновение останавливается.\n5) Неверно. При отсутствии потерь полная механическая энергия сохраняется.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0022",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Математический маятник",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Груз нитяного маятника проходит нижнюю точку O слева направо в момент $t=0$. Период малых колебаний равен 2,4 с. Л и П — левое и правое крайние положения. Энергию тяжести отсчитывают от O. Сопротивлением воздуха пренебрегите. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Впервые груз достигает П через 0,6 с.",
+          "В момент 1,2 с потенциальная энергия максимальна.",
+          "Кинетическая энергия в момент 1,2 с равна начальной.",
+          "Груз достигает Л впервые через 1,8 с.",
+          "Механическая энергия на участке от П до O уменьшается."
+        ]
+      },
+      "assets": [
+        {
+          "id": "ow_0022",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0022.svg",
+          "alt": "Л и П — крайние точки нитяного маятника; O — нижняя точка."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          4
+        ]
+      },
+      "solution": "1) Верно. Путь из равновесия до ближайшего края траектории занимает $T/4=0{,}6$ с.\n2) Неверно. Через половину периода груз снова в нижней точке, где эта энергия равна нулю.\n3) Верно. Модули скоростей при двух проходах через O одинаковы.\n4) Верно. Движение от O со скоростью вправо до левого края занимает $3T/4=1{,}8$ с.\n5) Неверно. Сила натяжения перпендикулярна скорости, сопротивление отсутствует. Сумма энергий сохраняется.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0023",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Модуль упругой силы шнура при удлинении $x>0$ задан законом $F(x)=100\\sqrt{x}$, где $F$ измеряется в ньютонах, а $x$ в метрах. Тела массой 1 кг и 2 кг поочерёдно подвешивают на шнуре и сообщают им малые вертикальные колебания около равновесия. Примите $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "График силы имеет разные наклоны при разных удлинениях.",
+          "Равновесие груза 2 кг соответствует удлинению 0,02 м.",
+          "В равновесии груза 1 кг местная жёсткость равна 500 Н/м.",
+          "Местная жёсткость в равновесии груза 2 кг больше, чем у груза 1 кг.",
+          "Частота груза 2 кг вдвое меньше частоты груза 1 кг."
+        ]
+      },
+      "assets": [
+        {
+          "id": "ow_0023",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0023.svg",
+          "alt": "Возрастающий график упругой силы с убывающим наклоном от удлинения."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3,
+          5
+        ]
+      },
+      "solution": "1) Верно. $F\\propto\\sqrt{x}$, следовательно, зависимость нелинейна.\n2) Неверно. $100\\sqrt{x}=20$, значит $x=0{,}04$ м.\n3) Верно. При $F=10$ Н удлинение 0,01 м. Наклон касательной равен $dF/dx=50/\\sqrt{x}=500$ Н/м.\n4) Неверно. При большем $x$ наклон меньше. Он равен 250 Н/м вместо 500 Н/м.\n5) Верно. При малых колебаниях берут местную жёсткость $k_\\text{эфф}=dF/dx$. При удвоении массы она падает вдвое, поэтому $\\sqrt{k_\\text{эфф}/m}$ уменьшается в 2 раза.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0024",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Амплитуда колебаний",
+        "Период и частота колебаний",
+        "Пружинный маятник",
+        "Энергия механических колебаний",
+        "Графики механических колебаний"
+      ],
+      "prompt": "Груз на горизонтальной пружине совершает свободные гармонические колебания. Сопротивление отсутствует. Таблица содержит пять последовательных отсчётов через четверть периода, начиная с прохода положения равновесия. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Амплитуда равна 18 мм.",
+          "Период равен 1,2 с.",
+          "В момент 0,9 с энергия пружины минимальна.",
+          "В момент 0,6 с кинетическая энергия максимальна.",
+          "Полная энергия в момент 0,3 с больше, чем в момент 0,6 с."
+        ],
+        "table": {
+          "headings": [
+            "Время, с",
+            "Координата, мм"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0,30",
+              "18"
+            ],
+            [
+              "0,60",
+              "0"
+            ],
+            [
+              "0,90",
+              "−18"
+            ],
+            [
+              "1,20",
+              "0"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2,
+          4
+        ]
+      },
+      "solution": "1) Верно. Максимальный модуль координаты 18 мм. Размах 36 мм.\n2) Верно. К нулю с тем же направлением движения груз возвращается через 1,2 с.\n3) Неверно. $|x|=18$ мм. Энергия $kx^2/2$ тогда максимальна.\n4) Верно. Груз пересекает положение равновесия, в котором энергия упругой деформации минимальна.\n5) Неверно. Энергии переходят друг в друга, а их сумма при отсутствии потерь постоянна.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0025",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Период и частота колебаний",
+        "Амплитуда колебаний",
+        "Графики механических колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Тележку отпустили в момент $t=0$ из крайнего положения $x=+7$ см. Движение гармоническое. В таблице приведены последовательные четверти первого цикла. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Частота равна 0,625 Гц.",
+          "Амплитуда равна 14 см.",
+          "Модуль скорости в 0,8 с максимален.",
+          "Ускорение в момент 0,8 с направлено вдоль положительного направления оси.",
+          "В 1,2 с тележка проходит равновесие."
+        ],
+        "table": {
+          "headings": [
+            "Время, с",
+            "Координата, см"
+          ],
+          "rows": [
+            [
+              "0",
+              "7"
+            ],
+            [
+              "0,4",
+              "0"
+            ],
+            [
+              "0,8",
+              "−7"
+            ],
+            [
+              "1,2",
+              "0"
+            ],
+            [
+              "1,6",
+              "7"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4,
+          5
+        ]
+      },
+      "solution": "1) Верно. Два ближайших одинаковых максимума разделены 1,6 с, $\\nu=1/1{,}6$.\n2) Неверно. 14 см — расстояние между краями траектории. Амплитуда 7 см.\n3) Неверно. Координата достигает отрицательного края траектории, скорость равна нулю.\n4) Верно. В этот момент $x<0$. По $a_x=-\\omega^2x$ ускорение положительно.\n5) Верно. Таблица даёт нулевую координату в 1,2 с.",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0026",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Энергия механических колебаний",
+        "Амплитуда колебаний"
+      ],
+      "prompt": "Каретка движется по горизонтальной направляющей с идеальной пружиной. Она проходит из равновесия O до ближайшей крайней точки. Трением пренебрегите. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль скорости каретки",
+            "Жёсткость пружины"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. При удалении от середины растёт $kx^2/2$, а скорость убывает до нуля (2).\nБ. Жёсткость идеальной пружины — её постоянный параметр (3).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0027",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Груз на вертикальной пружине движется из положения равновесия вверх к верхней точке. Пружина остаётся растянутой. Потенциальная энергия тяжести отсчитывается от пола. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Кинетическая энергия груза",
+            "Потенциальная энергия груза в поле тяжести"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. От равновесия до верхнего края траектории модуль скорости падает от максимального до нуля, поэтому $mv^2/2$ уменьшается (2).\nБ. Высота растёт, значит $mgh$ увеличивается (1).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0028",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Математический маятник",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "На лёгкой нити груз нитяного маятника заменяют грузом вдвое меньшей массы той же формы и размера. Расстояние от подвеса до центра груза и малый начальный угол остаются прежними. Оба груза отпускают из покоя. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Частота малых колебаний",
+            "Максимальная кинетическая энергия"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "А. $\\nu=\\frac{1}{2\\pi}\\sqrt{g/l}$, масса в выражение не входит (3).\nБ. Максимум $E_k$ в нижней точке равен уменьшению энергии тяжести $mg\\Delta h$. Высота одинакова, меньшая масса даёт меньшую энергию (2).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0029",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Математический маятник",
+        "Период и частота колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Один и тот же математический маятник испытывают на двух станциях. На второй станции местное ускорение свободного падения меньше. Маятник отпускают из покоя при одинаковом малом угле отклонения. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Период колебаний",
+            "Центростремительное ускорение в нижней точке"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. По $T=2\\pi\\sqrt{l/g}$ уменьшение $g$ увеличивает период (1).\nБ. При той же высоте пуска $v^2=2g\\Delta h$. Центростремительное ускорение $v^2/l$ уменьшается (2).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0030",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Математический маятник",
+        "Графики механических колебаний",
+        "Циклическая частота и начальная фаза",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Маятник малой амплитуды в момент $t=0$ проходит нижнюю точку со скоростью вправо. Ось $Ox$ направлена вправо, нулевую потенциальную энергию выбирают в нижней точке. Горизонтальная ось графиков показывает время в долях периода. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) график А",
+              "1) координата $x$"
+            ],
+            [
+              "Б) график Б",
+              "2) потенциальная энергия"
+            ],
+            [
+              "",
+              "3) проекция скорости $v_x$"
+            ],
+            [
+              "",
+              "4) кинетическая энергия"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "ow_0030-a",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0030-a.svg",
+          "alt": "График А. Кривая начинается с положительного максимума и возвращается к нему через T."
+        },
+        {
+          "id": "ow_0030-b",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0030-b.svg",
+          "alt": "График Б. Кривая начинается с нуля, имеет два положительных пика за T."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "2"
+        ]
+      },
+      "solution": "Движение вправо означает $v_x(0)>0$, а $x(0)=0$. Значит, для малых колебаний $x=A\\sin(2\\pi t/T)$ и $v_x=(2\\pi A/T)\\cos(2\\pi t/T)$.\nА. График начинается с положительного максимума и меняет знак. Это проекция скорости (3). Б. Энергия тяжести при малом отклонении пропорциональна $x^2$. Она начинается с нуля и достигает максимума дважды за период (2).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0031",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические колебания",
+        "Пружинный маятник",
+        "Графики механических колебаний",
+        "Энергия механических колебаний"
+      ],
+      "prompt": "Каретку горизонтального пружинного маятника отпускают из крайней правой точки при $t=0$. Положительное направление оси $Ox$ — вправо. В начальный момент скорость равна нулю. По горизонтали показано время в долях периода. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) график А",
+              "1) проекция импульса $p_x$"
+            ],
+            [
+              "Б) график Б",
+              "2) проекция ускорения $a_x$"
+            ],
+            [
+              "",
+              "3) кинетическая энергия"
+            ],
+            [
+              "",
+              "4) координата $x$"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "ow_0031-a",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0031-a.svg",
+          "alt": "График А. Отрицательный минимум в начале и через T; положительный максимум при t/T = 0,5."
+        },
+        {
+          "id": "ow_0031-b",
+          "role": "diagram",
+          "url": "/trainer-assets/oscillations-waves-ege-2027/ow_0031-b.svg",
+          "alt": "График Б. Отрицательные значения после пуска сменяются положительными во второй половине периода."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "При пуске справа $x=A\\cos(2\\pi t/T)$. А. Ускорение $a_x=-\\omega^2x$ изначально отрицательное с наибольшим модулем (2).\nБ. Импульс $p_x=mv_x=-m\\omega A\\sin(2\\pi t/T)$. В начале он нулевой, затем отрицательный (1).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "ow_0032",
+      "version": "oscillations-waves-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Механические волны",
+        "Звук",
+        "Распространение звука в средах",
+        "Длина, частота и скорость волны"
+      ],
+      "prompt": "Ультразвуковая волна переходит из воды, где её скорость 1500 м/с, в воздух, где скорость 340 м/с. Граница раздела неподвижна, излучатель работает с постоянной частотой. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Длина звуковой волны",
+            "Частота звуковой волны"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. В воздухе скорость меньше. При той же частоте $\\lambda=v/\\nu$ уменьшается (2).\nБ. На неподвижной границе колебания передаются с той же частотой, которую задаёт источник (3).",
+      "source": {
+        "id": "oscillations-waves-ege-2027-original",
+        "title": "Авторские задачи по колебаниям и волнам",
+        "pdfPage": null,
+        "taskLabel": "ow_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

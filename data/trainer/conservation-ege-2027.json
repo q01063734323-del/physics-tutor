@@ -1,0 +1,2518 @@
+{
+  "questions": [
+    {
+      "id": "cons_0001",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела"
+      ],
+      "prompt": "У двух курьерских тележек отношение масс тяжёлой к лёгкой равно 3,2, а отношение модулей импульсов тяжёлой к лёгкой — 2,4. Найдите отношение модуля скорости тяжёлой тележки к модулю скорости лёгкой.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.75"
+      },
+      "solution": "Для каждой тележки $p=mv$. Поэтому $v_1/v_2=(p_1/p_2)/(m_1/m_2)=2{,}4/3{,}2=0{,}75$. Тяжёлая тележка едет медленнее.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0001",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0002",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела"
+      ],
+      "prompt": "На графиках показано, как проекции импульса тележек A и B зависят от проекций скорости относительно пола. В некоторый момент проекция скорости A равна 5 м/с, а B — 2 м/с. Определите проекцию импульса A в системе отсчёта B.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0002",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0002.svg",
+          "alt": "Две прямые, графики pₓ от vₓ для тележек A и B."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "4.5",
+        "unit": "кг·м/с"
+      },
+      "solution": "Наклон линии A равен её массе: $m_A=12/8=1{,}5$ кг. В системе тележки B проекция скорости A равна $5-2=3$ м/с. Значит, $p_{Ax}=1{,}5\\cdot3=4{,}5$ кг·м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0002",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0003",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела"
+      ],
+      "prompt": "Ползунок движется вдоль оси $Ox$. Его начальная проекция импульса равна 28 кг·м/с. В течение 3 с равнодействующая направлена против оси $Ox$, её модуль равен 12 Н. Найдите проекцию импульса в конце интервала.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "-8",
+        "unit": "кг·м/с"
+      },
+      "solution": "Импульс равнодействующей равен $F_x\\Delta t=-12\\cdot3=-36$ Н·с. Поэтому $p_x=28-36=-8$ кг·м/с. Отрицательный знак указывает на смену направления движения.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0003",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0004",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела"
+      ],
+      "prompt": "В начале наблюдения проекция импульса платформы равна −18 кг·м/с. На графике показана проекция равнодействующей сил за следующие 6 с. Определите проекцию импульса платформы к концу этого интервала.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0004",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0004.svg",
+          "alt": "Горизонтальная прямая на графике силы Fₓ от времени t."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6",
+        "unit": "кг·м/с"
+      },
+      "solution": "Из графика $F_x=4$ Н. Площадь прямоугольника за 6 с равна $4\\cdot6=24$ Н·с, это изменение импульса. Получаем $p_x=-18+24=6$ кг·м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0004",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0005",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения импульса"
+      ],
+      "prompt": "На воздушной дорожке покоится платформа массой 3 кг с грузом массой 0,5 кг. Пружинный толкатель отделяет груз. Сразу после отделения груз движется относительно дорожки со скоростью 2,4 м/с. Каков модуль скорости платформы? Внешним горизонтальным импульсом пренебрегите.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.4",
+        "unit": "м/с"
+      },
+      "solution": "Начальный горизонтальный импульс равен нулю. После отделения импульсы груза и платформы противоположны. Для модулей $3v=0{,}5\\cdot2{,}4$, откуда $v=0{,}4$ м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0005",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0006",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения импульса",
+        "Столкновения тел",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Тележка массой 5 кг движется по горизонтальному рельсу. Сверху в неё вертикально опускается пакет массой 1 кг и остаётся в тележке. Сразу после захвата их суммарная кинетическая энергия равна 3 Дж. Какой была скорость тележки до захвата? Трением о рельс пренебрегите.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0006",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0006.svg",
+          "alt": "Пакет опускается на движущуюся тележку. Скорость пакета вертикальна, скорость тележки горизонтальна."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.2",
+        "unit": "м/с"
+      },
+      "solution": "Общая масса после захвата 6 кг. Из $E_k=mv^2/2$ получаем $v=1$ м/с. Горизонтальный импульс пакета до захвата равен нулю. Поэтому $5u=6\\cdot1$, то есть $u=1{,}2$ м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0006",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0007",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Закон сохранения импульса",
+        "Столкновения тел"
+      ],
+      "prompt": "Две лабораторные тележки подходят к одному перекрёстку дорожек под прямым углом. Их импульсы до столкновения равны по модулю 5 и 12 кг·м/с. Тележки сцепились. Каков модуль их суммарного импульса сразу после этого? Внешним импульсом за время удара пренебрегите.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0007",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0007.svg",
+          "alt": "Два перпендикулярных вектора импульса сходятся к точке столкновения."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "13",
+        "unit": "кг·м/с"
+      },
+      "solution": "Импульс системы сохраняется. Его компоненты вдоль двух взаимно перпендикулярных направлений имеют модули 5 и 12 кг·м/с. Поэтому $p=\\sqrt{5^2+12^2}=13$ кг·м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0007",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0008",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения импульса",
+        "Столкновения тел"
+      ],
+      "prompt": "Игровая шайба скользила по гладкому столу, вторая шайба до удара покоилась. После столкновения они движутся по взаимно перпендикулярным направлениям с импульсами 1,2 и 1,6 кг·м/с. Найдите модуль импульса первой шайбы до удара.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "2",
+        "unit": "кг·м/с"
+      },
+      "solution": "До столкновения весь импульс принадлежал первой шайбе. После он равен векторной сумме двух перпендикулярных импульсов. Модуль равен $\\sqrt{1{,}2^2+1{,}6^2}=2$ кг·м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0008",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0009",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения импульса",
+        "Столкновения тел"
+      ],
+      "prompt": "По гладкой площадке к перекрёстку движутся роботы A и B. Импульс A равен 8 кг·м/с по положительной оси $Ox$, импульс B — 17 кг·м/с по положительной оси $Oy$. После контакта B движется только вдоль $Oy$ в прежнем направлении. Импульс A стал равен по модулю 10 кг·м/с, и его проекция на $Oy$ положительна. Найдите новый импульс B по модулю.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "11",
+        "unit": "кг·м/с"
+      },
+      "solution": "Из сохранения компоненты $p_x$ у A остаётся 8 кг·м/с. Положительная компонента $p_{Ay}=\\sqrt{10^2-8^2}=6$ кг·м/с. Из сохранения проекции на $Oy$ у B остаётся $17-6=11$ кг·м/с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0009",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0010",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа"
+      ],
+      "prompt": "Лебёдка тянет датчик вверх. Натяжение троса постоянно и равно 18 Н, подъём вертикальный на 2,5 м. Какую работу совершает на датчике сила натяжения троса?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "45",
+        "unit": "Дж"
+      },
+      "solution": "Датчик смещается вдоль силы натяжения. Поэтому $A=Fs\\cos 0^\\circ=18\\cdot2{,}5=45$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0010",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0011",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа"
+      ],
+      "prompt": "По горизонтальной дорожке равномерно переместили ящик на 24 м. Горизонтальная тяга совершила работу 360 Дж. Определите модуль силы трения.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "15",
+        "unit": "Н"
+      },
+      "solution": "Модуль тяги $F=A/s=360/24=15$ Н. При постоянной скорости равнодействующая по горизонтали равна нулю. Трение равно тяге по модулю.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0011",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0012",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа"
+      ],
+      "prompt": "Тележка перевозит груз на горизонтальной платформе. Между началом и концом рассматриваемого участка груз проехал 3,4 м горизонтально, а реакция платформы была постоянна и равна 60 Н. Определите работу этой реакции.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0012",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0012.svg",
+          "alt": "Платформа движется горизонтально, нормальная реакция направлена вертикально вверх."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0",
+        "unit": "Дж"
+      },
+      "solution": "Нормальная реакция направлена вертикально. Угол между ней и перемещением равен $90^\\circ$. Поэтому $A_N=Ns\\cos90^\\circ=0$.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0012",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0013",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа"
+      ],
+      "prompt": "На скользящий брусок массой 3 кг действует сила 12 Н под углом 30° ниже горизонта, по направлению движения. Коэффициент трения скольжения равен 0,25. Брусок сместился по горизонтальному полу на 4 м. Найдите работу трения. Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0013",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0013.svg",
+          "alt": "Брусок на горизонтальной поверхности. Наклонная сила направлена вниз и вправо."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "-36",
+        "unit": "Дж"
+      },
+      "solution": "Сила прижимает брусок к полу. Вертикального ускорения нет, поэтому $N=mg+F\\sin30^\\circ=30+6=36$ Н. Сила трения равна $0{,}25\\cdot36=9$ Н и направлена против перемещения. Её работа $A=-9\\cdot4=-36$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0013",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0014",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Беспилотная платформа массой 0,8 т движется со скоростью 54 км/ч. Вычислите её кинетическую энергию. Ответ дайте в килоджоулях.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "90",
+        "unit": "кДж"
+      },
+      "solution": "Масса 0,8 т равна 800 кг, а скорость $54/3{,}6=15$ м/с. Отсюда $E_k=800\\cdot15^2/2=90\\,000$ Дж, то есть 90 кДж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0014",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0015",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Графики показывают модули скоростей двух грузовых роботов. Масса A равна 6 кг, масса B — 4 кг. Найдите отношение кинетической энергии B к кинетической энергии A при $t=3$ с.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0015",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0015.svg",
+          "alt": "Графики скорости двух роботов. Показаны прямые A и B."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "6"
+      },
+      "solution": "При $t=3$ с по графику $v_A=3$ м/с, $v_B=9$ м/с. Отношение $E_{kB}/E_{kA}=(4/6)(9/3)^2=6$.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0015",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0016",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Координата тележки массой 5 кг меняется по закону $x(t)=7-4t$ в единицах СИ. Найдите её кинетическую энергию спустя 3 с после начала отсчёта.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "40",
+        "unit": "Дж"
+      },
+      "solution": "Коэффициент при $t$ даёт проекцию скорости $v_x=-4$ м/с. Она постоянна. Модуль скорости равен 4 м/с, поэтому $E_k=5\\cdot4^2/2=40$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0016",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0017",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Платформа имела кинетическую энергию 72 Дж. После разгрузки её масса уменьшилась на четверть, а скорость выросла вдвое. Найдите новую кинетическую энергию.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "216",
+        "unit": "Дж"
+      },
+      "solution": "Энергия пропорциональна массе и квадрату скорости. Коэффициент изменения $(3/4)\\cdot2^2=3$. Новая энергия равна $3\\cdot72=216$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0017",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0018",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия"
+      ],
+      "prompt": "На одном уровне над полом закреплены два прибора. Масса тяжёлого прибора равна 13,5 кг. Его потенциальная энергия относительно пола в 2,5 раза больше энергии лёгкого. Найдите массу лёгкого прибора.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "5.4",
+        "unit": "кг"
+      },
+      "solution": "Высоты равны, значит отношение энергий $mgh$ равно отношению масс. Масса лёгкого прибора $13{,}5/2{,}5=5{,}4$ кг.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0018",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0019",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия"
+      ],
+      "prompt": "При подъёме батареи массой 3 кг её потенциальная энергия относительно цеха увеличилась на 54 Дж. На какую высоту относительно исходного положения подняли батарею? Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.8",
+        "unit": "м"
+      },
+      "solution": "Изменение потенциальной энергии равно $mg\\Delta h$. Поэтому $\\Delta h=54/(3\\cdot10)=1{,}8$ м.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0019",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0020",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Энергия упругой деформации"
+      ],
+      "prompt": "Жёсткость пружины стенда равна 1800 Н/м. Пружину сжали на 5 см. Какова энергия упругой деформации относительно ненагруженной пружины?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "2.25",
+        "unit": "Дж"
+      },
+      "solution": "Деформация 5 см равна 0,05 м. Энергия равна $kx^2/2=1800\\cdot0{,}05^2/2=2{,}25$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0020",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0021",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Энергия упругой деформации"
+      ],
+      "prompt": "Энергия деформации идеальной пружины при сжатии на 6 см составляет 4,5 Дж. На сколько уменьшится эта энергия, если сжатие станет равным 2 см?",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "4",
+        "unit": "Дж"
+      },
+      "solution": "Уменьшение деформации в 3 раза уменьшает энергию $kx^2/2$ в 9 раз. Новая энергия $4{,}5/9=0{,}5$ Дж. Разность равна 4 Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0021",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0022",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Энергия упругой деформации",
+        "Механическая работа"
+      ],
+      "prompt": "На графике показана сила, которой медленно растягивали пружину. Найдите запасённую в ней энергию при удлинении 6 см.",
+      "presentation": {},
+      "assets": [
+        {
+          "id": "cons_0022",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0022.svg",
+          "alt": "Линейный график силы растяжения пружины от удлинения."
+        }
+      ],
+      "answer": {
+        "type": "numeric",
+        "expected": "0.18",
+        "unit": "Дж"
+      },
+      "solution": "Энергия равна работе растяжения, то есть площади треугольника под графиком. При 6 см сила равна 6 Н. Переводим 6 см в 0,06 м. Тогда $E=6\\cdot0{,}06/2=0{,}18$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0022",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0023",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Датчик бросили вертикально вверх со скоростью 6 м/с. На вершине его траектории потенциальная энергия относительно точки броска равна 27 Дж. Определите массу датчика. Сопротивлением воздуха пренебрегите.",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "1.5",
+        "unit": "кг"
+      },
+      "solution": "В верхней точке модуль скорости равен нулю. Вся начальная кинетическая энергия перешла в потенциальную. Из $mv_0^2/2=27$ следует $m=54/36=1{,}5$ кг.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0023",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0024",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Капсула массой 0,35 кг после вертикального броска достигла точки на 8 м выше места старта. Определите её кинетическую энергию при старте. Сопротивлением воздуха пренебрегите, $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "28",
+        "unit": "Дж"
+      },
+      "solution": "Скорость в высшей точке равна нулю. По закону сохранения механической энергии $E_{k0}=mg\\Delta h=0{,}35\\cdot10\\cdot8=28$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0024",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0025",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 3,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Числовой ответ по законам импульса, работы и энергии, позиция №3. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения механической энергии",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Механическая работа"
+      ],
+      "prompt": "Предмет массой 250 г отпустили из состояния покоя. Перед ударом о землю его кинетическая энергия равна 14 Дж. Сила сопротивления воздуха совершила работу −6 Дж. Найдите высоту падения. Примите $g=10$ м/с².",
+      "presentation": {},
+      "assets": [],
+      "answer": {
+        "type": "numeric",
+        "expected": "8",
+        "unit": "м"
+      },
+      "solution": "Потенциальная энергия в начале $mgh$. Из $14=mgh-6$ получаем $mgh=20$ Дж. Масса равна 0,25 кг, поэтому $h=20/(0{,}25\\cdot10)=8$ м.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0025",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0026",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа",
+        "Закон сохранения механической энергии",
+        "Потенциальная энергия",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Датчик массой 2 кг опускают вертикально на тросе с постоянной скоростью. Он переместился вниз на 1,5 м. Примите $g=10$ м/с². Сопротивлением воздуха пренебрегите. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Сила тяжести совершила работу 30 Дж.",
+          "Механическая энергия датчика и Земли уменьшилась на 30 Дж.",
+          "Натяжение троса направлено вниз.",
+          "Суммарная работа сил над датчиком равна 30 Дж.",
+          "Импульс датчика не изменился."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2,
+          5
+        ]
+      },
+      "solution": "1) Верно. Сила тяжести направлена вдоль движения: $A=2\\cdot10\\cdot1{,}5=30$ Дж.\n2) Верно. Кинетическая энергия постоянна, потенциальная снизилась на $mg\\cdot1{,}5=30$ Дж.\n3) Неверно. Трос тянет вверх и уравновешивает силу тяжести.\n4) Неверно. Работы тяжести и натяжения равны $+30$ и $-30$ Дж. Их сумма равна нулю.\n5) Верно. Масса и вектор скорости постоянны, поэтому импульс сохраняется.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0026",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0027",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения механической энергии",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Импульс тела"
+      ],
+      "prompt": "В спортивном зале лёгкий мяч бросили со скоростью 5 м/с. Начальные проекции скорости равны 3 м/с по горизонтали и 4 м/с вертикально вверх. Сопротивлением воздуха пренебрегите, $g=10$ м/с². Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "На вершине траектории модуль скорости равен 3 м/с.",
+          "Кинетическая энергия в вершине составляет $9/25$ от начальной.",
+          "Полная механическая энергия во время подъёма уменьшается.",
+          "На вершине вертикальная проекция импульса максимальна.",
+          "Подъём продолжается 0,4 с."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          2,
+          5
+        ]
+      },
+      "solution": "1) Верно. Вертикальная проекция в вершине нулевая, горизонтальная сохраняет значение 3 м/с.\n2) Верно. $E_k$ пропорциональна $v^2$, поэтому отношение равно $3^2/5^2$.\n3) Неверно. Работает только сила тяжести, поэтому сумма кинетической и потенциальной энергий сохраняется.\n4) Неверно. В вершине $v_y=0$ и $p_y=0$. При броске $p_y>0$.\n5) Верно. Из $v_y=4-10t=0$ получаем $t=0{,}4$ с.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0027",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0028",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Датчик бросили под острым углом вверх к горизонту. Через 4 с он коснулся неподвижной сетки и остановился на её уровне. На графике показана кинетическая энергия во время наблюдения. В полёте сопротивление воздуха мало. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В верхней точке траектории кинетическая энергия равна нулю.",
+          "До соприкосновения высота сетки меньше высоты броска.",
+          "В середине показанного полёта кинетическая энергия максимальна.",
+          "На высшей точке траектории кинетическая энергия минимальна среди значений в полёте.",
+          "При остановке в сетке механическая энергия датчика и Земли не меняется."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0028",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0028.svg",
+          "alt": "График кинетической энергии до удара и сразу после остановки."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          2,
+          4
+        ]
+      },
+      "solution": "1) Неверно. Положительное минимальное значение связано с сохранением горизонтальной скорости.\n2) Верно. Кинетическая энергия непосредственно перед касанием больше начальной. При сохранении механической энергии это означает меньшую высоту.\n3) Неверно. Наибольшее значение на участке полёта видно непосредственно перед сеткой.\n4) Верно. Там вертикальная скорость равна нулю, а горизонтальная неизменна.\n5) Неверно. Кинетическая энергия резко падает, а высота при остановке практически неизменна.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0028",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0029",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Платформа массой 2 кг изначально покоится на горизонтальной шероховатой дорожке. Вдоль оси $Ox$ прикладывают силу. На двух графиках показаны её модуль и накопленная работа. Трение скольжения постоянно. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "С 0 до 3 с платформа сохраняла покой.",
+          "За 5–8 с платформа прошла 9 м.",
+          "В интервале 5–8 с модуль скорости равен 2 м/с.",
+          "В интервале 5–8 с ускорение отлично от нуля.",
+          "Работа приложенной силы за всё время от начала до 8 с равна 24 Дж."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0029-force",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0029-force.svg",
+          "alt": "График горизонтальной силы до начала движения и после него."
+        },
+        {
+          "id": "cons_0029-work",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0029-work.svg",
+          "alt": "График накопленной работы приложенной силы."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. До 3 с работа остаётся нулевой, хотя приложенная сила положительна при $t>0$. Горизонтального перемещения нет.\n2) Неверно. В этом интервале работа возрастает с 12 до 36 Дж при силе 4 Н. Путь $(36-12)/4=6$ м.\n3) Верно. На этом участке $A(t)$ растёт с постоянным наклоном 8 Вт. Из $P=Fv$ следует $v=8/4=2$ м/с.\n4) Неверно. Скорость на этом участке постоянна, поэтому $a_x=0$.\n5) Неверно. График накопленной работы даёт 36 Дж к 8 с. 24 Дж — вклад только последнего участка.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0029",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0030",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Кинетическая энергия",
+        "Импульс тела"
+      ],
+      "prompt": "Робот массой 3 кг движется по прямолинейному участку пути. График показывает проекцию его скорости $v_x$. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "С 2 до 6 с кинетическая энергия выросла на 72 Дж.",
+          "С 6 до 8 с импульс был равен нулю.",
+          "За 0–6 с проекция перемещения равна 20 м.",
+          "С 8 до 10 с проекция импульса изменилась на −18 кг·м/с.",
+          "В момент 4 с равнодействующая равна нулю."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0030",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0030.svg",
+          "alt": "Ломаная на графике проекции скорости от времени."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          4
+        ]
+      },
+      "solution": "1) Верно. $\\Delta E_k=3(8^2-4^2)/2=72$ Дж.\n2) Неверно. На этом участке $v_x=8$ м/с. Импульс равен 24 кг·м/с.\n3) Неверно. Площадь равна $2\\cdot4/2+4(4+8)/2=28$ м.\n4) Верно. $\\Delta p_x=3(2-8)=-18$ кг·м/с.\n5) Неверно. Ускорение $a_x=(8-4)/(6-2)=1$ м/с². Равнодействующая равна 3 Н.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0030",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0031",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Измеряли проекцию импульса учебной тележки массой 2 кг. Тележка движется вдоль оси $Ox$. График показывает результаты измерений. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "На интервале 0–3 с проекция равнодействующей равна 2 Н.",
+          "На интервале 0–3 с проекция ускорения равна 2 м/с².",
+          "На интервале 3–7 с тележка двигалась со скоростью 4 м/с.",
+          "Тележка поменяла направление движения в 3 с.",
+          "Кинетическая энергия в 3 с равна 8 Дж."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0031",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0031.svg",
+          "alt": "Проекция импульса растёт линейно до 3 с, затем постоянна."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. Она равна наклону графика импульса: $F_x=(8-2)/3=2$ Н.\n2) Неверно. $a_x=F_x/m=2/2=1$ м/с².\n3) Верно. Импульс постоянен и равен 8 кг·м/с. Скорость $v_x=8/2=4$ м/с.\n4) Неверно. Проекция импульса везде положительна. Знак скорости не меняется.\n5) Неверно. Скорость в этот момент 4 м/с, поэтому $E_k=2\\cdot4^2/2=16$ Дж.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0031",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0032",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения механической энергии",
+        "Потенциальная энергия",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Аппарат обращается по эллиптической орбите вокруг астероида, который можно считать шаром. Рассмотрите точку орбиты, самую далёкую от центра астероида. Действует только его притяжение. Потенциальная энергия на бесконечности считается нулевой. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В этой точке скорость меньше, чем в ближайшей точке орбиты.",
+          "В этой точке потенциальная энергия имеет наименьшее значение.",
+          "Модуль ускорения здесь меньше, чем в ближайшей точке.",
+          "Когда аппарат начнёт приближаться к астероиду, его полная механическая энергия будет расти.",
+          "В этой точке притяжение отсутствует."
+        ]
+      },
+      "assets": [],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. При наибольшем $r$ энергия $U=-GMm/r$ наибольшая. При постоянной сумме $E_k+U$ кинетическая энергия наименьшая.\n2) Неверно. Чем больше $r$, тем менее отрицательна величина $U$.\n3) Верно. Ускорение равно $GM/r^2$ и убывает с удалением.\n4) Неверно. Гравитация консервативна. Энергии переходят друг в друга при постоянной сумме.\n5) Неверно. Расстояние конечно, поэтому сила притяжения отлична от нуля.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0032",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0033",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Кинетическая энергия",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Лёгкую сферу отпустили в воздухе. График показывает модуль её скорости при падении до контакта с полом. Масса сферы постоянна. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "В первые 4 с наклон графика уменьшается.",
+          "После 4 с сфера неподвижна.",
+          "После 4 с потенциальная энергия убывает, а кинетическая постоянна.",
+          "С 4 до 6 с модуль импульса увеличивается.",
+          "С 4 до 6 с механическая энергия сферы и Земли сохраняется."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0033",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0033.svg",
+          "alt": "Скорость падения сначала возрастает с уменьшающимся наклоном, затем постоянна."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. Кривая становится всё менее крутой. Модуль ускорения падает к нулю.\n2) Неверно. Горизонтальный отрезок имеет ординату 8 м/с. Сфера движется равномерно.\n3) Верно. С высотой убывает $U=mgh$. Скорость и поэтому $E_k$ постоянны.\n4) Неверно. $p=mv$, а масса и скорость постоянны.\n5) Неверно. Кинетическая энергия постоянна, но потенциальная падает. Сопротивление воздуха рассеивает энергию.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0033",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0034",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 5,
+      "examYear": 2027,
+      "difficulty": "advanced",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Анализ пяти утверждений о механическом процессе, позиция №5. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Закон сохранения импульса",
+        "Столкновения тел",
+        "Кинетическая энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Корзинка массой 0,6 кг висит на лёгкой нити. Мягкий шарик массой 0,2 кг летит горизонтально со скоростью 3 м/с и остаётся в корзинке. Удар короткий, нить в этот момент вертикальна. Сопротивлением воздуха после удара пренебрегите. Выберите все верные утверждения.",
+      "presentation": {
+        "options": [
+          "Сразу после контакта скорость корзинки с шариком равна 0,75 м/с.",
+          "Суммарная кинетическая энергия во время захвата сохраняется.",
+          "После захвата при подъёме кинетическая энергия переходит в потенциальную.",
+          "В вершине подъёма натяжение нити всегда равно нулю.",
+          "Горизонтальная проекция импульса остаётся постоянной также весь последующий подъём."
+        ]
+      },
+      "assets": [
+        {
+          "id": "cons_0034",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0034.svg",
+          "alt": "Мягкий шарик летит горизонтально к корзине, подвешенной на вертикальной нити."
+        }
+      ],
+      "answer": {
+        "type": "multi_select",
+        "expected": [
+          1,
+          3
+        ]
+      },
+      "solution": "1) Верно. За время удара внешний горизонтальный импульс пренебрежимо мал. $v=0{,}2\\cdot3/0{,}8=0{,}75$ м/с.\n2) Неверно. До удара $E_k=0{,}9$ Дж, после $E_k=0{,}8\\cdot0{,}75^2/2=0{,}225$ Дж.\n3) Верно. После удара механическая энергия сохраняется. При подъёме высота растёт, а скорость убывает.\n4) Неверно. При нулевой скорости в вершине радиальное ускорение равно нулю. При малом наклоне $T=mg\\cos\\theta>0$.\n5) Неверно. При отклонении нить имеет горизонтальную составляющую силы, и горизонтальный импульс меняется.",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0034",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0035",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия",
+        "Кинетическая энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Капсула пролетает верхнюю точку траектории и опускается. Сравните два момента на участке спуска, когда сопротивлением воздуха можно пренебречь. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Потенциальная энергия",
+            "Модуль вертикального импульса"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "1"
+        ]
+      },
+      "solution": "А. Высота уменьшается, поэтому $mgh$ уменьшается (2).\nБ. Модуль вертикальной составляющей скорости на спуске растёт, поэтому $|p_y|=m|v_y|$ увеличивается (1).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0035",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0036",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Столкновения тел",
+        "Закон сохранения импульса",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Одинаковые тележки движутся по одной прямой навстречу друг другу. Перед абсолютно упругим столкновением их скорости по модулю равны 3 м/с у первой и 1 м/с у второй. Трением пренебрегите. Сравните значения непосредственно до и после удара. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Кинетическая энергия первой тележки",
+            "Суммарная кинетическая энергия"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. При одномерном упругом ударе равных масс сохраняются импульс и энергия. Нетривиальное решение состоит в обмене скоростями, поэтому модуль скорости первой падает с 3 до 1 м/с и её кинетическая энергия уменьшается (2).\nБ. Суммарная кинетическая энергия при упругом столкновении сохраняется (3).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0036",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0037",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Механическая работа",
+        "Потенциальная энергия"
+      ],
+      "prompt": "Контейнер скользит с верхней отметки пандуса до нижней. Опыт повторяют тем же контейнером с грузом, из-за которого общая масса становится втрое больше. Пандус, пройденный участок и коэффициент трения скольжения прежние. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Модуль ускорения",
+            "Работа силы тяжести"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0037",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0037.svg",
+          "alt": "Пандус с наклонной дорожкой длины s. Верхняя отметка расположена на высоте h над нижней."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "3",
+          "1"
+        ]
+      },
+      "solution": "А. Вдоль спуска $a=g(\\sin\\alpha-\\mu\\cos\\alpha)$, поэтому при неизменных угле и коэффициенте ускорение не меняется (3).\nБ. Работа тяжести $A=mgh$ пропорциональна массе при том же перепаде высоты. Она увеличивается (1).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0037",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0038",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "Аппарат сменил одну круговую орбиту вокруг Марса на другую. На второй орбите его скорость меньше. Масса аппарата та же. Потенциальная энергия принимается равной нулю на бесконечности. Определите характер изменения каждой величины. Запишите две цифры в порядке А, Б. Цифры могут повторяться.",
+      "presentation": {
+        "options": [
+          "увеличится",
+          "уменьшится",
+          "не изменится"
+        ],
+        "table": {
+          "headings": [
+            "Потенциальная энергия",
+            "Модуль центростремительного ускорения"
+          ],
+          "rows": [
+            [
+              "А",
+              "Б"
+            ]
+          ]
+        }
+      },
+      "assets": [],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "1",
+          "2"
+        ]
+      },
+      "solution": "А. Из $v^2=GM/r$ следует, что радиус вырос. Энергия $U=-GMm/r$ стала менее отрицательной, то есть увеличилась (1).\nБ. Ускорение $a=GM/r^2$ с ростом радиуса уменьшается (2).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0038",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0039",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Кинетическая энергия",
+        "Потенциальная энергия"
+      ],
+      "prompt": "Груз массой 0,4 кг бросили вертикально вниз со скоростью 2 м/с. Ось $Oy$ направлена вверх. Сопротивлением воздуха пренебрегите, $g=10$ м/с². Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) постоянная отрицательная величина",
+              "1) кинетическая энергия"
+            ],
+            [
+              "Б) линейно убывающая отрицательная величина",
+              "2) проекция импульса на ось $Oy$"
+            ],
+            [
+              "",
+              "3) потенциальная энергия"
+            ],
+            [
+              "",
+              "4) проекция силы тяжести на ось $Oy$"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0039-a",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0039-a.svg",
+          "alt": "А. Постоянная строго отрицательная величина."
+        },
+        {
+          "id": "cons_0039-b",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0039-b.svg",
+          "alt": "Б. Наклонная прямая целиком ниже оси времени."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "2"
+        ]
+      },
+      "solution": "А. Сила тяжести постоянна и направлена вниз, $F_y=-mg=-4$ Н (4).\nБ. $p_y=m(-2-gt)=-0{,}8-4t$ кг·м/с. Это убывающая прямая с отрицательным начальным значением (2).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0039",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0040",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Платформа массой 2 кг движется вдоль оси $Ox$. Её координата меняется по закону $x(t)=4-6t+1{,}5t^2$. Все значения даны в СИ. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) возрастающая прямая с нулём внутри интервала",
+              "1) проекция ускорения"
+            ],
+            [
+              "Б) парабола с минимумом на оси времени",
+              "2) кинетическая энергия"
+            ],
+            [
+              "",
+              "3) проекция равнодействующей"
+            ],
+            [
+              "",
+              "4) проекция импульса"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0040-a",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0040-a.svg",
+          "alt": "А. Наклонная возрастающая прямая проходит через ноль."
+        },
+        {
+          "id": "cons_0040-b",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0040-b.svg",
+          "alt": "Б. Выпуклая вверх парабола имеет минимум на нуле."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "2"
+        ]
+      },
+      "solution": "Из закона координаты $v_x=-6+3t$. А. Импульс $p_x=2(-6+3t)$ растёт линейно и равен нулю в 2 с (4).\nБ. $E_k=2(-6+3t)^2/2$ — парабола с нулевым минимумом в 2 с (2).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0040",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0041",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Импульс тела",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Координата подвижной платформы массой 3 кг подчиняется закону $x(t)=9-4t+t^2$ в единицах СИ. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) положительная горизонтальная прямая",
+              "1) кинетическая энергия"
+            ],
+            [
+              "Б) V-образная ломаная с минимумом на оси времени",
+              "2) проекция скорости"
+            ],
+            [
+              "",
+              "3) модуль импульса"
+            ],
+            [
+              "",
+              "4) модуль ускорения"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0041-a",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0041-a.svg",
+          "alt": "А. Горизонтальная прямая в положительной области."
+        },
+        {
+          "id": "cons_0041-b",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0041-b.svg",
+          "alt": "Б. Линейное убывание до нуля, затем линейное возрастание."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "3"
+        ]
+      },
+      "solution": "А. $v_x=-4+2t$, значит модуль ускорения постоянно равен 2 м/с² (4).\nБ. Модуль импульса $p=3|-4+2t|$ сначала линейно убывает, затем линейно возрастает. Энергия менялась бы квадратично (3).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0041",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0042",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии"
+      ],
+      "prompt": "С платформы высотой 4 м под острым углом вверх бросили капсулу. Она движется вправо, её начальная координата $x$ положительна. Ось $Oy$ направлена вверх. Потенциальную энергию отсчитывают от пола. Сопротивлением воздуха пренебрегите. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) дуга параболы с максимумом",
+              "1) проекция горизонтального импульса"
+            ],
+            [
+              "Б) возрастающая прямая с ненулевым началом",
+              "2) горизонтальная координата"
+            ],
+            [
+              "",
+              "3) проекция вертикального ускорения"
+            ],
+            [
+              "",
+              "4) потенциальная энергия"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0042-a",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0042-a.svg",
+          "alt": "А. Вогнутая вниз дуга. Конечное значение меньше начального."
+        },
+        {
+          "id": "cons_0042-b",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0042-b.svg",
+          "alt": "Б. Возрастающая прямая с положительным начальным значением."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "4",
+          "2"
+        ]
+      },
+      "solution": "А. Высота меняется как $y=h+v_{0y}t-gt^2/2$. Поэтому $U=mgy$ сначала растёт, затем падает по параболе (4).\nБ. Горизонтальное движение равномерно. $x=x_0+v_{0x}t$ при $x_0>0$ и $v_{0x}>0$ (2).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0042",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "cons_0043",
+      "version": "conservation-1",
+      "origin": "original",
+      "exam": "ЕГЭ",
+      "examNumber": 6,
+      "examYear": 2027,
+      "difficulty": "basic",
+      "mapping": {
+        "status": "confirmed",
+        "evidence": "Две позиции на изменение или соответствие, позиция №6. ФИПИ ЕГЭ-2027."
+      },
+      "section": "Механика",
+      "topics": [
+        "Законы сохранения",
+        "Потенциальная энергия",
+        "Закон сохранения механической энергии",
+        "Кинетическая энергия"
+      ],
+      "prompt": "Шайба начинает двигаться вверх вдоль прямого гладкого склона. Наблюдение продолжается до её возвращения к месту старта. Ось $Ox$ горизонтальна и направлена в сторону подъёма. Нулевой уровень потенциальной энергии выбран в точке старта. Сопоставьте графики с величинами. Запишите две цифры в порядке А, Б.",
+      "presentation": {
+        "table": {
+          "headings": [
+            "Графики",
+            "Физические величины"
+          ],
+          "rows": [
+            [
+              "А) постоянная положительная величина",
+              "1) кинетическая энергия"
+            ],
+            [
+              "Б) линейно убывающая величина со сменой знака",
+              "2) полная механическая энергия"
+            ],
+            [
+              "",
+              "3) горизонтальная проекция скорости"
+            ],
+            [
+              "",
+              "4) потенциальная энергия"
+            ]
+          ]
+        }
+      },
+      "assets": [
+        {
+          "id": "cons_0043-a",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0043-a.svg",
+          "alt": "А. Постоянная положительная величина."
+        },
+        {
+          "id": "cons_0043-b",
+          "role": "diagram",
+          "url": "/trainer-assets/conservation-ege-2027/cons_0043-b.svg",
+          "alt": "Б. Проекция линейно убывает и меняет знак."
+        }
+      ],
+      "answer": {
+        "type": "sequence",
+        "compact": true,
+        "expected": [
+          "2",
+          "3"
+        ]
+      },
+      "solution": "А. Трения нет, а нормальная реакция не совершает работы. Полная энергия равна положительной начальной кинетической энергии (2).\nБ. Ускорение вдоль склона постоянно направлено вниз. Его горизонтальная проекция отрицательна, поэтому $v_x$ убывает линейно и меняет знак в точке разворота (3).",
+      "source": {
+        "id": "conservation-ege-2027-original",
+        "title": "Авторский набор по законам сохранения",
+        "pdfPage": null,
+        "taskLabel": "cons_0043",
+        "answerPage": null
+      },
+      "rights": {
+        "status": "approved",
+        "note": "Новая формулировка, числовые данные и решение созданы для Physics Tutor. Иллюстрации набора созданы заново."
+      },
+      "review": {
+        "status": "verified",
+        "conditionComplete": true,
+        "answerCheckedAgainstSource": true,
+        "figuresChecked": true,
+        "mathChecked": true,
+        "issues": []
+      }
+    }
+  ]
+}

@@ -5,7 +5,8 @@ function reply(body: object, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (new URL(request.url).searchParams.has("kinematicsGraph")) return reply({ error: "Рисунок не найден." }, 404);
   return reply({ version: publishedTrainerVersion, questions: publishedTrainerCatalog });
 }
 

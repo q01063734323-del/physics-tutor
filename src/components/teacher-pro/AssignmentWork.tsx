@@ -5,6 +5,8 @@ import type { TrainerQuestion } from "@/lib/trainer-bank";
 import type { TrainerCheckResult } from "@/lib/trainer-public";
 import SourceScan from "@/components/SourceScan";
 import { MathText } from "@/components/MathText";
+import { statementPrefix } from "@/lib/theory/theory-model";
+import { TrainerExamContent } from "@/components/TrainerExamContent";
 import s from "./TeacherPro.module.css";
 import { request } from "./shared";
 
@@ -35,6 +37,8 @@ function saveDraft(key: string, answers?: Record<string, FormDataEntryValue>) {
 }
 
 export function TaskContent({ question }: { question: TrainerQuestion }) {
+  if (question.id.startsWith(statementPrefix)) return <div className={s.taskContent}><MathText text={question.prompt}/></div>;
+  if (question.presentation) return <TrainerExamContent question={question} />;
   return <div className={s.taskContent}><MathText text={question.prompt}/>{question.assets.map(asset=><section className={s.taskVisual} key={asset.id}><SourceScan src={asset.url} alt={asset.alt}/></section>)}</div>;
 }
 export function AssignmentWork({user,id}:{user:User;id:string}) {
@@ -71,8 +75,10 @@ export function AssignmentWork({user,id}:{user:User;id:string}) {
       }
       catch(error){setError((error as Error).message);}finally{setBusy(false);}
     }}>
-      {data.questions.map((q,i)=><fieldset key={q.id}><legend>Задача {i+1}</legend><TaskContent question={q}/>
-        {canSubmit?<label>{q.answer?.type==="manual"?"Развёрнутое решение":q.answer?.type==="numeric"&&q.answer.unit?"Ответ в "+q.answer.unit:"Ответ"}<textarea name={q.id} inputMode={q.answer?.type==="numeric"?"decimal":"text"} rows={q.answer?.type==="manual"?4:2} maxLength={1000} required defaultValue={draft[q.id]??result?.answers[i]?.text}/></label>:result&&<p>Ваш ответ · {result.answers[i]?.text} {result.answers[i]?.correct===true?"✓":result.answers[i]?.correct===false?"✗":""}</p>}
+      {data.questions.map((q,i)=><fieldset key={q.id}><legend>{q.id.startsWith(statementPrefix) ? "Утверждение" : "Задача"} {i+1}</legend><TaskContent question={q}/>
+        {canSubmit && q.id.startsWith(statementPrefix) ? <label>Ваш ответ<select name={q.id} required defaultValue={draft[q.id]??result?.answers[i]?.text??""}>
+          <option value="" disabled>Выберите ответ</option><option value="1">Верно</option><option value="0">Неверно</option>
+        </select></label>:canSubmit?<label>{q.answer?.type==="manual"?"Развёрнутое решение":q.answer?.type==="numeric"&&q.answer.unit?"Ответ в "+q.answer.unit:"Ответ"}<textarea name={q.id} inputMode={q.answer?.type==="numeric"?"decimal":q.presentation?"numeric":"text"} rows={q.answer?.type==="manual"?4:2} maxLength={1000} required defaultValue={draft[q.id]??result?.answers[i]?.text}/></label>:result&&<p>Ваш ответ · {q.id.startsWith(statementPrefix) ? result.answers[i]?.text === "1" ? "Верно" : "Неверно" : result.answers[i]?.text} {result.answers[i]?.correct===true?"✓":result.answers[i]?.correct===false?"✗":""}</p>}
         {data.solutions[i]&&<details><summary>Решение</summary><MathText text={data.solutions[i].solution??""}/>{data.solutions[i].assets.map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}</details>}
       </fieldset>)}
       {canSubmit&&<button className="primary" disabled={busy}>Отправить ответы</button>}

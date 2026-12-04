@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {MathText} from '../QuestionTrainer';
+import {MathText} from '../MathText';
+import {TrainerExamContent} from '../TrainerExamContent';
 import SourceScan from '../SourceScan';
 import {royaleRequest} from '@/lib/royale/client';
 import type {VerifiedAnswer} from '@/lib/royale/progress';
@@ -13,9 +14,11 @@ function RepeatQuestion({question}:{question:GameTask}){
  const [result,setResult]=useState<TrainerCheckResult>();
  const [busy,setBusy]=useState(false),[error,setError]=useState('');
  return <details className={s.repeatQuestion}>
-  <summary>{question.section} · № {question.source.taskLabel}</summary>
+  <summary>{question.section} · № {question.presentation ? question.examNumber : question.source.taskLabel}</summary>
+  {question.presentation ? <div className={s.examPreview}><TrainerExamContent question={question}/></div> : <>
   <p><MathText text={question.prompt}/></p>
   {question.assets.filter(asset=>asset.role==='scan'||asset.role==='diagram').map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}
+  </>}
   <form onSubmit={async event=>{
    event.preventDefault();if(!answer.trim()||busy)return;
    setBusy(true);setError('');
@@ -23,10 +26,10 @@ function RepeatQuestion({question}:{question:GameTask}){
    catch(problem){setError(problem instanceof Error?problem.message:'Проверка временно недоступна.');}
    finally{setBusy(false);}
   }}>
-   <label>{question.answer?.type==='numeric'&&question.answer.unit?`Ответ (${question.answer.unit})`:'Ответ'}<input value={answer} maxLength={128} inputMode={question.answer?.type==='numeric'?'decimal':'text'} onChange={event=>{setAnswer(event.target.value);setResult(undefined);}}/></label>
+   <label>{question.answer?.type==='numeric'&&question.answer.unit?`Ответ (${question.answer.unit})`:'Ответ'}<input value={answer} maxLength={128} inputMode={question.answer?.type==='numeric'?'decimal':question.presentation?'numeric':'text'} onChange={event=>{setAnswer(event.target.value);setResult(undefined);}}/></label>
    <button type="submit" disabled={busy||!answer.trim()}>{busy?'Проверяем…':'Проверить ещё раз'}</button>
   </form>
-  {result&&<div className={result.correct?s.correct:s.incorrect} role="status"><strong>{result.correct?'Верно!':'Пока неверно'}</strong><p>{result.feedback}</p><p>Ответ · {displayTrainerAnswer(result.answer)}</p>{result.solution&&<p><MathText text={result.solution}/></p>}{result.assets.map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}</div>}
+  {result&&<div className={result.correct?s.correct:s.incorrect} role="status"><strong>{result.correct?'Верно!':'Пока неверно'}</strong><p>{result.feedback}</p><p>Ответ · {displayTrainerAnswer(result.answer)}</p>{result.solution&&<p className={question.presentation?s.examSolution:undefined}><MathText text={result.solution}/></p>}{result.assets.map(asset=><SourceScan key={asset.id} src={asset.url} alt={asset.alt}/>)}</div>}
   {error&&<p role="alert">{error}</p>}
  </details>;
 }

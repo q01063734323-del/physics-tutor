@@ -55,7 +55,7 @@ export function Students({data,user,save,initial}:{data:Workspace;user:User;save
               </section>
               <section><h3>Пробные экзамены</h3>
                 {activeDetail.fullExams.length?<ul className={s.list}>{activeDetail.fullExams.slice(-5).reverse().map((row,i)=><li key={i}>{row.status==="reviewed"?`${row.testScore??"—"} баллов`:"На проверке"}</li>)}</ul>:<p className={s.quiet}>Пробники пока не добавлены.</p>}
-                <Link prefetch={false} className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link>
+                <Link prefetch={false} className={s.inlineLink} href={"/preparation?student="+encodeURIComponent(student.id)}>Цель и пробники ↗</Link> <Link prefetch={false} className={s.inlineLink} href={"/trainer/theory?student="+encodeURIComponent(student.id)}>Аналитика №18 ↗</Link>
                 <h3>Ближайшее занятие</h3><LessonList lessons={history.filter(x=>x.start>=now&&x.status==="planned").slice(0,1)} data={data}/>
               </section>
             </div>

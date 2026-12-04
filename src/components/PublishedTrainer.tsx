@@ -59,7 +59,7 @@ export default function PublishedTrainer() {
     return () => controller.abort();
   }, [reload]);
   return <main>
-    <nav className={styles.previewNav} aria-label="Навигация тренажёра"><Link href="/">← Физика с Егором</Link><Link href={account.startsWith("demo-")?`/preparation?demo=${account.slice(5)}`:"/preparation"}>Моя подготовка ↗</Link><span>Сборник 2026 · Прогресс на устройстве</span></nav>
+    <nav className={styles.previewNav} aria-label="Навигация тренажёра"><Link href="/">← Физика с Егором</Link><Link href={account.startsWith("demo-")?`/preparation?demo=${account.slice(5)}`:"/preparation"}>Моя подготовка ↗</Link><Link href="/trainer/theory">№18 · Тренажёр утверждений</Link></nav>
     {syncNotice && <p role="status">{syncNotice}</p>}
     {error ? <section className={styles.trainer}><div className={styles.empty} role="alert"><h1>Не удалось открыть задачи</h1><p>{error}</p><button type="button" onClick={() => { setError(""); setReload(value => value + 1); }}>Попробовать ещё раз</button></div></section>
       : questions && account ? <QuestionTrainer key={account} questions={questions} namespace={`published-ege-2026:${account}`} checkAnswer={checkAnswer} onAttempt={saveAttempt} />

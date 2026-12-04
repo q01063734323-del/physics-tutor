@@ -44,6 +44,12 @@ body { background:#060b18;color:#edf3ff;color-scheme:dark; }
 .pt-dashboard :is(.blitz-options button,.task-filters button,.refresh-results,.mark-task) { color:#b8cae4;background:#13243d;border-color:#344965; }
 .pt-dashboard :is(.modal,.modal-content) { background:#111e33;color:#e6efff;border-color:#344965; }
 .pt-dashboard .modal-backdrop { background:#020611b8; }
+.pt-dashboard .modal[data-structured-assignment="true"] {
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
 .landing .login-error { color:#ffc1ce;background:#4b2032; }
 .invite-page .login-card { background:#111e33;color:#e6efff;border-color:#344965; }
 .pt-dashboard :is(.theory-panel,.resources-panel,.official-resources,.resource-card,.theory-section,.materials-panel,.reference-panel,.notice-item,.profile-panel,.lab-panel) { background:#101d32;color:#e6efff;border:1px solid #293a57;border-radius:13px; }

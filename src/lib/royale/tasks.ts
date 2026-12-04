@@ -8,8 +8,8 @@ export function taskTier(question:TrainerQuestion,settings:Pick<RoyaleSettings,'
  if(question.answer?.type==='sequence'&&question.answer.expected.length>=3)return'hard';
  if(question.answer?.type!=='numeric'||question.prompt.length>700)return'medium';return'easy';
 }
-export function filterTasks(questions:TrainerQuestion[],settings:RoyaleSettings,{used=[],topics=[],section='all',tier='all'}:{used?:string[];topics?:string[];section?:string;tier?:Tier|'all'}={}){
- const unavailable=new Set([...used,...settings.disabled]);return questions.filter(q=>suitableTask(q)&&!unavailable.has(q.id)&&(section==='all'||q.section===section)&&(!topics.length||q.topics.some(t=>topics.includes(t)))&&(tier==='all'||taskTier(q,settings)===tier));
+export function filterTasks(questions:TrainerQuestion[],settings:RoyaleSettings,{used=[],topics=[],section='all',tier='all',examNumber=null}:{used?:string[];topics?:string[];section?:string;tier?:Tier|'all';examNumber?:number|null}={}){
+ const unavailable=new Set([...used,...settings.disabled]);return questions.filter(q=>suitableTask(q)&&!unavailable.has(q.id)&&(examNumber===null||q.examNumber===examNumber)&&(section==='all'||q.section===section)&&(!topics.length||q.topics.some(t=>topics.includes(t)))&&(tier==='all'||taskTier(q,settings)===tier));
 }
 export function normalizeUnitInput(question:TrainerQuestion,input:string){
  const unit=question.answer?.type==='numeric'?question.answer.unit?.trim():null;if(!unit)return input.trim();const normalized=input.trim();

@@ -21,7 +21,7 @@ export type TrainerAsset = {
 export type TrainerQuestion = {
   id: string;
   version: string;
-  origin: "legacy" | "pdf" | "original";
+  origin: "legacy" | "pdf" | "original" | "archive";
   exam: "ЕГЭ" | "ОГЭ";
   examNumber: number | null;
   examYear: number | null;
@@ -29,6 +29,11 @@ export type TrainerQuestion = {
   section: PhysicsSection;
   topics: string[];
   prompt: string;
+  difficulty?: "basic" | "advanced";
+  presentation?: {
+    options?: string[];
+    table?: { headings: string[]; rows: string[][] };
+  };
   searchText?: string;
   assets: TrainerAsset[];
   answer: TrainerAnswer | null;
@@ -83,8 +88,12 @@ export function adaptLegacyQuestion(question: BankQuestion): TrainerQuestion {
   };
 }
 
+export function isVerifiedTrainerQuestion(question: TrainerQuestion): boolean {
+  return question.review.status === "verified" && question.review.conditionComplete && question.review.figuresChecked && question.review.mathChecked && Boolean(question.answer) && question.review.answerCheckedAgainstSource;
+}
+
 export function canPublishQuestion(question: TrainerQuestion): boolean {
-  return question.rights.status === "approved" && question.review.status === "verified" && question.review.conditionComplete && question.review.figuresChecked && question.review.mathChecked && Boolean(question.answer) && question.review.answerCheckedAgainstSource;
+  return question.rights.status === "approved" && isVerifiedTrainerQuestion(question);
 }
 
 export function isStudentQuestion(question: TrainerQuestion): boolean {
