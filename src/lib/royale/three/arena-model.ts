@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import type {Tower} from '../engine';
+import {applyArenaMaterials, type ArenaArtStyle} from './arena-art';
 import {createWaterfallAlpha} from './waterfall-alpha';
 
 export type ArenaQuality='high'|'medium'|'low';
@@ -14,11 +15,13 @@ type LoadedArena={
  root:T.Group;
  mixer:T.AnimationMixer;
  towers:Map<string,{mesh:T.Object3D;y:number;scale:number}>;
- flowing:Map<T.Texture,{u:number;v:number}>;
+ flowing:Map<T.Texture,{u:number;v:number; offsetX:number; offsetY:number}>;
  resources:Set<T.BufferGeometry|T.Material|T.Texture>;
+ materials:Set<T.MeshStandardMaterial>;
 };
 
-export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,legacy=false) {
+export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,style:ArenaArtStyle) {
+ const v3=style==='v3';
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const pending=new Set<ArenaDetail>();
  let disposed=false,requested=initial,active:LoadedArena|undefined,activeDetail:ArenaDetail|undefined,lastTime=-1,shadowsDirty=true;
@@ -41,9 +44,9 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   if(disposed||activeDetail===next||pending.has(next))return;
   pending.add(next);
   try{
-   const url=legacy?'/royale/sky6/sky-arena-'+(next==='ultra'?'high':next)+'.glb':'/royale/observatory/arena-'+next+'.glb';
+   const url='/royale/'+(v3?'observatory':'observatory-v4')+'/arena-'+next+'.glb';
    const gltf=await loader.loadAsync(url);
-   const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),flowing:new Map()};
+   const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),materials:new Set(),flowing:new Map()};
    const roots=new Set<T.Object3D>();
    let alpha:T.Texture|undefined;
    gltf.scene.traverse(node=>{
@@ -57,12 +60,13 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
     const clouds=mats.some(m=>m.name.startsWith('Cloud'));
     const translucent=clouds||mats.some(m=>m.name.startsWith('Waterfall'));
     node.receiveShadow=!translucent;
-    const architecture=!legacy&&['East_gardens','West_gardens','Gate_of','River_bridges'].some(prefix=>node.name.startsWith(prefix));
+    const architecture=['East_gardens','West_gardens','Gate_of','River_bridges'].some(prefix=>node.name.startsWith(prefix));
     node.castShadow=(Boolean(p)||architecture)&&next!=='low'&&!translucent;
     if(translucent)node.renderOrder=clouds?2:3;
     for(const mat of mats){
      if(model.resources.has(mat))continue;
      model.resources.add(mat);
+     model.materials.add(mat);
      for(const value of Object.values(mat))if(value instanceof T.Texture)model.resources.add(value);
      const isFall=mat.name.startsWith('Waterfall');
      const isCanal=mat.name.startsWith('Canal');
@@ -76,7 +80,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
       mat.emissiveIntensity=.36;
       mat.side=T.DoubleSide;
      }
-     if(!legacy&&mat.name.startsWith('Banners'))mat.side=T.DoubleSide;
+     if(mat.name.startsWith('Banners'))mat.side=T.DoubleSide;
      if(mat.name.startsWith('Cloud')){
       mat.color.setHex(0x91a0ca);
       mat.emissiveIntensity*=.31;
@@ -91,7 +95,8 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
        map.wrapS=map.wrapT=T.RepeatWrapping;
        map.needsUpdate=true;
        mat[field]=map;model.resources.add(map);
-       model.flowing.set(map,isFall?{u:field==='normalMap'?-.013:.010,v:field==='normalMap'?-.241:-.165}:{u:.076,v:-.032});
+       const velocity=isFall?{u:field==='normalMap'?-.013:.010,v:field==='normalMap'?-.241:-.165}:{u:.076,v:-.032};
+       model.flowing.set(map,{...velocity,offsetX:map.offset.x,offsetY:map.offset.y});
       }
      }
     }
@@ -102,6 +107,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
    if(requested===next){
     if(active)release(active);
     active=model;activeDetail=next;
+    if(style!=='v3')applyArenaMaterials(model.materials,style);
     scene.add(model.root);
     lastTime=-1;shadowsDirty=true;
     report(true);
@@ -113,6 +119,10 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
  return {
   setQuality(next:ArenaDetail){if(next!==requested||!active&&!notified)void loadQuality(next);},
   active(){return Boolean(active);},
+  setArtStyle(next:Exclude<ArenaArtStyle,'v3'>){
+   style=next;
+   if(active)applyArenaMaterials(active.materials,next);
+  },
   consumeShadowChange(){const dirty=shadowsDirty;shadowsDirty=false;return dirty;},
   setTower(t:Tower, recoil=0, hit=0, collapse=0){
    const team=t.side==='player'?'Blue':'Red';
@@ -128,10 +138,10 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   update(seconds:number,reduced:boolean){
    if(!active)return;
    const hz=requested==='low'?10:requested==='medium'?18:30;
-   const time=reduced||!legacy&&requested==='low'?0:Math.floor(seconds*hz)/hz;
+   const time=reduced||requested==='low'?0:Math.floor(seconds*hz)/hz;
    if(time===lastTime)return;
    lastTime=time;active.mixer.setTime(time);
-   for(const [texture,{u,v}] of active.flowing)texture.offset.set((u*time)%1,(v*time)%1);
+   for(const [texture,{u,v,offsetX,offsetY}] of active.flowing)texture.offset.set(offsetX+(u*time)%1,offsetY+(v*time)%1);
   },
  dispose(){disposed=true;if(active)release(active);active=undefined;},
  };

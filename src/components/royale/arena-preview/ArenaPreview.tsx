@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cardIds, cards, isSpell, type Side } from '@/lib/royale/config';
 import { createBattle, type Unit } from '@/lib/royale/engine';
 import type { BattleView } from '@/lib/royale/presentation';
+import { arenaLooks, defaultArenaArt, type ArenaArtStyle } from '@/lib/royale/three/arena-art';
 import { FrameMeter } from '@/lib/royale/quality';
 import css from './ArenaPreview.module.css';
 
@@ -22,40 +23,49 @@ const views = {
   gate: { label: 'Ворота и флаги', focus: [2, 1.2, -17.5, 6.8] },
 } as const;
 type Shot = keyof typeof views;
-const tiers = [['old', 'Прежняя'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] as const;
+const tiers = [ ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] as const;
 type Tier = typeof tiers[number][0];
 const stressCards = cardIds.filter(card => !isSpell(card));
 
 export function ArenaPreview() {
   const [tier, setTier] = useState<Tier>('medium');
+  const [style, setStyle] = useState<ArenaArtStyle>(defaultArenaArt);
   const [shot, setShot] = useState<Shot>('field');
   const [stress, setStress] = useState(false);
   const [playing, setPlaying] = useState(true);
   return <main className={css.page}>
-    <header className={css.header}><div><h1>Арена «Обсерватория»</h1><p>Physics Royale</p></div><a href="/royale">В игру</a></header>
+    <header className={css.header}><div><h1>Арена «Обсерватория»</h1><p>Сравнение оформления в игровой камере</p></div><a href="/royale">В игру</a></header>
+    <div className={css.styles} role="group" aria-label="Художественный стиль">
+      {arenaLooks.map(([id,label]) => <button key={id} type="button" aria-pressed={style===id} onClick={() => setStyle(id)}>{label}</button>)}
+    </div>
     <div className={css.controls} aria-label="Настройки сравнения">
-      <div className={css.tiers}>{tiers.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}</div>
+      <div className={css.tiers} role="group" aria-label="Качество графики">{tiers.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}</div>
       <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
       <label className={css.option}><input type="checkbox" checked={playing} onChange={event => setPlaying(event.target.checked)} />Анимация</label>
       <label className={css.option}><input type="checkbox" checked={stress} onChange={event => setStress(event.target.checked)} />56 бойцов</label>
     </div>
-    <Stage key={tier+shot+stress} tier={tier} shot={shot} stress={stress} playing={playing} />
+    <Stage key={tier+shot+stress+(style==='v3'?'v3':'v4')} tier={tier} style={style} shot={shot} stress={stress} playing={playing} />
   </main>;
 }
 
-function Stage({tier, shot, stress, playing}: {tier:Tier; shot:Shot; stress:boolean; playing:boolean}) {
+function Stage({tier, style, shot, stress, playing}: {tier:Tier; style:ArenaArtStyle; shot:Shot; stress:boolean; playing:boolean}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const animate = useRef(playing);
+  const art = useRef(style);
+  const viewRef = useRef<BattleView|null>(null);
   const [report, setReport] = useState('Загрузка 3D-сцены…');
   const [settled, setSettled] = useState(false);
   useEffect(() => { animate.current = playing; }, [playing]);
+  useEffect(() => {
+    art.current=style;
+    if(style!=='v3')viewRef.current?.setArenaArtStyle?.(style);
+  },[style]);
   useEffect(() => {
     const target = canvas.current, overlay = labels.current;
     if (!target || !overlay) return;
     let cancelled = false, drawId = 0, view:BattleView|undefined, observer:ResizeObserver|undefined;
     let loaded = false, error = '';
-    const begin = performance.now();
     const meter = new FrameMeter();
     const battle = createBattle(17);
     const previous = new Map<number, {x:number; y:number; travelled:number}>();
@@ -69,7 +79,7 @@ function Stage({tier, shot, stress, playing}: {tier:Tier; shot:Shot; stress:bool
           lastAttack:-100, slowUntil:0, bornAt:-40, chargeReady:false, travelled:0};
       });
     }
-    const quality = tier === 'old' ? 'medium' : tier === 'ultra' ? 'high' : tier;
+    const quality = tier === 'ultra' ? 'high' : tier;
     const framing = views[shot];
     void import('@/lib/royale/three/renderer').then(({create3DView}) => {
       if (cancelled) return;
@@ -78,10 +88,11 @@ function Stage({tier, shot, stress, playing}: {tier:Tier; shot:Shot; stress:bool
           loaded=true;
           setSettled(true);
         }
-      },quality,stress?stressCards:[],undefined,{legacy:tier==='old',initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
+      },quality,stress?stressCards:[],undefined,{art:art.current,initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
         if(quality==='low'&&ok){loaded=true;setSettled(true);}
         if(!ok)setReport('Не удалось загрузить модель арены.');
       }});
+      viewRef.current=view;
       const resize = () => {
         const {width,height} = target.getBoundingClientRect();
         view?.resize(width,height,Math.min(2,devicePixelRatio));
@@ -120,9 +131,9 @@ function Stage({tier, shot, stress, playing}: {tier:Tier; shot:Shot; stress:bool
       };
       drawId=requestAnimationFrame(draw);
     }).catch(()=>{if(!cancelled)setReport('Не удалось запустить 3D. Проверьте поддержку WebGL 2.');});
-    return()=>{cancelled=true;cancelAnimationFrame(drawId);observer?.disconnect();view?.dispose();};
+    return()=>{cancelled=true;cancelAnimationFrame(drawId);observer?.disconnect();viewRef.current=null;view?.dispose();};
   },[tier,shot,stress]);
-  return <section className={css.stage} data-ready={settled} aria-label="Предпросмотр игровой арены">
+  return <section className={css.stage} data-ready={settled} data-art={style} aria-label="Предпросмотр игровой арены">
     <div className={css.scene}><canvas ref={canvas} aria-label="3D-арена" /><canvas ref={labels} aria-hidden="true" /></div>
     <output className={css.stats} data-metrics>{report}</output>
   </section>;

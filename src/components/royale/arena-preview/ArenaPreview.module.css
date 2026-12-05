@@ -15,3 +15,7 @@
 .scene canvas[aria-hidden]{pointer-events:none}
 .stats{color:#c3d1db;font-size:.82rem;display:block;margin:10px 0 0;font-variant-numeric:tabular-nums}
 @media (max-width:600px){.scene{height:min(138vw,70dvh);min-height:0;border-radius:10px}.header p{display:none}.controls{gap:7px}.controls button,.controls select{min-height:42px;padding-inline:8px}.controls label{font-size:.79rem}.stats{font-size:.75rem}}
+.styles{max-width:1160px;margin:0 auto 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.styles button{min-height:44px;background:#1a293b;color:#f2eadc;border:1px solid #405267;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:clamp(.77rem,1.35vw,.96rem)}
+.styles button[aria-pressed=true]{border-color:#e4bb72;color:#ffe7b0;background:#493a2b}
+@media (max-width:730px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
