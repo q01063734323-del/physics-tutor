@@ -9,6 +9,10 @@ import css from './ArenaPreview.module.css';
 
 const views = {
   field: { label: 'Вся арена' },
+  composition: { label: 'Панорама обсерватории', focus: [0, -1.65, -1.35, 41, 13] },
+  foundation: { label: 'Основание острова', focus: [3.0, -2.40, 18.75, 12.5, 6] },
+  horizon: { label: 'Острова на горизонте', focus: [19.3, -7.65, -15.0, 14.5, 7] },
+  paving: { label: 'Газон и плитка', focus: [-5.7, .20, 6.4, 5.2] },
   redKeep: { label: 'Красная центральная', focus: [0, 2.2, -14.9, 6.7] },
   redLeft: { label: 'Красная левая', focus: [-5, 1.55, -11.7, 4.9] },
   redRight: { label: 'Красная правая', focus: [5, 1.55, -11.7, 4.9] },
@@ -30,12 +34,15 @@ const views = {
 } as const;
 type Shot = keyof typeof views;
 const v5Shots=new Set<Shot>(['telescope','mill','sphere','fountain','workshop','market','optics']);
-const versions=[['v3','V3 · Observatory Cinematic'],['v4','V4 · Fantasy Premium'],['v5','V5 · Living Observatory']] as const;
+const v6Shots=new Set<Shot>(['composition','foundation','horizon','paving']);
+const versions=[['v3','V3 · Observatory Cinematic'],['v4','V4 · Fantasy Premium'],['v5','V5 · Living Observatory'],['v6','V6 · Ultimate Polish']] as const;
 type Version=typeof versions[number][0];
+const living=(version:Version)=>version==='v5'||version==='v6';
+const ultimateLayers=[['horizon','Дальнее окружение'],['ornaments','Новые орнаменты'],['foundation','Основание острова'],['waterDetail','Дополнительные водяные эффекты']] as const;
 const layerControls=[
   ['decor','Декорации'],['motion','Анимация'],['particles','Частицы'],['reactions','Реакции'],['waterfalls','Водопады'],
 ] as const;
-const initialLayers:ObservatoryOptions={decor:true,motion:true,particles:true,reactions:true,waterfalls:true};
+const initialLayers:ObservatoryOptions={decor:true,motion:true,particles:true,reactions:true,waterfalls:true,horizon:true,ornaments:true,foundation:true,waterDetail:true};
 type Demo = {feedback?:ObservatoryFeedback; minute:boolean; won:boolean};
 const tiers = [ ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] as const;
 type Tier = typeof tiers[number][0];
@@ -43,7 +50,7 @@ const stressCards = cardIds.filter(card => !isSpell(card));
 
 export function ArenaPreview() {
   const [tier, setTier] = useState<Tier>('medium');
-  const [version, setVersion] = useState<Version>('v5');
+  const [version, setVersion] = useState<Version>('v6');
   const [shot, setShot] = useState<Shot>('field');
   const [stress, setStress] = useState(false);
   const [layers,setLayers]=useState(initialLayers);
@@ -53,18 +60,18 @@ export function ArenaPreview() {
     <div className={css.styles} role="group" aria-label="Версия арены">
       {versions.map(([id,label]) => <button key={id} type="button" aria-pressed={version===id} onClick={()=>{
         setVersion(id);
-        if(id!=='v5'&&v5Shots.has(shot))setShot('field');
+        if((!living(id)&&v5Shots.has(shot))||(id!=='v6'&&v6Shots.has(shot)))setShot('field');
         setDemo({minute:false,won:false});
       }}>{label}</button>)}
     </div>
     <div className={css.controls} aria-label="Настройки сравнения">
       <div className={css.tiers} role="group" aria-label="Качество графики">{tiers.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}</div>
-      <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).filter(([id])=>version==='v5'||!v5Shots.has(id as Shot)).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
+      <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).filter(([id])=>(living(version)||!v5Shots.has(id as Shot))&&(version==='v6'||!v6Shots.has(id as Shot))).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
       <label className={css.option}><input type="checkbox" checked={stress} onChange={event => setStress(event.target.checked)} />56 бойцов</label>
     </div>
     <div className={css.controls} aria-label="Окружение">
-      {layerControls.filter(([id])=>version==='v5'||id==='motion').map(([id,label])=><label key={id} className={css.option}><input type="checkbox" checked={layers[id]} onChange={event=>setLayers({...layers,[id]:event.target.checked})}/>{label}</label>)}
-      {version==='v5'&&layers.reactions&&<>
+      {[...layerControls.filter(([id])=>living(version)||id==='motion'),...(version==='v6'?ultimateLayers:[])].map(([id,label])=><label key={id} className={css.option}><input type="checkbox" checked={layers[id]??true} onChange={event=>setLayers({...layers,[id]:event.target.checked})}/>{label}</label>)}
+      {living(version)&&layers.reactions&&<>
         <button type="button" onClick={()=>setDemo(previous=>({...previous,feedback:{energy:4}}))}>Верный ответ + энергия</button>
         <button type="button" aria-pressed={demo.minute} onClick={()=>setDemo(previous=>({...previous,minute:!previous.minute,won:false}))}>Последняя минута</button>
         <button type="button" aria-pressed={demo.won} onClick={()=>setDemo(previous=>({...previous,won:!previous.won}))}>Победа</button>
@@ -108,7 +115,7 @@ function Stage({tier,version,shot,stress,layers,demo}: {tier:Tier;version:Versio
           loaded=true;
           setSettled(true);
         }
-      },quality,stress?stressCards:[],undefined,{art:version==='v3'?'v3':'fantasy',living:version==='v5',initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
+      },quality,stress?stressCards:[],undefined,{art:version==='v3'?'v3':'fantasy',living:living(version),ultimate:version==='v6',initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
         if(quality==='low'&&ok){loaded=true;setSettled(true);}
         if(!ok)setReport('Не удалось загрузить модель арены.');
       }});

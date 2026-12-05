@@ -67,6 +67,8 @@ function release(root:T.Object3D) {
 
 export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) {
   const motions:Motion[]=[];
+  const islands:{node:T.Object3D;x:number;y:number;z:number}[]=[];
+  let islandFit=0;
   const waterfalls:T.Mesh[]=[];
   const animatedPaint=new Set<T.MeshStandardMaterial>();
   const time={value:0};
@@ -94,6 +96,7 @@ export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) 
     const spill=flowingWater(time,true), pool=flowingWater(time,false);
     let usedSpill=false,usedPool=false;
     active.traverse(node=>{
+      if(/^V5_Island_[1-4]$/.test(node.name))islands.push({node,x:node.position.x,y:node.position.y,z:node.position.z});
       const {spinAxis,speed,bob}=node.userData;
       if(typeof speed==='number'){
         const axis=typeof spinAxis==='string'&&Object.hasOwn(spinAxes,spinAxis)?spinAxes[spinAxis as Axis]:undefined;
@@ -122,6 +125,17 @@ export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) 
   }).catch(()=>{if(!disposed)done(false);});
 
   return {
+    fit(halfWidth:number){
+      const blend=1-T.MathUtils.smoothstep(halfWidth,11.4,16.3);
+      if(!active||islandFit===blend)return;
+      islandFit=blend;
+      for(const {node,x,y,z} of islands){
+        node.position.x=T.MathUtils.lerp(x,Math.sign(x)*10.92,blend);
+        node.position.y=y-.68*blend;
+        node.position.z=T.MathUtils.lerp(z,Math.sign(z)*(z<0?19.9:17.2),blend);
+        node.scale.setScalar(1-.24*blend);
+      }
+    },
     update({seconds,quality,reduced,quiet,feedback,minute,won,options=defaults}:Sample){
       const show=Boolean(active&&options.decor);
       if(active)active.visible=show;
@@ -176,6 +190,12 @@ export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) 
               point.position.set(14.19+Math.cos(a+motionTime*.25)*r,-.15+1.23*y,10.65+Math.sin(a+motionTime*.25)*r);
               point.scale.setScalar(Math.sin(Math.PI*y)*.84);
               color.setHex(i%3===0?0xffe6a1:0x9ff9e7);
+            }
+            const island=islands.find(({node})=>node.name===(haze?'V5_Island_2':'V5_Island_4'));
+            if(island){
+              point.position.x=island.node.position.x+(point.position.x-island.x)*island.node.scale.x;
+              point.position.y=island.node.position.y+(point.position.y-island.y)*island.node.scale.y;
+              point.position.z=island.node.position.z+(point.position.z-island.z)*island.node.scale.z;
             }
           }else if(i<dust+spray){
             const r=.18+(1-flash)*1.45+(i%4)*.06;

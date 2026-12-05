@@ -38,7 +38,9 @@
     ".next/royale-arena-v4/types/**/*.ts",
     ".next/royale-arena-v4/dev/types/**/*.ts",
     ".next/royale-arena-v5/types/**/*.ts",
-    ".next/royale-arena-v5/dev/types/**/*.ts"
+    ".next/royale-arena-v5/dev/types/**/*.ts",
+    ".next/royale-arena-v6/types/**/*.ts",
+    ".next/royale-arena-v6/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

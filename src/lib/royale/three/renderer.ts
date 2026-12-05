@@ -17,6 +17,7 @@ import {ModelWorkshop,type ModelRig} from './models';
 
 import {artDirection,defaultArenaArt,type ArenaArtStyle} from './arena-art';
 import {createLivingObservatory} from './living-observatory';
+import {createUltimateObservatory} from './ultimate-observatory';
 import {createHealthOverlay} from './health-overlay';
 type Figure={rig:ModelRig;art?:NonNullable<ReturnType<ReturnType<typeof createFigureLibrary>['create']>>;height:number;heading:number;gait:number;stride:number;charged:boolean;wasChargeReady:boolean;attackTick:number;unit:Unit;deadAt:number|null;knightTier?:ArenaQuality};
 type Turret={rig:ModelRig;rubble:T.Group};
@@ -24,7 +25,7 @@ const strideLength: Partial<Record<CardId, number>> = {
  giant:42, sentinel:36, rider:58, guardians:29, skeletons:19, archers:25, hunters:26,
 };
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
-type ArenaViewOptions={art?:ArenaArtStyle;living?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number]};
+type ArenaViewOptions={art?:ArenaArtStyle;living?:boolean;ultimate?:boolean;frameIsland?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number,elevation?:number]};
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
 export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif',arenaOptions:ArenaViewOptions={}):BattleView{
  let renderer:T.WebGLRenderer;
@@ -32,7 +33,9 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  const startLow=initialQuality==='low';
  const scene=new T.Scene();
  const initialArt=arenaOptions.art??defaultArenaArt;
- const livingEnabled=arenaOptions.living??arenaOptions.art===undefined;
+ const ultimateEnabled=arenaOptions.ultimate??arenaOptions.art===undefined;
+ const frameIsland=arenaOptions.frameIsland??arenaOptions.art===undefined;
+ const livingEnabled=arenaOptions.living??(ultimateEnabled||arenaOptions.art===undefined);
  scene.fog=new T.Fog(0x879fbe,41,101);
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.025;
  renderer.shadowMap.type=T.PCFShadowMap;
@@ -57,23 +60,27 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  const geo=<G extends T.BufferGeometry>(g:G)=>{geometry.push(g);return g;};
  const material=(color:number,transparent=false)=>{const m=new T.MeshBasicMaterial({color,transparent,opacity:transparent?.28:1,depthWrite:!transparent});materials.push(m);return m;};
  const shadowGeo=geo(new T.CircleGeometry(.46,14)),shadowMaterial=material(0x182938,true),rubbleGeo=geo(new T.BoxGeometry(.3,.25,.28)),rubbleMat=new T.MeshStandardMaterial({color:0xaaa78a,roughness:1});materials.push(rubbleMat);
- let subscribed=0,totalAssets=0,failedAssets=0,arenaDone=false,arenaFailed=false,livingDone=!livingEnabled,cometDone=false,cometFailed=false,loading=false;
+ let subscribed=0,totalAssets=0,failedAssets=0,arenaDone=false,arenaFailed=false,livingDone=!livingEnabled,ultimateDone=!ultimateEnabled,cometDone=false,cometFailed=false,loading=false;
  let comet:Awaited<ReturnType<typeof import('./approved-comet.mjs')['createCometFlame']>>|undefined;
  const comets=new Map<number,number>();
  let arenaNotified=false;
  const publishProgress=()=>{
-  if(!arenaNotified&&arenaDone&&livingDone){arenaNotified=true;arenaOptions.onArenaLoaded?.(!arenaFailed);}
+  if(!arenaNotified&&arenaDone&&livingDone&&ultimateDone){arenaNotified=true;arenaOptions.onArenaLoaded?.(!arenaFailed);}
   if(!loading)return;
-  const environmentReady=arenaDone&&livingDone;
+  const environmentReady=arenaDone&&livingDone&&ultimateDone;
   onProgress?.(subscribed+Number(environmentReady)+Number(cometDone),totalAssets+2);
   if(environmentReady&&cometDone&&subscribed===totalAssets&&(failedAssets||arenaFailed||cometFailed))onFailure('Часть 3D-ресурсов не загрузилась. Для них используются облегчённые модели.');
  };
  const library=createFigureLibrary((ready,total,failed)=>{subscribed=ready;totalAssets=total;failedAssets=failed;publishProgress();},initialQuality);
  const effects=expansionEffects(scene);
- const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;publishProgress();},arenaOptions.initialUltra?'ultra':initialQuality,initialArt);
+ const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;publishProgress();},arenaOptions.initialUltra?'ultra':initialQuality,initialArt,ultimateEnabled);
  const living=livingEnabled?createLivingObservatory(scene,ok=>{
   livingDone=true;publishProgress();
   if(!ok)onFailure('Не удалось загрузить декорации Обсерватории.');
+ }):undefined;
+ const ultimate=ultimateEnabled?createUltimateObservatory(scene,camera,sky,ok=>{
+  ultimateDone=true;publishProgress();
+  if(!ok)onFailure('Не удалось загрузить часть окружения Ultimate Polish.');
  }):undefined;
  function preload(){
   if(loading)return;
@@ -143,10 +150,10 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  let lastHand:Battle['hand']=[];
  let lastBotHand:Battle['botHand']=[];
  return{
- resize(w,h,pixelRatio,safeTop){width=Math.max(1,w);height=Math.max(1,h);dpr=pixelRatio;renderer.setPixelRatio(Math.min(dpr,lastQuality==='low'?1:lastQuality==='medium'?1.5:lastQuality==='high'?1.75:2));renderer.setSize(width,height,false);bloom?.resize(width,height,dpr);fitBattleCamera(camera,width/height);
+ resize(w,h,pixelRatio,safeTop){width=Math.max(1,w);height=Math.max(1,h);dpr=pixelRatio;renderer.setPixelRatio(Math.min(dpr,lastQuality==='low'?1:lastQuality==='medium'?1.5:lastQuality==='high'?1.75:2));renderer.setSize(width,height,false);bloom?.resize(width,height,dpr);fitBattleCamera(camera,width/height,frameIsland);
   if(arenaOptions.focus){
-   const [x,y,z,span]=arenaOptions.focus;
-   camera.position.set(x+4,y+11,z+15);camera.lookAt(x,y,z);
+   const [x,y,z,span,elevation=11]=arenaOptions.focus;
+   camera.position.set(x+4,y+elevation,z+15);camera.lookAt(x,y,z);
    camera.top=span/2;camera.bottom=-span/2;camera.left=-span*width/height/2;camera.right=-camera.left;
    camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   }
@@ -156,6 +163,10 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   living?.update({seconds,quality:resolved,reduced:f.reducedMotion,quiet:!f.observatory&&Boolean(f.quietEffects),feedback:f.observatoryFeedback,
    minute:f.observatoryMinute??state.tick>=((balance.matchSeconds-60)*1000/balance.tickMs),won:f.observatoryWon??state.result==='win',options:f.observatory});
   if(living)sky.setOldTerraces(!living.visible());
+  if(ultimate){
+   if(!arenaOptions.focus)living?.fit(camera.right);
+   ultimate.update(seconds,resolved,f.ultraEffects??false,f.reducedMotion||Boolean(f.quietEffects),f.observatory);
+  }
   world.root.visible=!sky.active();crystalRoot.visible=!sky.active()&&resolved!=='low';if(world.root.visible)world.animate(time,f.reducedMotion);mixers.forEach(m=>m.setTime(f.reducedMotion?0:seconds));
   if(resolved!=='low'&&subscribed===totalAssets&&
    (state.hand.some((card,i)=>card!==lastHand[i])||state.botHand.some((card,i)=>card!==lastBotHand[i]))){
@@ -299,6 +310,6 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   if(resolved==='high'&&sky.active()&&bloom)bloom.render();else renderer.render(scene,camera);
  },
  diagnostics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};},
- dispose(){if(disposed)return;disposed=true;healthOverlay.dispose();stopWatchingContext();clearGhost();mixers.forEach(m=>{m.stopAllAction();m.uncacheRoot(m.getRoot());});importedGeos.forEach(g=>g.dispose());importedMats.forEach(m=>m.dispose());lod.dispose();workshop.dispose();world.dispose();sky.dispose();living?.dispose();effects.dispose();comet?.dispose();comets.clear();library.dispose();geometry.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.clear();figures.clear();free.clear();turrets.clear();projectiles.clear();projectilePool.length=0;motes.dispose();particles.dispose();sun.shadow.dispose();bloom?.dispose();renderer.renderLists.dispose();renderer.dispose();renderer.forceContextLoss();}
+ dispose(){if(disposed)return;disposed=true;healthOverlay.dispose();stopWatchingContext();clearGhost();mixers.forEach(m=>{m.stopAllAction();m.uncacheRoot(m.getRoot());});importedGeos.forEach(g=>g.dispose());importedMats.forEach(m=>m.dispose());lod.dispose();workshop.dispose();world.dispose();ultimate?.dispose();sky.dispose();living?.dispose();effects.dispose();comet?.dispose();comets.clear();library.dispose();geometry.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.clear();figures.clear();free.clear();turrets.clear();projectiles.clear();projectilePool.length=0;motes.dispose();particles.dispose();sun.shadow.dispose();bloom?.dispose();renderer.renderLists.dispose();renderer.dispose();renderer.forceContextLoss();}
  };
 }
