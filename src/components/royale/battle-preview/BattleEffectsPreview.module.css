@@ -1,0 +1,18 @@
+.lab{background:#0d1627;color:#f5e6ca;min-height:100svh;margin:0;padding:clamp(12px,3vw,34px);font:500 15px/1.5 var(--font-display),system-ui}
+.lab header{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1450px;margin:0 auto 15px}
+.lab h1{font-size:clamp(1.3rem,3vw,2.1rem);line-height:1.08;margin:0}
+.lab a{color:#ffdc95;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);max-width:1450px;gap:14px;margin:auto}
+.stage{position:relative;min-width:0;height:clamp(400px,78svh,840px);overflow:hidden;background:#142039 url('/royale/royale-battle-sky.webp') center/cover;border-radius:12px;border:1px solid #53627a}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.caption{position:absolute;margin:0;top:10px;left:10px;padding:7px 12px;border:1px solid #86714f;border-radius:7px;background:#111b2ee8;color:#ffe1a3}
+.controls{min-width:0;display:grid;align-content:start;gap:14px;background:#152039;border:1px solid #3e4d67;border-radius:12px;padding:14px}
+.controls label{display:grid;gap:5px}
+.controls button,.controls select{min-width:0;max-width:100%;min-height:42px;font:inherit;color:#f5e6ca;background:#1f3050;border:1px solid #63728d;border-radius:7px;padding:6px 9px}
+.controls button:not(:disabled){cursor:pointer}
+.controls button[aria-pressed=true]{border-color:#e4b46d;color:#ffe4ad;background:#483926}
+.controls fieldset{margin:0;border:0;padding:0;display:flex;gap:7px}
+.controls fieldset button{min-width:46px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.controls .primary{background:#ebc484;color:#1c2335;font-weight:800;border-color:#ffe0a6}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.stage{height:55svh;min-height:310px}.controls{gap:9px;padding:10px}}

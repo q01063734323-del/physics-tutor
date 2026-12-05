@@ -138,11 +138,11 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
   }).catch(fail);
   return()=>{cancelled=true;observer?.disconnect();if(viewRef.current===created)viewRef.current=null;created?.dispose();};
  },[audio,viewRevision,match.arena,hud.result]);
- useEffect(()=>{const battle=battleRef.current!;alive.current=true;window.scrollTo({top:0,left:0});const previous=new Map<number,{x:number;y:number}>();let frame=0,last=performance.now(),accumulator=0,lastHud=0,lastEffect=0,lastDraw=0,lastMeasure=0,renderCost=0,draws=0,endedAt=0;const meter=new FrameMeter();let qualityMode=preferencesRef.current.quality,qualityLow=qualityMode==='low',slowWindows=0;let audible=true;const emit=battleCues(battle,cue=>{if(audible)audio.battle(cue);},()=>{if(audible)audio.play('countdown');});audio.play('start');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ useEffect(()=>{const battle=battleRef.current!;alive.current=true;window.scrollTo({top:0,left:0});const previous=new Map<number,{x:number;y:number;travelled:number}>();let frame=0,last=performance.now(),accumulator=0,lastHud=0,lastEffect=0,lastDraw=0,lastMeasure=0,renderCost=0,draws=0,endedAt=0;const meter=new FrameMeter();let qualityMode=preferencesRef.current.quality,qualityLow=qualityMode==='low',slowWindows=0;let audible=true;const emit=battleCues(battle,cue=>{if(audible)audio.battle(cue);},()=>{if(audible)audio.play('countdown');});audio.play('start');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loop=(now:number)=>{if(qualityMode!==preferencesRef.current.quality){qualityMode=preferencesRef.current.quality;slowWindows=0;meter.reset();}const resolvedQuality=qualityMode==='auto'?autoQuality.current:arenaQuality(qualityMode);qualityLow=resolvedQuality==='low';const delta=paused.current?0:Math.max(0,now-last);last=now;let slowed=0;if(focusActive.current&&focusRemaining.current>0&&questionFocus.current<balance.focusPerQuestionSeconds&&!battle.result){slowed=Math.min(delta,focusRemaining.current*1000,(balance.focusPerQuestionSeconds-questionFocus.current)*1000);focusRemaining.current-=slowed/1000;questionFocus.current+=slowed/1000;}accumulator+=slowed*match.focusScale+(delta-slowed);let steps=0;
    audible=accumulator<300;
    if(!paused.current&&!battle.result)emit(battle);
-   while(accumulator>=balance.tickMs&&steps++<32&&!battle.result){previous.clear();for(const unit of battle.units)previous.set(unit.id,{x:unit.x,y:unit.y});stepBattle(battle);emit(battle);accumulator-=balance.tickMs;}
+   while(accumulator>=balance.tickMs&&steps++<32&&!battle.result){previous.clear();for(const unit of battle.units)previous.set(unit.id,{x:unit.x,y:unit.y,travelled:unit.travelled});stepBattle(battle);emit(battle);accumulator-=balance.tickMs;}
    if(battle.result&&!endedAt)endedAt=now;
    const finishTicks=endedAt?(now-endedAt)/balance.tickMs:0;
    const finishing=endedAt>0&&!reduced&&!preferencesRef.current.reducedEffects&&!forfeit.current&&
@@ -153,7 +153,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    if(now-lastHud>100){setHud({tick:battle.tick,energy:battle.energy,hand:[...battle.hand],result:finishing?null:battle.result,slow:slowed>0&&match.focusScale<1,focus:Math.max(0,focusRemaining.current),questionFocus:questionFocus.current,catchingUp:!battle.result&&accumulator>300,forfeit:forfeit.current,scorePlayer:battle.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:battle.towers.filter(t=>t.side==='player'&&t.hp<=0).length});lastHud=now;}
    if(!endedAt||now-endedAt<1000)frame=requestAnimationFrame(loop);
   };frame=requestAnimationFrame(loop);const save=setInterval(()=>persist.current(),2000),onHide=()=>persist.current();window.addEventListener('pagehide',onHide);
-  return()=>{alive.current=false;cancelAnimationFrame(frame);clearInterval(save);window.removeEventListener('pagehide',onHide);};
+  return()=>{alive.current=false;audio.stopBattle();cancelAnimationFrame(frame);clearInterval(save);window.removeEventListener('pagehide',onHide);};
  },[audio,match.focusScale]);
  const finalize=useCallback(async()=>{const battle=battleRef.current!;if(saving||finishResult)return;setSaving(true);setFinishError('');focusActive.current=false;
   const recap=learningRecap(answers.current,battle.energy,battle.played);

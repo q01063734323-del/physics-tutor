@@ -12,12 +12,15 @@ import {watchContextLoss} from './context';
 import {LowDetailCache} from './lod';
 import {createFigureLibrary} from './library';
 import {loadSkyArena,type ArenaQuality} from './arena-model';
-import {expansionEffects} from './expansion-effects';
+import {expansionEffects,impactAccent} from './expansion-effects';
 import {ModelWorkshop,type ModelRig} from './models';
 
 import {createHealthOverlay} from './health-overlay';
 type Figure={rig:ModelRig;art?:NonNullable<ReturnType<ReturnType<typeof createFigureLibrary>['create']>>;height:number;heading:number;gait:number;stride:number;charged:boolean;wasChargeReady:boolean;attackTick:number;unit:Unit;deadAt:number|null;knightTier?:ArenaQuality};
 type Turret={rig:ModelRig;rubble:T.Group};
+const strideLength: Partial<Record<CardId, number>> = {
+ giant:42, sentinel:36, rider:58, guardians:29, skeletons:19, archers:25, hunters:26,
+};
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
 export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif'):BattleView{
@@ -130,14 +133,20 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
    entry.rig.root.visible=death<1&&!sky.active()&&(t.hp>0||animated);
    entry.rubble.position.set(p.x,.1,p.z);entry.rubble.visible=t.hp<=0;
    if(t.hp<=0){
-    const t=animated?death:1;
+    const progress=animated?death:1;
+    const keep=t.kind==='king',size=keep?1.32:1;
     entry.rubble.children.forEach((block,i)=>{
-     const angle=i*2.399,dist=(.25+i*.065)*(.5+t);
-     block.position.set(Math.cos(angle)*dist,.11+Math.sin(t*Math.PI)*(1.05+i*.055),Math.sin(angle)*dist);
-     block.rotation.set(i*.3+t*2,i*.8+t*1.1,i*.4+t);
+     const age=T.MathUtils.clamp((progress-i*.018)/(1-i*.018),0,1);
+     const angle=i*2.399,dist=(.30+i*.088)*(.35+age*1.50)*size;
+     block.visible=age>0;
+     block.position.set(Math.cos(angle)*dist,.13+4*age*(1-age)*(1.08+i*.071)*size,Math.sin(angle)*dist);
+     block.rotation.set(i*.3+age*3.6,i*.8+age*1.4,i*.4+age*2.2);
+     block.scale.setScalar(size);
     });
-   }else if(attack>0&&animated){
-    effects.towerShot(p.x,t.kind==='king'?3.02:2.23,p.z+(t.side==='player'?-.86:.86),shotAge/6,t.side);
+    if(animated)effects.structure(p.x,p.z,t.side,death,keep,true);
+   }else if(animated){
+    if(hit>0)effects.structure(p.x,p.z,t.side,1-hit,t.kind==='king',false);
+    if(attack>0)effects.towerShot(p.x,t.kind==='king'?3.02:2.23,p.z+(t.side==='player'?-.86:.86),shotAge/6,t.side);
    }
   }
   const currentIds=new Set<number>();
@@ -151,22 +160,26 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
    entry.unit=u;
    const old=f.previous.get(u.id)||u,dx=u.x-old.x,dy=u.y-old.y;
    const p=gameToWorld(old.x+dx*f.alpha,old.y+dy*f.alpha),flying=cards[u.card].flying?.7:0;
-   const displacement=Math.hypot(dx,dy), nominal=cards[u.card].speed*.05;
+   const lastTravel=old.travelled??u.travelled;
+   const locomotion=Math.max(0,u.travelled-lastTravel);
+   const nominal=cards[u.card].speed*.05;
    const heading=-u.facing-Math.PI/2;
-   const turn=heading-entry.heading;
-   entry.heading=f.reducedMotion?heading:entry.heading+Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-dt*19));
-   entry.gait=T.MathUtils.lerp(entry.gait,nominal ? Math.min(1,displacement/nominal) : 0,1-Math.exp(-dt*14));
-   entry.stride=(entry.stride+entry.gait*9*dt)%(Math.PI*2);
-   entry.rig.root.position.set(p.x,.18+flying,p.z);
+   const turn=heading-entry.heading, angle=Math.atan2(Math.sin(turn),Math.cos(turn));
+   const heavy=u.card==='giant'||u.card==='sentinel';
+   entry.heading=f.reducedMotion?heading:entry.heading+angle*(1-Math.exp(-dt*(heavy?13:22)));
+   entry.gait=T.MathUtils.lerp(entry.gait,nominal?Math.min(1,locomotion/nominal):0,1-Math.exp(-dt*19));
+   entry.stride=((lastTravel+locomotion*f.alpha)/(strideLength[u.card]??31)*Math.PI*2)%(Math.PI*2);
+   const hover=flying&&!f.reducedMotion?Math.sin(seconds*4.1+u.id*.62)*.085:0;
+   entry.rig.root.position.set(p.x,.18+flying+hover,p.z);
    entry.rig.root.rotation.y=entry.heading;
    const age=time-u.bornAt,swing=(time-u.lastAttack)/8;
-   present(entry,{time:seconds,moving:entry.gait>.12,gait:entry.gait,stridePhase:entry.stride,
+   present(entry,{time:seconds,moving:entry.gait>.12,gait:entry.gait,stridePhase:entry.stride,lean:f.reducedMotion?0:T.MathUtils.clamp(angle*entry.gait,-.6,.6)*(flying?.28:.07),
     spawn:1-age/6,charge:entry.charged,attack:Math.max(0,1-swing),hit:Math.max(0,1-(time-u.hitAt)/5),death:0,reducedMotion:f.reducedMotion},f.lowQuality);
    entry.rig.root.scale.multiplyScalar(scaleOf(u.card)*(f.reducedMotion?1:.53+.47*T.MathUtils.smoothstep(age,0,8)));
    const modelTop=entry.art?.root.visible ? entry.art.healthAnchorY() : entry.height+entry.rig.body.position.y;
    healthOverlay.draw(u,p.x,entry.rig.root.position.y+modelTop*entry.rig.root.scale.y+.18,p.z);
    effects.arrival(u.card,p.x,p.z,u.side,u.id,age/20);
-   effects.strike(u.card,p.x,.24+flying,p.z,entry.heading,swing);
+   effects.strike(u.card,p.x,.24+flying+hover,p.z,entry.heading,swing);
   }
   for(const [id,entry] of figures){if(currentIds.has(id))continue;if(entry.deadAt===null){
     entry.deadAt=time;
@@ -199,7 +212,28 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   for(const [id,group] of projectiles)if(!projectileIds.has(id)){
    const landing=group.userData.burst;if(landing&&time>=landing.end&&time<landing.end+3)effects.burst(landing.card,landing.x,landing.z,landing.radius);
    delete group.userData.burst;scene.remove(group);group.children[3]?.removeFromParent();projectiles.delete(id);if(projectilePool.length<60)projectilePool.push(group);}
-  let count=0;for(const e of state.effects){if(f.reducedMotion||e.kind==='spawn')continue;const age=(time-e.at)/20;if(age<0||age>1||f.quietEffects&&e.kind!=='collapse')continue;const origin=gameToWorld(e.x,e.y),amount=f.quietEffects?2:e.kind==='collapse'&&!e.card?12:f.lowQuality?3:e.kind==='fire'?9:5;for(let i=0;i<amount&&count<160;i++){const angle=i*2.399+e.id,distance=age*(e.kind==='fire'?2.5:.9);dummy.position.set(origin.x+Math.cos(angle)*distance,.3+Math.sin(age*Math.PI)*(e.kind==='collapse'?1.3:.8),origin.z+Math.sin(angle)*distance);dummy.rotation.set(age*4,i,age*3);dummy.scale.setScalar((1-age)*(e.kind==='fire'?1.8:1));dummy.updateMatrix();particles.setMatrixAt(count,dummy.matrix);color.setHex(e.kind==='collapse'?0xc6b18e:e.kind==='fire'?0xffbe6c:e.side==='player'?0xa9f4e0:0xffc3a1);particles.setColorAt(count,color);count++;}}particles.count=count;if(count){particles.instanceMatrix.needsUpdate=true;if(particles.instanceColor)particles.instanceColor.needsUpdate=true;}
+  let count=0;
+  for(const event of state.effects){
+   if(f.reducedMotion||event.kind==='spawn'||event.towerKind)continue;
+   const age=(time-event.at)/20;
+   const duration=event.kind==='fire'?.63:event.kind==='collapse'?.60:.31;
+   if(age<0||age>=duration||(f.quietEffects&&event.kind!=='collapse'))continue;
+   const p=gameToWorld(event.x,event.y),progress=age/duration;
+   const profile=impactAccent(event.source??event.card);
+   const total=f.quietEffects?2:f.lowQuality?2:event.kind==='fire'?9:5;
+   for(let i=0;i<total&&count<160;i++){
+    const angle=i*2.399+event.id, dist=progress*(event.kind==='fire'?2.45:.90)*profile.radius;
+    dummy.position.set(p.x+Math.cos(angle)*dist,.32+Math.sin(progress*Math.PI)*profile.lift,p.z+Math.sin(angle)*dist);
+    dummy.rotation.set(age*4,i,-angle);
+    const size=(1-progress)**1.4*(event.kind==='fire'?1.5:1);
+    dummy.scale.set(size*.65,size*.8,size*profile.streak);
+    dummy.updateMatrix();
+    particles.setMatrixAt(count,dummy.matrix);
+    color.setHex(i%3===0?profile.highlight:profile.color);particles.setColorAt(count++,color);
+   }
+  }
+  particles.count=count;
+  if(count){particles.instanceMatrix.needsUpdate=true;if(particles.instanceColor)particles.instanceColor.needsUpdate=true;}
   zone.visible=Boolean(f.selected);if(f.selected){const spell=isSpell(f.selected);zone.position.z=spell?0:9.4;zone.scale.y=spell?34.2/15.4:1;const valid=f.cursor&&canPlace(state,f.selected,f.cursor.x,f.cursor.y);zoneMaterial.color.setHex(spell?0xf2d188:0x95dba9);markerMaterial.color.setHex(valid?0xd1f6b4:0xffa58a);marker.visible=Boolean(f.cursor);if(f.cursor){const p=gameToWorld(f.cursor.x,f.cursor.y);marker.position.set(p.x,.48,p.z);const radius=cards[f.selected].radius*WORLD_SCALE;marker.scale.setScalar(radius/.55);if(ghostCard!==f.selected){clearGhost();if(!spell){ghost=workshop.createUnit(f.selected,'player');ghostCard=f.selected;ghost.root.traverse(node=>{if(node instanceof T.Mesh){const clone=(node.material as T.Material).clone();clone.transparent=true;clone.opacity=.36;clone.depthWrite=false;ghostMaterials.push(clone);node.material=clone;node.castShadow=false;}});scene.add(ghost.root);}}if(ghost){ghost.root.position.set(p.x,.2,p.z);ghost.root.visible=Boolean(valid);ghost.animate({time:seconds,moving:false,attack:0,hit:0,death:0,reducedMotion:f.reducedMotion});ghost.root.scale.multiplyScalar(scaleOf(f.selected));}}}else{marker.visible=false;if(ghost)clearGhost();}
   if(comet){if(resolved==='low'||f.reducedMotion||f.quietEffects){comet.reset();comets.clear();}
    else{comet.update(seconds);for(const [id,end] of comets)if(seconds>=end)comets.delete(id);}}

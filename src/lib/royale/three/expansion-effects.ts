@@ -1,19 +1,31 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {CardId,Side} from '../config';
+import type {CombatVoice} from '../engine';
 
 export const teamColors:Record<Side,number>={player:0x76d9ff,bot:0xff8564};
-type Accent = { color: number; motion: 'orbit' | 'dust' | 'wind' | 'spark' };
-const accents: Record<CardId, Accent> = {
- knight:{color:0xffd779,motion:'orbit'}, archers:{color:0x89d88d,motion:'wind'},
- giant:{color:0xcbb090,motion:'dust'}, skeletons:{color:0xadcfff,motion:'spark'},
- dragon:{color:0x62deff,motion:'wind'}, mage:{color:0xc4a6ff,motion:'spark'},
- fireball:{color:0xffaa38,motion:'spark'}, guardians:{color:0xf7ae51,motion:'orbit'},
- spears:{color:0xb0f3e1,motion:'wind'}, sentinel:{color:0xbc91f0,motion:'spark'},
- rider:{color:0xffc052,motion:'wind'}, frost:{color:0xa4e9ff,motion:'orbit'},
- ember:{color:0xffa13e,motion:'spark'}, ballista:{color:0xcac5b5,motion:'dust'},
- meteor:{color:0xd18aff,motion:'orbit'}, hunters:{color:0xbc9aec,motion:'wind'},
+type Accent = { color:number; highlight:number; motion:'orbit'|'dust'|'wind'|'spark'; radius:number; lift:number; streak:number };
+const accents: Record<CombatVoice, Accent> = {
+ knight:{color:0xfbc468,highlight:0xfff0cd,motion:'orbit',radius:1,lift:.63,streak:1.9},
+ archers:{color:0x79d99c,highlight:0xdaffd1,motion:'wind',radius:.83,lift:.49,streak:2.7},
+ giant:{color:0xb38a5d,highlight:0xffe1ad,motion:'dust',radius:1.4,lift:.4,streak:1.2},
+ skeletons:{color:0xa5bedf,highlight:0xe9f1ff,motion:'spark',radius:.75,lift:.57,streak:1.35},
+ dragon:{color:0x51d4ff,highlight:0xdbfbff,motion:'wind',radius:1.4,lift:1.08,streak:2.5},
+ mage:{color:0xb287ff,highlight:0xfcdeff,motion:'spark',radius:1.22,lift:1.15,streak:2.3},
+ fireball:{color:0xff7528,highlight:0xffdca0,motion:'spark',radius:1.55,lift:1.25,streak:2.1},
+ guardians:{color:0xf8a853,highlight:0xffe1b4,motion:'orbit',radius:.98,lift:.58,streak:1.55},
+ spears:{color:0x61e8da,highlight:0xd9fff6,motion:'wind',radius:1.08,lift:.56,streak:3.1},
+ sentinel:{color:0x9b68f7,highlight:0xf6d5ff,motion:'spark',radius:1.03,lift:.86,streak:1.82},
+ rider:{color:0xfca85d,highlight:0xffeabc,motion:'wind',radius:1.29,lift:.49,streak:2.44},
+ frost:{color:0x75bdf9,highlight:0xe0faff,motion:'orbit',radius:1.10,lift:.85,streak:1.47},
+ ember:{color:0xf99443,highlight:0xfff1b1,motion:'spark',radius:1.2,lift:1.02,streak:2.35},
+ ballista:{color:0xc2a17d,highlight:0xffe8c1,motion:'dust',radius:1.07,lift:.51,streak:1.68},
+ meteor:{color:0x9768ff,highlight:0xe6bcff,motion:'orbit',radius:1.68,lift:1.34,streak:1.92},
+ hunters:{color:0xac96ff,highlight:0xe1eaff,motion:'wind',radius:.88,lift:.65,streak:2.61},
+ 'tower-guard':{color:0xb69b77,highlight:0xeaddc4,motion:'dust',radius:1,lift:.68,streak:1.18},
+ 'tower-king':{color:0xc69a66,highlight:0xffedc4,motion:'dust',radius:1.2,lift:.8,streak:1.26},
 };
+export function impactAccent(card?:CombatVoice){return accents[card??'tower-guard'];}
 
 type EffectQuality = 'low' | 'quiet' | 'medium' | 'high' | 'ultra';
 const limits = {
@@ -66,10 +78,6 @@ export function expansionEffects(scene:T.Scene) {
   begin(seconds:number,quality:EffectQuality,reduced:boolean){
    current=seconds;budget=limits[quality];enabled=!reduced;particles=rings=symbols=0;
   },
-  badge(x:number,y:number,z:number,side:Side,id:number){
-   if(!enabled||rings>=budget.rings)return;
-   seal(shockwaves,rings++,x,z,y,.38,teamColors[side],.54+Math.sin(id)*.08);
-  },
   arrival(card:CardId,x:number,z:number,side:Side,id:number,age:number){
    if(!enabled||age<0||age>=.72||rings>=budget.rings)return;
    const t=age/.72,{color:hex,motion}=accents[card],glow=fade(t);
@@ -87,17 +95,16 @@ export function expansionEffects(scene:T.Scene) {
   },
   strike(card:CardId,x:number,y:number,z:number,heading:number,t:number){
    if(!enabled||t<0||t>=1||budget.aura===0)return;
-   const {color:hex,motion}=accents[card];
+   const {color:hex,highlight,motion,radius,lift}=accents[card];
    const forwardX=Math.sin(heading),forwardZ=Math.cos(heading);
-   const reach=motion==='wind'?1.8:motion==='dust'?1.25:1.04;
-   const lift=motion==='spark'?.89:motion==='dust'?.34:.53;
+   const reach=(motion==='wind'?1.45:1.14)*radius;
    for(let i=0;i<budget.aura;i++){
     const spread=(i/(budget.aura-1)-.5);
     const angle=(motion==='orbit'?t*.65:0)+spread*2;
     const distance=reach*(.22+t)*(.88+i*.045);
     const lateral=angle*distance;
     dot(x-forwardX*distance+forwardZ*lateral,y+.22+Math.sin(t*Math.PI)*lift,
-     z-forwardZ*distance-forwardX*lateral,.66*(1-t),hex,-heading+angle,1.3*(1-t));
+     z-forwardZ*distance-forwardX*lateral,.76*(1-t),i===0?highlight:hex,-heading+angle,1.26*(1-t));
    }
    if((motion==='dust'||motion==='orbit')&&rings<budget.rings){
     seal(shockwaves,rings++,x-forwardX*.65,z-forwardZ*.65,y+.09,.38+t*1.03,hex,.8*(1-t));
@@ -108,6 +115,16 @@ export function expansionEffects(scene:T.Scene) {
    const glow=1-t, hex=side==='player'?0xbfecff:0xffbf85;
    dot(x,y+t*.48,z,.92*glow,hex,t*3,glow*1.45);
    if(rings<budget.rings)seal(shockwaves,rings++,x,z,y-.14,.13+t*.91,hex,glow);
+  },
+  structure(x:number,z:number,side:Side,t:number,keep:boolean,falling:boolean){
+   if(!enabled||t<0||t>=1)return;
+   const glow=(1-t)**1.4, radius=(keep?1.70:1.13), tone=falling?0xf9cd92:teamColors[side];
+   if(rings<budget.rings)seal(shockwaves,rings++,x,z,.24,radius*(.5+t*1.28),tone,glow*.92);
+   for(let i=0;i<(falling?budget.arrivals*2:budget.arrivals);i++){
+    const theta=i*2.399, distance=radius*(.29+t*.95);
+    dot(x+Math.cos(theta)*distance,.25+Math.sin(t*Math.PI)*(falling?1.73:.88),z+Math.sin(theta)*distance,
+     (.62+i*.036)*glow,i%3?0xc2a687:tone,theta,glow*.92);
+   }
   },
   comet(card:'fireball'|'meteor',x:number,y:number,z:number,dx:number,dz:number){
    if(!enabled)return;

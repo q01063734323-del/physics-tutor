@@ -150,6 +150,7 @@ export function createFigureLibrary(onProgress?: (ready:number,total:number,fail
     return;
    }
    if(!fallback)return;
+   content.rotation.z=pose.lean??0;
    const locomotion=pose.moving ? (clip(id==='dragon'||id==='ember'?'Fly':'Walk')??clip('Run')) : undefined;
    const next=(pose.reducedMotion?fallback:pose.death>0?clip('Defeat'):pose.attack>.04?
     (pose.charge?clip('Charge')??clip('Attack'):clip('Attack')):pose.hit>.12?clip('Hit'):
@@ -161,7 +162,9 @@ export function createFigureLibrary(onProgress?: (ready:number,total:number,fail
     if(action)active.crossFadeFrom(action,.12,false);
     action=active;
    }
-   active.setEffectiveTimeScale(next===locomotion&&!cards[id].flying ? .55+.72*(pose.gait??1) : 1);
+   const grounded=next===locomotion&&!cards[id].flying&&pose.stridePhase!==undefined;
+   active.setEffectiveTimeScale(grounded?0:1);
+   if(grounded)active.time=pose.stridePhase!/(2*Math.PI)*next.duration;
    if(pose.death>0&&next===clip('Defeat'))active.time=Math.min(.99,pose.death)*next.duration;
    if(pose.reducedMotion)active.time=0;
    mixer.update(dt);last=pose.time;

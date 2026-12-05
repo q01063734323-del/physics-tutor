@@ -99,6 +99,10 @@ export class RoyaleSound {
     if (!this.hidden && this.context) this.unlock();
   };
 
+  stopBattle() {
+    this.arenaAudio?.stop();
+  }
+
   battle(cue: BattleCue) {
     if (!this.hidden && !this.muted && this.master > 0 && this.volume > 0 && this.context?.state === 'running') {
       this.arenaAudio?.play(cue);

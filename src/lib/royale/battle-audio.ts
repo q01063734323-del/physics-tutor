@@ -1,82 +1,96 @@
 import { balance } from './config';
-import { signatures, type BattleCue } from './battle-cues';
+import { foleyRate, renderFoley } from './battle-foley';
+import type { BattleCue, CuePhase } from './battle-cues';
 
-const profiles = {
- steel: [2.41, 3.17, .18], wood: [1.73, 2.92, .35], stone: [1.36, 2.06, .48],
- wind: [1.08, 2.1, .84], crystal: [2.01, 3.98, .07], fire: [1.67, 2.45, .68],
- electric: [1.51, 2.02, .38],
-} as const;
-const phases = {
- spawn: [.25, 1.18, 1.43, .58],
- attack: [.17, 1.22, .65, .71],
- impact: [.19, .9, .45, .53],
- defeat: [.3, .72, .37, .64],
- move: [.15, .81, .61, .22],
-} as const;
+const mix: Record<CuePhase,{limit:number;priority:number;gain:number;interval:number;variations:number}> = {
+ move:{limit:2,priority:0,gain:.27,interval:.13,variations:3},
+ hit:{limit:3,priority:1,gain:.43,interval:.09,variations:3},
+ spawn:{limit:3,priority:2,gain:.67,interval:.10,variations:1},
+ attack:{limit:4,priority:3,gain:.73,interval:.064,variations:3},
+ impact:{limit:4,priority:4,gain:.75,interval:.07,variations:3},
+ defeat:{limit:3,priority:5,gain:.81,interval:.074,variations:1},
+};
+type Voice={source:AudioBufferSourceNode; gain:GainNode; priority:number; owner?:number; phase:CuePhase};
+const voiceLimit=10;
+const cacheLimit=96;
 
 export function createBattleAudio(context: AudioContext, bus: AudioNode) {
- const buffers = new Map<string, AudioBuffer>();
- const active = new Map<AudioBufferSourceNode, string>();
- const last = new Map<string, number>();
- function sample(cue: BattleCue) {
-  const [type, pitch, length] = cue.voice==='tower' ? ['stone', 91, 1.6] as const
-   : cue.voice==='contact' ? ['wood', 147, .68] as const : signatures[cue.voice];
-  const [partial, upper, noiseMix] = profiles[type];
-  const [duration, from, to] = phases[cue.phase];
-  const seconds = duration * length, rate = 24000;
-  const buffer = context.createBuffer(1, Math.ceil(seconds * rate), rate);
-  const channel = buffer.getChannelData(0);
-  let seed = 12731, phase = 0, bass = 0;
-  for (let i = 0; i < channel.length; i++) {
-   const t = i / rate, progress = t / seconds;
-   const frequency = pitch * (from + (to - from) * Math.min(1, progress * 1.25));
-   phase += 2 * Math.PI * frequency / rate;
-   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-   const noise = seed / 2147483648 - 1;
-   bass += (noise - bass) * (type==='stone' ? .13 : .34);
-   const attack = Math.min(1, t / (cue.phase==='move' ? .032 : .006));
-   const tail = (1-progress) ** 2.3;
-   const overtone = .24 * Math.sin(phase * partial) * (1-progress) + .11 * Math.sin(phase * upper) * (1-progress)**2;
-   const pulse = cue.phase==='move' ? .57 + .43*Math.sin(t*35) : 1;
-   channel[i] = attack * tail * pulse * ((.36*Math.sin(phase)+overtone)*(1-noiseMix*.66) + bass * noiseMix);
+ const buffers=new Map<string,AudioBuffer>();
+ const active=new Set<Voice>(),releasing=new Set<Voice>();
+ const last=new Map<string,number>(),iterations=new Map<string,number>();
+ function fade(voice:Voice){
+  const now=context.currentTime,gain=voice.gain.gain;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(gain.value,now);
+  gain.linearRampToValueAtTime(0,now+.026);
+  voice.source.stop(now+.028);
+  active.delete(voice);
+  releasing.add(voice);
+  // A dense cluster may arrive within the same render frame.
+  if(releasing.size>4){
+   const oldest=releasing.values().next().value!;
+   releasing.delete(oldest);
+   oldest.source.stop(now);
   }
-  return buffer;
+ }
+ function buffer(cue:BattleCue,key:string,variant:number){
+  const cacheKey=key+':'+variant;
+  const cached=buffers.get(cacheKey);
+  if(cached){
+   buffers.delete(cacheKey);buffers.set(cacheKey,cached);
+   return cached;
+  }
+  const samples=renderFoley(cue.voice,cue.phase,variant);
+  if(!samples)return;
+  const audio=context.createBuffer(1,samples.length,foleyRate);
+  audio.getChannelData(0).set(samples);
+  buffers.set(cacheKey,audio);
+  if(buffers.size>cacheLimit)buffers.delete(buffers.keys().next().value!);
+  return audio;
  }
  return {
-  play(cue: BattleCue) {
-   const now = context.currentTime, key = cue.voice + ':' + cue.phase;
-   if (now - (last.get(key) ?? -1) < .085 || active.size >= (cue.phase==='move' ? 5 : 10)) return;
-   last.set(key, now);
-   let buffer = buffers.get(key);
-   if (!buffer) {
-    buffer = sample(cue);
-    buffers.set(key, buffer);
+  play(cue:BattleCue) {
+   const now=context.currentTime,key=cue.voice+':'+cue.phase, spec=mix[cue.phase];
+   if(cue.phase==='defeat'&&cue.owner!==undefined){
+    for(const voice of active)if(voice.owner===cue.owner)fade(voice);
    }
-   const source = context.createBufferSource(), gain = context.createGain();
-   const pan = typeof context.createStereoPanner==='function' ? context.createStereoPanner() : undefined;
-   if (pan) {
-    pan.pan.value = Math.max(-.32,Math.min(.32,(cue.x / balance.width * 2 - 1) * .32));
-    gain.connect(pan).connect(bus);
-   } else gain.connect(bus);
-   const variation = (cue.id * 17 % 13) / 12;
-   source.buffer = buffer;
-   source.playbackRate.value = .96 + variation * .08;
-   gain.gain.value = phases[cue.phase][3] * (.89 + variation * .11);
+   if(now-(last.get(key)??-1)<spec.interval)return;
+   const tower=cue.voice.startsWith('tower-');
+   const priority=spec.priority+(tower?1:0);
+   let candidate:Voice|undefined, duplicate:Voice|undefined, count=0;
+   for(const voice of active){
+    if(!candidate||voice.priority<candidate.priority)candidate=voice;
+    if(voice.phase===cue.phase){count++;if(!duplicate||voice.priority<duplicate.priority)duplicate=voice;}
+   }
+   const replace=count>=spec.limit?duplicate:active.size>=voiceLimit?candidate:undefined;
+   if(replace&&replace.priority>=priority)return;
+   const iteration=iterations.get(key)??0, sample=buffer(cue,key,iteration%spec.variations);
+   if(!sample)return;
+   if(replace)fade(replace);
+   last.set(key,now);
+   iterations.set(key,iteration+1);
+   const source=context.createBufferSource(), gain=context.createGain();
+   const pan=typeof context.createStereoPanner==='function'?context.createStereoPanner():undefined;
+   if(pan){pan.pan.value=Math.max(-.30,Math.min(.30,(cue.x/balance.width*2-1)*.30));gain.connect(pan).connect(bus);}
+   else gain.connect(bus);
+   source.buffer=sample;
+   gain.gain.value=spec.gain*(tower?.96:1);
    source.connect(gain);
-   active.set(source,key);
-   source.onended = () => {
-    active.delete(source);
-    source.disconnect();
-    gain.disconnect();
-    pan?.disconnect();
+   const voice={source,gain,phase:cue.phase,priority,owner:cue.owner};
+   active.add(voice);
+   source.onended=()=>{
+    active.delete(voice);releasing.delete(voice);
+    source.disconnect();gain.disconnect();pan?.disconnect();
    };
    source.start();
   },
-  dispose() {
-   for (const source of active.keys()) source.stop();
-   active.clear();
+  stop() {
+   for(const voice of active)fade(voice);
    last.clear();
-   buffers.clear();
+  },
+  dispose(){
+   for(const voice of [...active,...releasing])voice.source.stop();
+   active.clear();releasing.clear();last.clear();iterations.clear();buffers.clear();
   },
  };
 }
