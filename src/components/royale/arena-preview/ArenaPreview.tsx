@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cardIds, cards, isSpell, type Side } from '@/lib/royale/config';
 import { createBattle, type Unit } from '@/lib/royale/engine';
-import type { BattleView } from '@/lib/royale/presentation';
-import { arenaLooks, defaultArenaArt, type ArenaArtStyle } from '@/lib/royale/three/arena-art';
+import type { BattleView, ObservatoryFeedback, ObservatoryOptions } from '@/lib/royale/presentation';
 import { FrameMeter } from '@/lib/royale/quality';
 import css from './ArenaPreview.module.css';
 
@@ -21,46 +20,67 @@ const views = {
   canal: { label: 'Река и шлюз', focus: [7.6, .35, 0, 8.3] },
   garden: { label: 'Сад и стена', focus: [9.4, .7, 8, 6.6] },
   gate: { label: 'Ворота и флаги', focus: [2, 1.2, -17.5, 6.8] },
+  telescope: { label: 'Остров телескопа', focus: [-14.55, -.52, -9.85, 6.1] },
+  mill: { label: 'Остров мельницы и водопада', focus: [14.70, -2.04, -4.27, 7.6] },
+  sphere: { label: 'Остров армиллярной сферы', focus: [-14.25, -.4, 7.3, 5.85] },
+  fountain: { label: 'Остров энергетического фонтана', focus: [14.19, -.44, 10.65, 5.7] },
+  workshop: { label: 'Лавка, часы и маятник', focus: [3.8, .70, -18.4, 6.8] },
+  market: { label: 'Лавка и гравировка', focus: [-5.7, .60, -18.6, 6.1] },
+  optics: { label: 'Призма и оптическая терраса', focus: [7.2, .67, 19.03, 5.4] },
 } as const;
 type Shot = keyof typeof views;
+const v5Shots=new Set<Shot>(['telescope','mill','sphere','fountain','workshop','market','optics']);
+const versions=[['v3','V3 · Observatory Cinematic'],['v4','V4 · Fantasy Premium'],['v5','V5 · Living Observatory']] as const;
+type Version=typeof versions[number][0];
+const layerControls=[
+  ['decor','Декорации'],['motion','Анимация'],['particles','Частицы'],['reactions','Реакции'],['waterfalls','Водопады'],
+] as const;
+const initialLayers:ObservatoryOptions={decor:true,motion:true,particles:true,reactions:true,waterfalls:true};
+type Demo = {feedback?:ObservatoryFeedback; minute:boolean; won:boolean};
 const tiers = [ ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] as const;
 type Tier = typeof tiers[number][0];
 const stressCards = cardIds.filter(card => !isSpell(card));
 
 export function ArenaPreview() {
   const [tier, setTier] = useState<Tier>('medium');
-  const [style, setStyle] = useState<ArenaArtStyle>(defaultArenaArt);
+  const [version, setVersion] = useState<Version>('v5');
   const [shot, setShot] = useState<Shot>('field');
   const [stress, setStress] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const [layers,setLayers]=useState(initialLayers);
+  const [demo,setDemo]=useState<Demo>({minute:false,won:false});
   return <main className={css.page}>
-    <header className={css.header}><div><h1>Арена «Обсерватория»</h1><p>Сравнение оформления в игровой камере</p></div><a href="/royale">В игру</a></header>
-    <div className={css.styles} role="group" aria-label="Художественный стиль">
-      {arenaLooks.map(([id,label]) => <button key={id} type="button" aria-pressed={style===id} onClick={() => setStyle(id)}>{label}</button>)}
+    <header className={css.header}><div><h1>Живая обсерватория</h1><p>Сравнение в игровом движке</p></div><a href="/royale">В игру</a></header>
+    <div className={css.styles} role="group" aria-label="Версия арены">
+      {versions.map(([id,label]) => <button key={id} type="button" aria-pressed={version===id} onClick={()=>{
+        setVersion(id);
+        if(id!=='v5'&&v5Shots.has(shot))setShot('field');
+        setDemo({minute:false,won:false});
+      }}>{label}</button>)}
     </div>
     <div className={css.controls} aria-label="Настройки сравнения">
       <div className={css.tiers} role="group" aria-label="Качество графики">{tiers.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}</div>
-      <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
-      <label className={css.option}><input type="checkbox" checked={playing} onChange={event => setPlaying(event.target.checked)} />Анимация</label>
+      <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).filter(([id])=>version==='v5'||!v5Shots.has(id as Shot)).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
       <label className={css.option}><input type="checkbox" checked={stress} onChange={event => setStress(event.target.checked)} />56 бойцов</label>
     </div>
-    <Stage key={tier+shot+stress+(style==='v3'?'v3':'v4')} tier={tier} style={style} shot={shot} stress={stress} playing={playing} />
+    <div className={css.controls} aria-label="Окружение">
+      {layerControls.filter(([id])=>version==='v5'||id==='motion').map(([id,label])=><label key={id} className={css.option}><input type="checkbox" checked={layers[id]} onChange={event=>setLayers({...layers,[id]:event.target.checked})}/>{label}</label>)}
+      {version==='v5'&&layers.reactions&&<>
+        <button type="button" onClick={()=>setDemo(previous=>({...previous,feedback:{energy:4}}))}>Верный ответ + энергия</button>
+        <button type="button" aria-pressed={demo.minute} onClick={()=>setDemo(previous=>({...previous,minute:!previous.minute,won:false}))}>Последняя минута</button>
+        <button type="button" aria-pressed={demo.won} onClick={()=>setDemo(previous=>({...previous,won:!previous.won}))}>Победа</button>
+      </>}
+    </div>
+    <Stage key={tier+shot+stress+version} tier={tier} version={version} shot={shot} stress={stress} layers={layers} demo={demo} />
   </main>;
 }
 
-function Stage({tier, style, shot, stress, playing}: {tier:Tier; style:ArenaArtStyle; shot:Shot; stress:boolean; playing:boolean}) {
+function Stage({tier,version,shot,stress,layers,demo}: {tier:Tier;version:Version;shot:Shot;stress:boolean;layers:ObservatoryOptions;demo:Demo}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
-  const animate = useRef(playing);
-  const art = useRef(style);
-  const viewRef = useRef<BattleView|null>(null);
-  const [report, setReport] = useState('Загрузка 3D-сцены…');
-  const [settled, setSettled] = useState(false);
-  useEffect(() => { animate.current = playing; }, [playing]);
-  useEffect(() => {
-    art.current=style;
-    if(style!=='v3')viewRef.current?.setArenaArtStyle?.(style);
-  },[style]);
+  const sceneOptions=useRef({layers,demo});
+  const [report,setReport]=useState('Загрузка 3D-сцены…');
+  const [settled,setSettled]=useState(false);
+  useEffect(()=>{sceneOptions.current={layers,demo};},[layers,demo]);
   useEffect(() => {
     const target = canvas.current, overlay = labels.current;
     if (!target || !overlay) return;
@@ -88,11 +108,10 @@ function Stage({tier, style, shot, stress, playing}: {tier:Tier; style:ArenaArtS
           loaded=true;
           setSettled(true);
         }
-      },quality,stress?stressCards:[],undefined,{art:art.current,initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
+      },quality,stress?stressCards:[],undefined,{art:version==='v3'?'v3':'fantasy',living:version==='v5',initialUltra:tier==='ultra',focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
         if(quality==='low'&&ok){loaded=true;setSettled(true);}
         if(!ok)setReport('Не удалось загрузить модель арены.');
       }});
-      viewRef.current=view;
       const resize = () => {
         const {width,height} = target.getBoundingClientRect();
         view?.resize(width,height,Math.min(2,devicePixelRatio));
@@ -105,18 +124,20 @@ function Stage({tier, style, shot, stress, playing}: {tier:Tier; style:ArenaArtS
       const draw=(now:number) => {
         const delta=now-prior;
         prior=now;
-        if(animate.current&&!reduce)sceneTime+=delta;
+        const {layers,demo}=sceneOptions.current;
+        if(!reduce)sceneTime+=delta;
         const tick=Math.floor(sceneTime/50);
         battle.tick=tick;
         for(let i=0;i<battle.units.length;i++){
           const unit=battle.units[i];
           previous.set(unit.id,{x:unit.x,y:unit.y,travelled:unit.travelled});
-          unit.x=48+(i%7)*54+Math.sin(sceneTime/900+i)*13;
-          unit.y=202+Math.floor(i/7)*45+Math.cos(sceneTime/960+i)*11;
+          unit.x=48+(i%7)*54+Math.sin((layers.motion?sceneTime:0)/900+i)*13;
+          unit.y=202+Math.floor(i/7)*45+Math.cos((layers.motion?sceneTime:0)/960+i)*11;
           unit.travelled=sceneTime/34;
         }
         try {
-          view?.render({battle,previous,quality,alpha:sceneTime/50-tick,selected:null,lowQuality:quality==='low',reducedMotion:reduce||!animate.current,ultraEffects:tier==='ultra'});
+          view?.render({battle,previous,quality,alpha:sceneTime/50-tick,selected:null,lowQuality:quality==='low',reducedMotion:reduce,quietEffects:!layers.motion,ultraEffects:tier==='ultra',
+            observatory:layers,observatoryFeedback:demo.feedback,observatoryMinute:demo.minute,observatoryWon:demo.won});
         } catch {
           setReport('Не удалось отрисовать арену. Проверьте поддержку WebGL 2.');
           return;
@@ -131,9 +152,9 @@ function Stage({tier, style, shot, stress, playing}: {tier:Tier; style:ArenaArtS
       };
       drawId=requestAnimationFrame(draw);
     }).catch(()=>{if(!cancelled)setReport('Не удалось запустить 3D. Проверьте поддержку WebGL 2.');});
-    return()=>{cancelled=true;cancelAnimationFrame(drawId);observer?.disconnect();viewRef.current=null;view?.dispose();};
-  },[tier,shot,stress]);
-  return <section className={css.stage} data-ready={settled} data-art={style} aria-label="Предпросмотр игровой арены">
+    return()=>{cancelled=true;cancelAnimationFrame(drawId);observer?.disconnect();view?.dispose();};
+  },[tier,version,shot,stress]);
+  return <section className={css.stage} data-ready={settled} data-art={version} aria-label="Предпросмотр игровой арены">
     <div className={css.scene}><canvas ref={canvas} aria-label="3D-арена" /><canvas ref={labels} aria-hidden="true" /></div>
     <output className={css.stats} data-metrics>{report}</output>
   </section>;

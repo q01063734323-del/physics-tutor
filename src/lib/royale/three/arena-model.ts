@@ -18,6 +18,7 @@ type LoadedArena={
  flowing:Map<T.Texture,{u:number;v:number; offsetX:number; offsetY:number}>;
  resources:Set<T.BufferGeometry|T.Material|T.Texture>;
  materials:Set<T.MeshStandardMaterial>;
+ terraces:T.Object3D[];
 };
 
 export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,style:ArenaArtStyle) {
@@ -46,13 +47,14 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   try{
    const url='/royale/'+(v3?'observatory':'observatory-v4')+'/arena-'+next+'.glb';
    const gltf=await loader.loadAsync(url);
-   const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),materials:new Set(),flowing:new Map()};
+   const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),materials:new Set(),terraces:[],flowing:new Map()};
    const roots=new Set<T.Object3D>();
    let alpha:T.Texture|undefined;
    gltf.scene.traverse(node=>{
     const anchor=lookupNames.get(node.name);
     if(anchor){model.towers.set(anchor,{mesh:node,y:node.position.y,scale:node.scale.y});roots.add(node);}
     if(!(node instanceof T.Mesh))return;
+    if(/^Survey_terrace_[1-4](?:_|$)/.test(node.name))model.terraces.push(node);
     model.resources.add(node.geometry);
     let p:T.Object3D|null=node.parent;
     while(p&&!roots.has(p))p=p.parent;
@@ -119,10 +121,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
  return {
   setQuality(next:ArenaDetail){if(next!==requested||!active&&!notified)void loadQuality(next);},
   active(){return Boolean(active);},
-  setArtStyle(next:Exclude<ArenaArtStyle,'v3'>){
-   style=next;
-   if(active)applyArenaMaterials(active.materials,next);
-  },
+  setOldTerraces(visible:boolean){if(active)for(const terrace of active.terraces)terrace.visible=visible;},
   consumeShadowChange(){const dirty=shadowsDirty;shadowsDirty=false;return dirty;},
   setTower(t:Tower, recoil=0, hit=0, collapse=0){
    const team=t.side==='player'?'Blue':'Red';

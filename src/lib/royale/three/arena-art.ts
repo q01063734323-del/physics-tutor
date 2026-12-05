@@ -8,7 +8,7 @@ export const arenaLooks = [
 ] as const;
 
 export type ArenaArtStyle = typeof arenaLooks[number][0];
-export const defaultArenaArt: ArenaArtStyle = 'deluxe';
+export const defaultArenaArt: ArenaArtStyle = 'fantasy';
 
 type Paint = { color: number; roughness?: number; metalness?: number; emissive?: number; emission?: number };
 type ArtDirection = {
