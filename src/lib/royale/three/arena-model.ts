@@ -5,6 +5,7 @@ import type {Tower} from '../engine';
 import {createWaterfallAlpha} from './waterfall-alpha';
 
 export type ArenaQuality='high'|'medium'|'low';
+export type ArenaDetail=ArenaQuality|'ultra';
 
 const anchors=['04 Blue keep','04 Red keep','05 Blue left turret','05 Blue right turret','05 Red left turret','05 Red right turret'];
 const lookupNames=new Map(anchors.map(name=>[T.PropertyBinding.sanitizeNodeName(name),name]));
@@ -17,36 +18,31 @@ type LoadedArena={
  resources:Set<T.BufferGeometry|T.Material|T.Texture>;
 };
 
-export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaQuality) {
+export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,legacy=false) {
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const pending=new Set<ArenaQuality>();
- const cache=new Map<ArenaQuality,LoadedArena>();
- let disposed=false,requested=initial,active:LoadedArena|undefined,lastTime=-1,shadowsDirty=true;
+ const pending=new Set<ArenaDetail>();
+ let disposed=false,requested=initial,active:LoadedArena|undefined,activeDetail:ArenaDetail|undefined,lastTime=-1,shadowsDirty=true;
  let notified=false;
 
  function release(arena:LoadedArena){
   arena.mixer.stopAllAction();
   arena.mixer.uncacheRoot(arena.root);
   arena.root.removeFromParent();
-  for(const item of arena.resources)item.dispose();
+  const images=new Set<ImageBitmap>();
+  for(const item of arena.resources){
+   if(item instanceof T.Texture&&typeof ImageBitmap!=='undefined'&&item.image instanceof ImageBitmap)images.add(item.image);
+   item.dispose();
+  }
+  for(const image of images)image.close();
  }
  function report(ok:boolean){if(!notified){notified=true;onSettled(ok);}}
- function setActive(arena:LoadedArena){
-  if(active===arena)return;
-  active?.root.removeFromParent();
-  active=arena;
-  scene.add(arena.root);
-  lastTime=-1;
-  shadowsDirty=true;
- }
- async function loadQuality(next:ArenaQuality){
+ async function loadQuality(next:ArenaDetail){
   requested=next;
-  const ready=cache.get(next);
-  if(ready){setActive(ready);report(true);return;}
-  if(disposed||pending.has(next))return;
+  if(disposed||activeDetail===next||pending.has(next))return;
   pending.add(next);
   try{
-   const gltf=await loader.loadAsync('/royale/sky6/sky-arena-'+next+'.glb');
+   const url=legacy?'/royale/sky6/sky-arena-'+(next==='ultra'?'high':next)+'.glb':'/royale/observatory/arena-'+next+'.glb';
+   const gltf=await loader.loadAsync(url);
    const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),flowing:new Map()};
    const roots=new Set<T.Object3D>();
    let alpha:T.Texture|undefined;
@@ -61,7 +57,8 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
     const clouds=mats.some(m=>m.name.startsWith('Cloud'));
     const translucent=clouds||mats.some(m=>m.name.startsWith('Waterfall'));
     node.receiveShadow=!translucent;
-    node.castShadow=Boolean(p)&&next!=='low'&&!translucent;
+    const architecture=!legacy&&['East_gardens','West_gardens','Gate_of','River_bridges'].some(prefix=>node.name.startsWith(prefix));
+    node.castShadow=(Boolean(p)||architecture)&&next!=='low'&&!translucent;
     if(translucent)node.renderOrder=clouds?2:3;
     for(const mat of mats){
      if(model.resources.has(mat))continue;
@@ -79,6 +76,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
       mat.emissiveIntensity=.36;
       mat.side=T.DoubleSide;
      }
+     if(!legacy&&mat.name.startsWith('Banners'))mat.side=T.DoubleSide;
      if(mat.name.startsWith('Cloud')){
       mat.color.setHex(0x91a0ca);
       mat.emissiveIntensity*=.31;
@@ -101,14 +99,19 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
    if(disposed){release(model);return;}
    if(model.towers.size!==anchors.length){release(model);if(requested===next)report(false);return;}
    for(const clip of gltf.animations)model.mixer.clipAction(clip).play();
-   cache.set(next,model);
-   if(requested===next||!active){setActive(model);report(true);}
+   if(requested===next){
+    if(active)release(active);
+    active=model;activeDetail=next;
+    scene.add(model.root);
+    lastTime=-1;shadowsDirty=true;
+    report(true);
+   }else release(model);
   }catch{
    if(!disposed&&requested===next)report(false);
   }finally{pending.delete(next);}
  }
  return {
-  setQuality(next:ArenaQuality){if(next!==requested||!active)void loadQuality(next);},
+  setQuality(next:ArenaDetail){if(next!==requested||!active&&!notified)void loadQuality(next);},
   active(){return Boolean(active);},
   consumeShadowChange(){const dirty=shadowsDirty;shadowsDirty=false;return dirty;},
   setTower(t:Tower, recoil=0, hit=0, collapse=0){
@@ -125,11 +128,11 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   update(seconds:number,reduced:boolean){
    if(!active)return;
    const hz=requested==='low'?10:requested==='medium'?18:30;
-   const time=reduced?0:Math.floor(seconds*hz)/hz;
+   const time=reduced||!legacy&&requested==='low'?0:Math.floor(seconds*hz)/hz;
    if(time===lastTime)return;
    lastTime=time;active.mixer.setTime(time);
    for(const [texture,{u,v}] of active.flowing)texture.offset.set((u*time)%1,(v*time)%1);
   },
-  dispose(){disposed=true;for(const model of cache.values())release(model);cache.clear();active=undefined;},
+ dispose(){disposed=true;if(active)release(active);active=undefined;},
  };
 }

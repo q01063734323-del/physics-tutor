@@ -11,7 +11,7 @@ import {createSkyMotes} from './sky-motes';
 import {watchContextLoss} from './context';
 import {LowDetailCache} from './lod';
 import {createFigureLibrary} from './library';
-import {loadSkyArena,type ArenaQuality} from './arena-model';
+import {loadSkyArena,type ArenaDetail,type ArenaQuality} from './arena-model';
 import {expansionEffects,impactAccent} from './expansion-effects';
 import {ModelWorkshop,type ModelRig} from './models';
 
@@ -22,8 +22,9 @@ const strideLength: Partial<Record<CardId, number>> = {
  giant:42, sentinel:36, rider:58, guardians:29, skeletons:19, archers:25, hunters:26,
 };
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
+type ArenaViewOptions={legacy?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number]};
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
-export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif'):BattleView{
+export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif',arenaOptions:ArenaViewOptions={}):BattleView{
  let renderer:T.WebGLRenderer;
  try{renderer=new T.WebGLRenderer({canvas,antialias:initialQuality!=='low',alpha:true,powerPreference:initialQuality==='low'?'low-power':'default'});}catch{throw Error('На этом устройстве недоступен WebGL 2. Попробуйте облегчённую 3D-графику.');}
  const startLow=initialQuality==='low';
@@ -34,9 +35,9 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  renderer.shadowMap.autoUpdate=false;
  renderer.info.autoReset=false;
  const camera=createBattleCamera(),healthOverlay=createHealthOverlay(healthCanvas,camera,healthFont),world=createArena(theme),workshop=new ModelWorkshop();scene.add(world.root);
- scene.add(new T.HemisphereLight(0xb7cbff,0x6b627a,1.39));
- const sun=new T.DirectionalLight(0xffdfb8,2.92);sun.position.set(-14,29,9);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.camera.near=1;sun.shadow.camera.far=80;sun.shadow.bias=-.001;sun.shadow.normalBias=.045;sun.shadow.radius=2.7;scene.add(sun);scene.add(sun.target);
- const motes=createSkyMotes(scene);
+ scene.add(new T.HemisphereLight(0xb7cbff,arenaOptions.legacy?0x6b627a:0x708281,arenaOptions.legacy?1.39:1.50));
+ const sun=new T.DirectionalLight(0xffdfb8,arenaOptions.legacy?2.92:2.66);sun.position.set(-14,29,9);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.camera.near=1;sun.shadow.camera.far=80;sun.shadow.bias=-.001;sun.shadow.normalBias=arenaOptions.legacy?.045:.028;sun.shadow.radius=2.4;scene.add(sun);scene.add(sun.target);
+ const motes=createSkyMotes(scene,!arenaOptions.legacy);
  let bloom:ReturnType<typeof createSkyBloom>|undefined;
  const geometry:T.BufferGeometry[]=[],materials:T.Material[]=[];
  const geo=<G extends T.BufferGeometry>(g:G)=>{geometry.push(g);return g;};
@@ -46,13 +47,13 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  let comet:Awaited<ReturnType<typeof import('./approved-comet.mjs')['createCometFlame']>>|undefined;
  const comets=new Map<number,number>();
  const publishProgress=()=>{
-  if(!loading||!totalAssets)return;
+  if(!loading)return;
   onProgress?.(subscribed+Number(arenaDone)+Number(cometDone),totalAssets+2);
   if(arenaDone&&cometDone&&subscribed===totalAssets&&(failedAssets||arenaFailed||cometFailed))onFailure('Часть 3D-ресурсов не загрузилась. Для них используются облегчённые модели.');
  };
  const library=createFigureLibrary((ready,total,failed)=>{subscribed=ready;totalAssets=total;failedAssets=failed;publishProgress();},initialQuality);
  const effects=expansionEffects(scene);
- const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;publishProgress();},initialQuality);
+ const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;arenaOptions.onArenaLoaded?.(ok);publishProgress();},arenaOptions.initialUltra?'ultra':initialQuality,arenaOptions.legacy);
  function preload(){
   if(loading)return;
   loading=true;library.preload(initialFigures);
@@ -80,7 +81,23 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  const disposeImported=(root:T.Object3D)=>root.traverse(node=>{if(node instanceof T.Mesh){node.geometry.dispose();for(const m of Array.isArray(node.material)?node.material:[node.material])m.dispose();}});
  new GLTFLoader().load('/royale/3d/citadel-crystal.glb',gltf=>{if(disposed){disposeImported(gltf.scene);return;}gltf.scene.traverse(node=>{if(node instanceof T.Mesh){importedGeos.add(node.geometry);for(const m of Array.isArray(node.material)?node.material:[node.material])importedMats.add(m);}});for(const [x,z] of [[-8,-16],[8,16]]){const model=gltf.scene.clone(true);model.position.set(x,.17,z);crystalRoot.add(model);const mixer=new T.AnimationMixer(model);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());mixers.push(mixer);}},undefined,()=>{if(!disposed)onFailure('Декоративная GLB-модель не загрузилась; бой доступен.');});
  const stopWatchingContext=watchContextLoss(canvas,()=>{if(!disposed)onFailure('WebGL-контекст потерян. Попробуйте восстановить 3D-кадр.');});
- function quality(mode:ArenaQuality){if(lastQuality===mode)return;lastQuality=mode;const high=mode==='high';library.setKnightQuality(mode);renderer.shadowMap.enabled=mode!=='low';sun.castShadow=mode!=='low';sun.shadow.mapSize.set(high?1024:512,high?1024:512);sun.shadow.map?.dispose();sun.shadow.map=null;renderer.shadowMap.needsUpdate=true;renderer.setPixelRatio(Math.min(dpr,mode==='low'?1:high?2:1.5));renderer.setSize(width,height,false);if(high&&renderer.extensions.has('EXT_color_buffer_float')){bloom??=createSkyBloom(renderer,scene,camera);bloom.resize(width,height,dpr);}world.setQuality(mode as 'low'|'medium'|'high');sky.setQuality(mode);if(mode!=='low')preload();}
+ function quality(mode:ArenaQuality,ultra=false){
+  const detail:ArenaDetail=ultra&&mode==='high'&&!arenaOptions.legacy?'ultra':mode;
+  if(lastQuality===detail)return;
+  lastQuality=detail;
+  const high=mode==='high', shadowSize=detail==='ultra'?1536:high?1024:512;
+  library.setKnightQuality(mode);
+  renderer.shadowMap.enabled=mode!=='low';sun.castShadow=mode!=='low';
+  sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;
+  renderer.shadowMap.needsUpdate=true;
+  renderer.setPixelRatio(Math.min(dpr,mode==='low'?1:detail==='ultra'?2:high?1.75:1.5));
+  renderer.setSize(width,height,false);
+  if(high&&renderer.extensions.has('EXT_color_buffer_float')){
+   bloom??=createSkyBloom(renderer,scene,camera);bloom.resize(width,height,detail==='ultra'?dpr:Math.min(dpr,1.5));
+  }
+  world.setQuality(mode);sky.setQuality(detail);
+  if(mode!=='low')preload();
+ }
  if(!startLow)preload();
  function present(entry:Figure,pose:Parameters<ModelRig['animate']>[0],low:boolean){
   const {rig,unit}=entry;
@@ -105,9 +122,16 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  let lastHand:Battle['hand']=[];
  let lastBotHand:Battle['botHand']=[];
  return{
- resize(w,h,pixelRatio,safeTop){width=Math.max(1,w);height=Math.max(1,h);dpr=pixelRatio;renderer.setPixelRatio(Math.min(dpr,lastQuality==='low'?1:lastQuality==='medium'?1.5:2));renderer.setSize(width,height,false);bloom?.resize(width,height,dpr);fitBattleCamera(camera,width/height);healthOverlay.resize(width,height,dpr,safeTop);},
+ resize(w,h,pixelRatio,safeTop){width=Math.max(1,w);height=Math.max(1,h);dpr=pixelRatio;renderer.setPixelRatio(Math.min(dpr,lastQuality==='low'?1:lastQuality==='medium'?1.5:lastQuality==='high'?1.75:2));renderer.setSize(width,height,false);bloom?.resize(width,height,dpr);fitBattleCamera(camera,width/height);
+  if(arenaOptions.focus){
+   const [x,y,z,span]=arenaOptions.focus;
+   camera.position.set(x+4,y+11,z+15);camera.lookAt(x,y,z);
+   camera.top=span/2;camera.bottom=-span/2;camera.left=-span*width/height/2;camera.right=-camera.left;
+   camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  }
+  healthOverlay.resize(width,height,dpr,safeTop);},
  pick(x,y,rect):GroundPoint|null{if(disposed||!rect.width||!rect.height)return null;pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);if(!ray.ray.intersectPlane(ground,intersection))return null;const result=worldToGame(intersection.x,intersection.z);return result.x>=0&&result.x<=420&&result.y>=0&&result.y<=720?result:null;},
- render(f:ViewFrame){if(disposed||renderer.getContext().isContextLost())return;const state=f.battle,time=state.tick+f.alpha+(f.finishTicks??0),seconds=time/20,resolved=f.lowQuality||f.quality==='low'?'low':f.quality==='medium'?'medium':'high';const dt=T.MathUtils.clamp(seconds-previousTime,0,.1);previousTime=seconds;quality(resolved);healthOverlay.begin(performance.now(),f.reducedMotion);effects.begin(seconds,f.quietEffects?'quiet':f.ultraEffects&&resolved==='high'?'ultra':resolved,f.reducedMotion);sky.update(seconds,f.reducedMotion);world.root.visible=!sky.active();crystalRoot.visible=!sky.active()&&resolved!=='low';if(world.root.visible)world.animate(time,f.reducedMotion);mixers.forEach(m=>m.setTime(f.reducedMotion?0:seconds));
+ render(f:ViewFrame){if(disposed||renderer.getContext().isContextLost())return;const state=f.battle,time=state.tick+f.alpha+(f.finishTicks??0),seconds=time/20,resolved=f.lowQuality||f.quality==='low'?'low':f.quality==='medium'?'medium':'high';const dt=T.MathUtils.clamp(seconds-previousTime,0,.1);previousTime=seconds;quality(resolved,f.ultraEffects);healthOverlay.begin(performance.now(),f.reducedMotion);effects.begin(seconds,f.quietEffects?'quiet':f.ultraEffects&&resolved==='high'?'ultra':resolved,f.reducedMotion);sky.update(seconds,f.reducedMotion||Boolean(f.quietEffects));world.root.visible=!sky.active();crystalRoot.visible=!sky.active()&&resolved!=='low';if(world.root.visible)world.animate(time,f.reducedMotion);mixers.forEach(m=>m.setTime(f.reducedMotion?0:seconds));
   if(resolved!=='low'&&subscribed===totalAssets&&
    (state.hand.some((card,i)=>card!==lastHand[i])||state.botHand.some((card,i)=>card!==lastBotHand[i]))){
    lastHand=[...state.hand];lastBotHand=[...state.botHand];
@@ -237,7 +261,7 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   zone.visible=Boolean(f.selected);if(f.selected){const spell=isSpell(f.selected);zone.position.z=spell?0:9.4;zone.scale.y=spell?34.2/15.4:1;const valid=f.cursor&&canPlace(state,f.selected,f.cursor.x,f.cursor.y);zoneMaterial.color.setHex(spell?0xf2d188:0x95dba9);markerMaterial.color.setHex(valid?0xd1f6b4:0xffa58a);marker.visible=Boolean(f.cursor);if(f.cursor){const p=gameToWorld(f.cursor.x,f.cursor.y);marker.position.set(p.x,.48,p.z);const radius=cards[f.selected].radius*WORLD_SCALE;marker.scale.setScalar(radius/.55);if(ghostCard!==f.selected){clearGhost();if(!spell){ghost=workshop.createUnit(f.selected,'player');ghostCard=f.selected;ghost.root.traverse(node=>{if(node instanceof T.Mesh){const clone=(node.material as T.Material).clone();clone.transparent=true;clone.opacity=.36;clone.depthWrite=false;ghostMaterials.push(clone);node.material=clone;node.castShadow=false;}});scene.add(ghost.root);}}if(ghost){ghost.root.position.set(p.x,.2,p.z);ghost.root.visible=Boolean(valid);ghost.animate({time:seconds,moving:false,attack:0,hit:0,death:0,reducedMotion:f.reducedMotion});ghost.root.scale.multiplyScalar(scaleOf(f.selected));}}}else{marker.visible=false;if(ghost)clearGhost();}
   if(comet){if(resolved==='low'||f.reducedMotion||f.quietEffects){comet.reset();comets.clear();}
    else{comet.update(seconds);for(const [id,end] of comets)if(seconds>=end)comets.delete(id);}}
-  for(const tower of state.towers){
+  for(const tower of arenaOptions.focus?[]:state.towers){
    const {position}=turrets.get(tower.id)!.rig.root;
    const top=tower.kind==='king'?(sky.active()?4.96:3.95):3.07;
    healthOverlay.draw(tower,position.x,top,position.z);

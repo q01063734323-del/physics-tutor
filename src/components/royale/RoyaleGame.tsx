@@ -119,7 +119,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const healthFont=displayFont ? `${displayFont}, sans-serif` : undefined;
    const view=module.create3DView(element,overlay,match.arena,report,(ready,total)=>{
     if(!cancelled)setViewLoading((initial==='low'||ready===total)?null:Math.round(ready/total*100));
-   },initial,startingFigures,healthFont);
+   },initial,startingFigures,healthFont,{initialUltra:!viewRevision&&preferencesRef.current.quality==='ultra'});
    created=view;viewRef.current=view;
    const score=scoreboard.current;
    const topBar=score?.parentElement;

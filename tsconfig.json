@@ -32,7 +32,9 @@
     ".next/teacher-pro-preview/types/**/*.ts",
     ".next/teacher-pro-preview/dev/types/**/*.ts",
     ".next/teacher-pro-v3/types/**/*.ts",
-    ".next/teacher-pro-v3/dev/types/**/*.ts"
+    ".next/teacher-pro-v3/dev/types/**/*.ts",
+    ".next/royale-arena-preview/types/**/*.ts",
+    ".next/royale-arena-preview/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }
