@@ -6,6 +6,10 @@ const palette = {
  player: { bright: '#56d8ff', fill: '#079ded', bottom: '#0a66c9', edge: '#58a8de', pocket: '#142943', badge: '#096bb7' },
  bot: { bright: '#ff8b93', fill: '#f73d56', bottom: '#c7193d', edge: '#d16a7d', pocket: '#43192a', badge: '#be1c3c' },
 };
+const refined = {
+ player: { bright: '#86c3ff', fill: '#3e8cd3', bottom: '#2c5b95', edge: '#6395c4', pocket: '#162a3d', badge: '#24538a' },
+ bot: { bright: '#f88779', fill: '#e74f4d', bottom: '#a82639', edge: '#c97469', pocket: '#43262a', badge: '#ad3437' },
+};
 const ink = '#111829';
 
 function plate(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
@@ -34,11 +38,11 @@ function bake(width: number, height: number, density: number, paint: (ctx: Canva
 }
 
 /** Bakes the frame and enamel once per size band. Each HP update only crops the enamel strip. */
-export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: string, narrow: boolean, density: number) {
+export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: string, narrow: boolean, density: number, revised = false) {
  const badge = narrow ? 13 : 15;
  const guard = narrow ? 29 : 43;
  const king = narrow ? 35 : 51;
- const fontSize = narrow ? 9.5 : 11;
+ const fontSize = revised ? narrow ? 10.5 : 12 : narrow ? 9.5 : 11;
  const font = `800 ${fontSize}px ${fontFamily}`;
  const frameHeight = narrow ? 6 : 7;
  const join = 1;
@@ -49,7 +53,7 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
   inline: { width: king, height: fontSize + 2.5 },
  };
  function chrome(side: Side) {
-  const team = palette[side];
+  const team = (revised?refined:palette)[side];
   function makeTrack(kind: Track) {
    const {width, height} = tracks[kind];
    const lip = kind === 'unit' ? 1 : 1.25;
@@ -57,7 +61,7 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
    const rail = bake(width, height + .6, density, c => {
     c.fillStyle = '#091221';
     plate(c, 0, .6, width, height);
-    c.fillStyle = kind === 'unit' ? team.edge : '#a48654';
+    c.fillStyle = kind === 'unit' ? team.edge : revised?'#6c685b':'#a48654';
     plate(c, 0, 0, width, height);
     c.fillStyle = team.pocket;
     plate(c, lip, lip, innerWidth, innerHeight);
@@ -76,7 +80,7 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
   const tile = bake(badge, badge, density, c => {
    c.fillStyle = '#101827';
    plate(c, 0, 0, badge, badge);
-   c.fillStyle = '#c1a06b';
+   c.fillStyle = revised?'#d2bd94':'#c1a06b';
    plate(c, .55, .4, badge - 1.1, badge - 1.1);
    const enamel = c.createLinearGradient(0, 0, 0, badge);
    enamel.addColorStop(0, team.fill);
@@ -119,9 +123,9 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
    ctx.textBaseline = unit || inline ? 'middle' : 'bottom';
    ctx.lineJoin = 'round';
    ctx.lineWidth = unit ? 1.5 : 2.2;
-   ctx.strokeStyle = unit ? ink : '#090e19';
+   ctx.strokeStyle = unit ? ink : revised?'#20222a':'#090e19';
    ctx.strokeText(label, labelX, labelY, maxWidth);
-   ctx.fillStyle = unit ? '#fffcf3' : '#fff';
+   ctx.fillStyle = unit ? '#fffcf3' : revised?'#fff7e8':'#fff';
    ctx.fillText(label, labelX, labelY, maxWidth);
   },
  };

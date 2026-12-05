@@ -17,6 +17,7 @@ import {ModelWorkshop,type ModelRig} from './models';
 
 import {artDirection,defaultArenaArt,type ArenaArtStyle} from './arena-art';
 import {createLivingObservatory} from './living-observatory';
+import {colorDirection,type ObservatoryDirection} from './observatory-direction';
 import {createUltimateObservatory} from './ultimate-observatory';
 import {createHealthOverlay} from './health-overlay';
 type Figure={rig:ModelRig;art?:NonNullable<ReturnType<ReturnType<typeof createFigureLibrary>['create']>>;height:number;heading:number;gait:number;stride:number;charged:boolean;wasChargeReady:boolean;attackTick:number;unit:Unit;deadAt:number|null;knightTier?:ArenaQuality};
@@ -25,7 +26,7 @@ const strideLength: Partial<Record<CardId, number>> = {
  giant:42, sentinel:36, rider:58, guardians:29, skeletons:19, archers:25, hunters:26,
 };
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
-type ArenaViewOptions={art?:ArenaArtStyle;living?:boolean;ultimate?:boolean;frameIsland?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number,elevation?:number]};
+type ArenaViewOptions={art?:ArenaArtStyle;direction?:ObservatoryDirection;continuousSky?:boolean;revisedHealth?:boolean;living?:boolean;ultimate?:boolean;frameIsland?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number,elevation?:number]};
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
 export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif',arenaOptions:ArenaViewOptions={}):BattleView{
  let renderer:T.WebGLRenderer;
@@ -41,7 +42,7 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  renderer.shadowMap.type=T.PCFShadowMap;
  renderer.shadowMap.autoUpdate=false;
  renderer.info.autoReset=false;
- const camera=createBattleCamera(),healthOverlay=createHealthOverlay(healthCanvas,camera,healthFont),world=createArena(theme),workshop=new ModelWorkshop();scene.add(world.root);
+ const camera=createBattleCamera(),healthOverlay=createHealthOverlay(healthCanvas,camera,healthFont,arenaOptions.revisedHealth),world=createArena(theme),workshop=new ModelWorkshop();scene.add(world.root);
  const ambient=new T.HemisphereLight(0xb7cbff,0x708281,1.50);
  scene.add(ambient);
  const sun=new T.DirectionalLight(0xffdfb8,2.66);sun.position.set(-14,29,9);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.camera.near=1;sun.shadow.camera.far=80;sun.shadow.bias=-.001;sun.shadow.normalBias=.028;sun.shadow.radius=2.4;scene.add(sun);scene.add(sun.target);
@@ -55,6 +56,16 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   if(scene.fog instanceof T.Fog){scene.fog.color.setHex(light.fog);scene.fog.near=61;scene.fog.far=117;}
  }
  if(initialArt!=='v3')styleLights(initialArt);
+ if(arenaOptions.direction){
+  const tone=colorDirection(arenaOptions.direction);
+  ambient.color.setHex(tone.sky);ambient.groundColor.setHex(tone.ground);ambient.intensity=tone.fill;
+  sun.color.setHex(tone.sun);sun.intensity=tone.key;
+  sun.shadow.intensity=.93;
+ }
+ if(arenaOptions.continuousSky){
+  const fog=arenaOptions.direction?colorDirection(arenaOptions.direction).fog:0x9ca9a5;
+  scene.fog=new T.Fog(fog,55,87);
+ }
  let bloom:ReturnType<typeof createSkyBloom>|undefined;
  const geometry:T.BufferGeometry[]=[],materials:T.Material[]=[];
  const geo=<G extends T.BufferGeometry>(g:G)=>{geometry.push(g);return g;};
@@ -73,15 +84,15 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  };
  const library=createFigureLibrary((ready,total,failed)=>{subscribed=ready;totalAssets=total;failedAssets=failed;publishProgress();},initialQuality);
  const effects=expansionEffects(scene);
- const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;publishProgress();},arenaOptions.initialUltra?'ultra':initialQuality,initialArt,ultimateEnabled);
+ const sky=loadSkyArena(scene,ok=>{arenaDone=true;arenaFailed=!ok;publishProgress();},arenaOptions.initialUltra?'ultra':initialQuality,initialArt,ultimateEnabled,arenaOptions.direction);
  const living=livingEnabled?createLivingObservatory(scene,ok=>{
   livingDone=true;publishProgress();
   if(!ok)onFailure('Не удалось загрузить декорации Обсерватории.');
- }):undefined;
+ },arenaOptions.direction):undefined;
  const ultimate=ultimateEnabled?createUltimateObservatory(scene,camera,sky,ok=>{
   ultimateDone=true;publishProgress();
   if(!ok)onFailure('Не удалось загрузить часть окружения Ultimate Polish.');
- }):undefined;
+ },arenaOptions.direction,arenaOptions.continuousSky):undefined;
  function preload(){
   if(loading)return;
   loading=true;library.preload(initialFigures);

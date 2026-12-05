@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {colorDirection,type ObservatoryDirection} from './observatory-direction';
 
 export function refineMeadow(material:T.MeshStandardMaterial) {
   material.onBeforeCompile=shader=>{
@@ -24,9 +25,15 @@ export function refineMeadow(material:T.MeshStandardMaterial) {
   };
 }
 
-export function paintCanal(time:{value:number}) {
+export function paintCanal(time:{value:number},direction?:ObservatoryDirection) {
+  const tones=direction?colorDirection(direction):undefined;
   return new T.ShaderMaterial({
-    uniforms:{uTime:time},
+    uniforms:{
+      uTime:time,uDeep:{value:tones?new T.Color(tones.deepWater):new T.Color(.010,.277,.413)},
+      uShore:{value:tones?new T.Color(tones.shoreWater):new T.Color(.029,.568,.598)},
+      uFoam:{value:tones?new T.Color(tones.glints):new T.Color(.85,.96,.96)},
+      uQuietWater:{value:Number(Boolean(tones))},
+    },
     vertexShader:`
       varying vec2 vCreek;
       void main(){
@@ -35,7 +42,8 @@ export function paintCanal(time:{value:number}) {
       }`,
     fragmentShader:`
       varying vec2 vCreek;
-      uniform float uTime;
+      uniform float uTime, uQuietWater;
+      uniform vec3 uDeep, uShore, uFoam;
       void main(){
         float x=vCreek.x, z=vCreek.y;
         float flow=x-uTime*.82;
@@ -44,15 +52,15 @@ export function paintCanal(time:{value:number}) {
         float edge=smoothstep(.17,.79,abs(z)+.055*sin(x*3.1+z*24.0));
         float shelf=smoothstep(.15,.83,edge);
         float broad=sin(flow*1.98+sin(z*9.0+x*.14)*.59)*.5+.5;
-        vec3 color=mix(vec3(.010,.277,.413),vec3(.029,.568,.598),shelf*.62+broad*.34);
-        color+=vec3(.025,.088,.074)*(ripple*.5+.5);
+        vec3 color=mix(uDeep,uShore,shelf*.62+broad*.34);
+        color+=mix(vec3(.025,.088,.074),vec3(.036,.054,.062),uQuietWater)*(ripple*.5+.5);
         float shore=.80-.018*sin(x*9.0)-.034*sin(x*3.2-uTime*1.5);
         float froth=(1.0-smoothstep(.0,.052,abs(shore-abs(z))))*(.23+.62*smoothstep(-.40,.89,fine));
         float sparkle=smoothstep(.79,.99,ripple)*smoothstep(.50,.96,fine)*(.16+.51*broad);
         float pierDistance=abs(abs(x)-5.0);
         float whirl=(1.0-smoothstep(.0,.047,abs(abs(z)-(.57+sin(flow*12.0+z*15.0)*.05))));
         whirl*=(1.0-smoothstep(1.26,2.45,pierDistance))*smoothstep(.87,1.22,pierDistance);
-        color=mix(color,vec3(.85,.96,.96),min(.91,froth*.78+sparkle*.44+whirl*.39));
+        color=mix(color,uFoam,min(.91,(froth*.78+sparkle*.44+whirl*.39)*(1.0-uQuietWater*.33)));
         gl_FragColor=vec4(color,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

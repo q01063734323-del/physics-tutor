@@ -1,11 +1,13 @@
 'use client';
 import {battleCues} from '@/lib/royale/battle-cues';
-import{useCallback,useEffect,useLayoutEffect,useRef,useState,type PointerEvent}from'react';import type{User}from'firebase/auth';
+import{useCallback,useEffect,useLayoutEffect,useRef,useState,type PointerEvent,type ButtonHTMLAttributes}from'react';import type{User}from'firebase/auth';
 import{resumeTiming}from'@/lib/royale/timeline';
 import{balance,cards,arenas,characterLevel,unifiedBattleVersion,type CardId,type RoyaleSettings,type Tier}from'@/lib/royale/config';import{createBattle,applyCommand,advanceBattle,replayBattle,canPlace,stepBattle,type GameCommand}from'@/lib/royale/engine';
 import{royaleRequest}from'@/lib/royale/client';import{normalizeProfile,rewardMatch,type RoyaleProfile,type VerifiedAnswer}from'@/lib/royale/progress';import{updateLocalRecord,writeLocalRecord}from'@/lib/blitz/storage';import type{BattleView}from'@/lib/royale/presentation';import type{RoyaleSound}from'@/lib/royale/sound';import type{TrainerCheckResult}from'@/lib/trainer-public';
 import type{GameTask,IssuedTask,MatchDescriptor,SavedRun}from'./types';import s from'./Royale.module.css';import{FrameMeter,arenaQuality,initialAutoQuality,stepDownQuality}from'@/lib/royale/quality';import{PreferenceFields,type Preferences}from'./RoyalePreferences';
 import {CardArtwork} from './CardArtwork';
+import {BattleDeck,BattleHeader} from './BattleHud';
+import v from './ObservatoryHud.module.css';
 import { BattleIcon } from './RoyaleBattleIcon';
 import { RoyaleTaskPanel } from './RoyaleTaskPanel';
 import { BattleEnergyBurst } from './BattleEnergyBurst';
@@ -19,6 +21,10 @@ type Props={audio:RoyaleSound;preferences:Preferences;updatePreferences:(patch:P
 function bootBattle(match:MatchDescriptor,draft:SavedRun|null,targetTick=0){const state=draft?replayBattle(match.seed,match.difficulty,match.deck,match.levels,draft.commands,draft.tick,match.version):createBattle(match.seed,match.difficulty,match.deck,match.levels,match.version);if(draft?.forfeit)state.result='loss';if(!state.result&&targetTick>state.tick)advanceBattle(state,targetTick);return state;}
 export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft,catalog,settings,profile,storageKey,profileKey,onProfile,onReturn,onRematch,onDeck}:Props){
  const paused=useRef(false);
+ const drag=useRef<{id:number;card:CardId;x:number;y:number;started:boolean}|null>(null);
+ const dragGhost=useRef<HTMLDivElement>(null), suppressClick=useRef(false);
+ const [dragging,setDragging]=useState<{card:CardId;x:number;y:number}|null>(null);
+
  const [viewLoading,setViewLoading]=useState<number|null>(null),[placementPending,setPlacementPending]=useState(false);
  const [graphicsFailure,setGraphicsFailure]=useState(false),[viewRevision,setViewRevision]=useState(0);
  const viewRef=useRef<BattleView|null>(null);
@@ -120,7 +126,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const healthFont=displayFont ? `${displayFont}, sans-serif` : undefined;
    const view=module.create3DView(element,overlay,match.arena,report,(ready,total)=>{
     if(!cancelled)setViewLoading((initial==='low'||ready===total)?null:Math.round(ready/total*100));
-   },initial,startingFigures,healthFont,{initialUltra:!viewRevision&&preferencesRef.current.quality==='ultra'});
+   },initial,startingFigures,healthFont,{initialUltra:!viewRevision&&preferencesRef.current.quality==='ultra',direction:'royal',continuousSky:true,revisedHealth:true});
    created=view;viewRef.current=view;
    const score=scoreboard.current;
    const topBar=score?.parentElement;
@@ -177,6 +183,53 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  useEffect(()=>{if(hud.result&&!taskBusy&&!finishedOnce.current){finishedOnce.current=true;queueMicrotask(()=>{setAudioOpen(false);void finalize();});}},[hud.result,taskBusy,finalize]);
  function choose(card:CardId){setPlacementPending(false);const battle=battleRef.current!;if(battle.result||hud.catchingUp)return;setSelected(card);selectedRef.current=card;canvas.current?.focus({preventScroll:true});setMessage('Выберите точку на своей стороне и подтвердите размещение. Заклинания доступны по всему полю.');audio.play('select');}
  function deploy(x:number,y:number){const battle=battleRef.current!;const card=selectedRef.current;if(!card||battle.result||hud.catchingUp)return;if(battle.energy<cards[card].cost){setMessage('Недостаточно энергии. Решите задачу, чтобы пополнить запас.');return;}if(!canPlace(battle,card,x,y)){setMessage('Выберите свободное место на своей стороне, вне башен.');return;}const command:GameCommand={tick:battle.tick,kind:'deploy',card,x:Math.round(x*10)/10,y:Math.round(y*10)/10};if(applyCommand(battle,command)){commands.current.push(command);selectedRef.current=null;setSelected(null);setPlacementPending(false);setHud(previous=>({...previous,energy:battle.energy,hand:[...battle.hand]}));setMessage(`${cards[card].name}: на арене`);void store();}}
+ function dragTarget(clientX:number,clientY:number){
+  const element=canvas.current;
+  if(!element||!viewRef.current)return null;
+  const rect=element.getBoundingClientRect();
+  if(clientX<rect.left||clientX>rect.right||clientY<rect.top||clientY>rect.bottom)return null;
+  return viewRef.current.pick(clientX,clientY,rect);
+ }
+ function cardInteractions(card:CardId):ButtonHTMLAttributes<HTMLButtonElement>{
+  function finish(event:PointerEvent<HTMLButtonElement>,released:boolean){
+   const current=drag.current;
+   if(!current||current.id!==event.pointerId)return;
+   drag.current=null;
+   if(!current.started)return;
+   setDragging(null);
+   if(!released)return;
+   const point=dragTarget(event.clientX,event.clientY);
+   if(point){cursor.current=point;setPlacementPending(true);}
+  }
+  return {
+   onPointerDown(event){
+    if(!event.isPrimary||event.button!==0)return;
+    suppressClick.current=false;
+    drag.current={id:event.pointerId,card,x:event.clientX,y:event.clientY,started:false};
+    event.currentTarget.setPointerCapture(event.pointerId);
+   },
+   onPointerMove(event){
+    const current=drag.current;
+    if(!current||current.id!==event.pointerId)return;
+    if(!current.started&&Math.hypot(event.clientX-current.x,event.clientY-current.y)<9)return;
+    if(!current.started){
+     current.started=true;suppressClick.current=true;
+     choose(current.card);setDragging({card:current.card,x:event.clientX,y:event.clientY});
+    }
+    const point=dragTarget(event.clientX,event.clientY);
+    if(point)cursor.current=point;
+    const ghost=dragGhost.current;
+    if(ghost){ghost.style.left=`${event.clientX}px`;ghost.style.top=`${event.clientY}px`;}
+   },
+   onPointerUp:event=>finish(event,true),
+   onPointerCancel:event=>finish(event,false),
+   onLostPointerCapture:event=>finish(event,false),
+   onClick(event){
+    if(event.detail&&suppressClick.current){suppressClick.current=false;return;}
+    choose(card);
+   },
+  };
+ }
  function pick(event:PointerEvent<HTMLCanvasElement>){const rect=event.currentTarget.getBoundingClientRect();return viewRef.current?.pick(event.clientX,event.clientY,rect)||null;}
  function place(event:PointerEvent<HTMLCanvasElement>){event.preventDefault();const point=pick(event);if(!point){if(selectedRef.current)setMessage('Коснитесь игровой площадки на острове.');return;}cursor.current=point;if(selectedRef.current)setPlacementPending(true);}
  function movePreview(event:PointerEvent<HTMLCanvasElement>){if(selectedRef.current&&!placementPending){const point=pick(event);if(point)cursor.current=point;}}
@@ -214,41 +267,14 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  const questionSeconds = feedback || (!task && !taskBusy) ? 0 :
   Math.max(0, Math.ceil(Math.min(balance.focusPerQuestionSeconds - hud.questionFocus, hud.focus)));
  return (
-  <main ref={gameRoot} className={`${s.game} ${b.game}`} data-graphics="3d" data-task={lessonOpen}
+  <main ref={gameRoot} className={`${s.game} ${b.game} ${v.shell}`} data-hud="v7" data-deck="wood" data-horizon="v7" data-direction="royal" data-graphics="3d" data-task={lessonOpen}
     data-viewport={theater} data-card-selected={Boolean(selected)}>
-   <header className={b.topBar} inert={mobile && lessonOpen}>
-    <div className={b.wordmark} role="img" aria-label="Physics Royale">
-     <div className={b.crest}><BattleIcon name="atom"/></div>
-     <div aria-hidden="true">PHYSICS<span>ROYALE</span></div>
-    </div>
-    <div ref={scoreboard} className={b.scoreboard}>
-     <div className={b.team} data-team="player" aria-label="Башни, разрушенные игроком">
-      <BattleIcon name="crown"/><b key={hud.scorePlayer}>{hud.scorePlayer}</b>
-     </div>
-     <div className={b.clock} aria-label="Осталось времени" data-urgent={seconds <= 30}>
-      <span key={seconds}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</span>
-     </div>
-     <div className={b.team} data-team="opponent" aria-label="Башни, разрушенные соперником">
-      <b key={hud.scoreBot}>{hud.scoreBot}</b><BattleIcon name="crown"/>
-     </div>
-    </div>
-    <div className={b.toolbar}>
-     <button type="button" className={b.iconButton} onClick={() => {
-      setStatsOpen(!statsOpen); setAudioOpen(false);
-     }} aria-expanded={statsOpen} aria-label="Статистика матча" title="Статистика матча"><BattleIcon name="stats"/></button>
-     <button type="button" className={b.iconButton} onClick={() => {
-      setAudioOpen(!audioOpen); setStatsOpen(false);
-     }} aria-expanded={audioOpen} aria-label="Настройки звука и графики" title="Настройки"><BattleIcon name="settings"/></button>
-     <button type="button" className={b.iconButton} onClick={() => void toggleFullscreen()}
-       aria-pressed={fullscreen || theater} aria-label={fullscreen || theater ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим'}
-       title={fullscreen || theater ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим'}>
-      <BattleIcon name={fullscreen || theater ? 'shrink' : 'fullscreen'}/>
-     </button>
-     <button type="button" className={b.iconButton} onClick={quit} aria-label={match.practice ? 'Пауза' : 'Меню'}
-      title={match.practice ? 'Пауза' : 'Меню'}><BattleIcon name="pause"/></button>
-    </div>
-   </header>
-   <section className={b.battlefield} aria-label={arena.name} inert={mobile && lessonOpen}>
+   <BattleHeader seconds={seconds} scorePlayer={hud.scorePlayer} scoreBot={hud.scoreBot} scoreboard={scoreboard}
+    inert={mobile&&lessonOpen} statsOpen={statsOpen} settingsOpen={audioOpen} fullscreen={fullscreen||theater}
+    practice={match.practice} onStats={()=>{setStatsOpen(!statsOpen);setAudioOpen(false);}}
+    onSettings={()=>{setAudioOpen(!audioOpen);setStatsOpen(false);}}
+    onFullscreen={()=>void toggleFullscreen()} onPause={quit}/>
+   <section className={b.battlefield} data-hud-part="field" aria-label={arena.name} inert={mobile && lessonOpen}>
     <canvas key={viewRevision} ref={canvas} className={b.arena} role="application" tabIndex={0}
      aria-label="Арена Physics Royale. Выберите карту; стрелками перемещайте прицел, Enter размещает войско."
      onPointerDown={place} onPointerMove={movePreview} onKeyDown={event => {
@@ -268,8 +294,12 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     </div>}
     {hud.catchingUp && <p className={b.battleNotice} role="status">Восстанавливаем ход боя…</p>}
    </section>
-   <section className={b.dock} aria-label="Карты и энергия" inert={mobile && lessonOpen}>
-    {selected ? <div className={b.placement}>
+   <BattleDeck hand={hud.hand} energy={hud.energy} selected={selected} dragging={dragging?.card}
+    upgraded={match.version===unifiedBattleVersion} level={card=>characterLevel(match.levels[card])}
+    disabled={Boolean(hud.result)||hud.catchingUp} inert={mobile&&lessonOpen}
+    lessonOpen={lessonOpen} rewards={settings.rewards} energyRef={energyRef} earned={earned}
+    onSolve={openTask} cardProps={cardInteractions}>
+    {selected ? <div className={b.placement} data-deck-part="placement">
      <button type="button" className={b.goldButton}
       disabled={graphicsFailure || (!placementPending && hud.energy >= cards[selected].cost) || hud.catchingUp || Boolean(hud.result)}
       onClick={() => {
@@ -281,34 +311,11 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
      <button type="button" className={b.iconButton} aria-label="Отменить выбор карты" onClick={() => {
       selectedRef.current = null; setSelected(null); setPlacementPending(false);
      }}><BattleIcon name="close"/></button>
-    </div> : message && !lessonOpen && <p className={b.dockNotice} role="status">{message}</p>}
+    </div> : message && !lessonOpen && <p className={b.dockNotice} data-deck-part="notice" role="status">{message}</p>}
     {selected && message && !lessonOpen && <p className={b.srOnly} role="status">{message}</p>}
-    <div className={b.hand} aria-label="Четыре активные карты">
-     {hud.hand.map(card => <button type="button" className={b.card} key={card}
-      data-card={card} data-unaffordable={hud.energy < cards[card].cost} aria-pressed={selected === card}
-      aria-label={`${cards[card].name}${match.version===unifiedBattleVersion ? `, уровень ${characterLevel(match.levels[card])}` : ''}, ${cards[card].cost} энергии${hud.energy < cards[card].cost ? `, не хватает ${cards[card].cost - hud.energy}` : ''}`}
-      disabled={Boolean(hud.result) || hud.catchingUp} onClick={() => choose(card)}>
-      <CardArtwork id={card}/><span className={b.cardCost}>{cards[card].cost}</span>
-      {match.version===unifiedBattleVersion && <span className={b.cardLevel} aria-hidden="true">Ур. {characterLevel(match.levels[card])}</span>}
-      {hud.energy < cards[card].cost && <span className={b.cardDeficit} aria-hidden="true">−{cards[card].cost - hud.energy}</span>}
-      <b>{cards[card].name}</b>
-     </button>)}
-    </div>
-    <div className={b.energy} ref={energyRef} data-earned={earned > 0}>
-     <div className={b.energyGem}><BattleIcon name="energy"/></div>
-     <span className={b.energyNumber}><b>{hud.energy}</b><small> / {balance.maxEnergy}</small></span>
-     <div className={b.energySegments} role="meter" aria-label="Энергия" aria-valuemin={0}
-      aria-valuemax={balance.maxEnergy} aria-valuenow={hud.energy}>
-      {Array.from({length: balance.maxEnergy}, (_, index) => <i key={index} data-filled={hud.energy > index}/>)}
-     </div>
-    </div>
-    <button type="button" className={`${b.goldButton} ${b.solve}`}
-     data-needs-energy={hud.hand.some(card => hud.energy < cards[card].cost)}
-     aria-controls="royale-task" aria-expanded={lessonOpen} disabled={Boolean(hud.result) || hud.catchingUp} onClick={openTask}>
-     <i aria-hidden="true"><BattleIcon name="atom"/></i>
-     <span><b>Решить задачу</b><small>+{settings.rewards.easy} / +{settings.rewards.medium} / +{settings.rewards.hard}</small></span>
-    </button>
-   </section>
+   </BattleDeck>
+   {dragging&&<div ref={dragGhost} className={v.dragGhost} aria-hidden="true"
+     style={{left:dragging.x,top:dragging.y}}><CardArtwork id={dragging.card}/></div>}
    <RoyaleTaskPanel open={lessonOpen} mobile={mobile} task={task} feedback={feedback} input={input}
     busy={taskBusy} ended={Boolean(outcome)} earned={earned} message={panel ? message : ''}
     slow={hud.slow} questionSeconds={questionSeconds} matchSeconds={Math.ceil(hud.focus)} catalog={catalog}
@@ -317,14 +324,14 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     onExamNumber={setExamNumber} onNewOnly={setNewOnly} onInput={value => { setInput(value); typedRef.current = value; }}
     onCheck={() => void check()} onNext={() => void loadTask()} onClose={closeTask}/>
    {earned > 0 && <BattleEnergyBurst from={rewardRef} to={energyRef} mobile={mobile} amount={earned}/>}
-   {audioOpen && !outcome && <section className={b.popover} aria-label="Звук и графика"
+   {audioOpen && !outcome && <section className={b.popover} data-hud-part="popover" aria-label="Звук и графика"
     onKeyDown={event => { if (event.key === 'Escape') setAudioOpen(false); }}>
     <div className={b.popoverHeading}><h2>Звук и графика</h2>
      <button type="button" className={b.iconButton} onClick={() => setAudioOpen(false)} aria-label="Закрыть настройки"><BattleIcon name="close"/></button>
     </div>
     <PreferenceFields value={preferences} onChange={updatePreferences}/>
    </section>}
-   {statsOpen && !outcome && <section className={b.popover} aria-label="Статистика матча"
+   {statsOpen && !outcome && <section className={b.popover} data-hud-part="popover" aria-label="Статистика матча"
     onKeyDown={event => { if (event.key === 'Escape') setStatsOpen(false); }}>
     <div className={b.popoverHeading}><h2>Статистика матча</h2>
      <button type="button" className={b.iconButton} onClick={() => setStatsOpen(false)} aria-label="Закрыть статистику"><BattleIcon name="close"/></button>

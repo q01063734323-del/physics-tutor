@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import type {ObservatoryFeedback, ObservatoryOptions} from '../presentation';
+import {colorDirection,tintPigment,type ObservatoryDirection} from './observatory-direction';
 import type {ArenaQuality} from './arena-model';
 
 const defaults: ObservatoryOptions = {decor:true,motion:true,particles:true,reactions:true,waterfalls:true};
@@ -65,7 +66,7 @@ function release(root:T.Object3D) {
   root.removeFromParent();
 }
 
-export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) {
+export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void,direction?:ObservatoryDirection) {
   const motions:Motion[]=[];
   const islands:{node:T.Object3D;x:number;y:number;z:number}[]=[];
   let islandFit=0;
@@ -93,6 +94,8 @@ export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) 
     if(disposed){release(gltf.scene);return;}
     active=gltf.scene;
     const replaced=new Set<T.Material>();
+    const adjusted=new Set<T.Material>();
+    const tones=direction?colorDirection(direction):undefined;
     const spill=flowingWater(time,true), pool=flowingWater(time,false);
     let usedSpill=false,usedPool=false;
     active.traverse(node=>{
@@ -105,6 +108,12 @@ export function createLivingObservatory(scene:T.Scene, done:(ok:boolean)=>void) 
       if(!(node instanceof T.Mesh))return;
       const paint=node.material as T.MeshStandardMaterial;
       node.receiveShadow=false;
+      if(tones&&!adjusted.has(paint)){
+        adjusted.add(paint);
+        if(/^(Meadow crown|Leafy canopy)/.test(paint.name))tintPigment(paint,[tones.foliage,.48,.93]);
+        else if(paint.name.startsWith('Buffed brass'))tintPigment(paint,[tones.brass,.36,.88]);
+        else if(paint.name.startsWith('Limewash'))tintPigment(paint,[tones.stone,.39,.96]);
+      }
       if(paint.name.startsWith('V5 Water')){
         const isSpill=node.name.startsWith('V5_Waterfall')&&!node.name.includes('_pool');
         if(isSpill){usedSpill=true;node.renderOrder=3;}else usedPool=true;

@@ -976,3 +976,6 @@
 .card[data-unaffordable="true"] .cardLevel { top:24px; }
 
 .multilineSolution { white-space: pre-line; }
+
+.deckControls { display: contents; }
+.deckFitting { display: none; }

@@ -5,7 +5,7 @@ import { createHealthSkin } from './health-skin';
 type DisplayedHealth = { fraction: number; frame: number };
 
 /** One screen-space canvas for the whole arena. World anchors use the same camera as the models. */
-export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, fontFamily: string) {
+export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, fontFamily: string, revised = false) {
  const ctx = canvas.getContext('2d');
  if (!ctx) throw Error('Canvas 2D недоступен для индикаторов арены.');
  const anchor = new Vector3();
@@ -46,7 +46,7 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
    const compact = w <= 480;
    const scale = Math.min(dpr, 2);
    if (!skin || compact !== narrow || scale !== skinDensity) {
-    skin = createHealthSkin(ctx, fontFamily, compact, scale);
+    skin = createHealthSkin(ctx, fontFamily, compact, scale, revised);
     skinDensity = scale;
    }
    narrow = compact;

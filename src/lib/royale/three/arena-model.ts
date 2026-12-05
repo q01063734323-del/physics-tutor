@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import type {Tower} from '../engine';
 import {applyArenaMaterials, type ArenaArtStyle} from './arena-art';
+import {paintBaseMaterial,type ObservatoryDirection} from './observatory-direction';
 import {refineMeadow} from './observatory-surfaces';
 import {createWaterfallAlpha} from './waterfall-alpha';
 
@@ -24,7 +25,7 @@ type LoadedArena={
  caustics:T.Object3D[];
 };
 
-export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,style:ArenaArtStyle,ultimate=false) {
+export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,style:ArenaArtStyle,ultimate=false,direction?:ObservatoryDirection) {
  const v3=style==='v3';
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const pending=new Set<ArenaDetail>();
@@ -118,6 +119,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
     if(active)release(active);
     active=model;activeDetail=next;
     if(style!=='v3')applyArenaMaterials(model.materials,style);
+    if(direction)for(const material of model.materials)paintBaseMaterial(material,direction);
     scene.add(model.root);
     lastTime=-1;shadowsDirty=true;
     report(true);

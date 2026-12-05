@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import type {ObservatoryOptions} from '../presentation';
 import type {ArenaQuality, loadSkyArena} from './arena-model';
+import {colorDirection,tintPigment,type ObservatoryDirection} from './observatory-direction';
 import {paintCanal,paintRunoff} from './observatory-surfaces';
 
 const assetPath='/royale/observatory-v6/';
@@ -123,10 +124,12 @@ function detailsOfGrass(template:T.Mesh){
   return {mesh,dispose(){mesh.removeFromParent();mesh.dispose();blade.dispose();paint.dispose();}};
 }
 
-export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCamera,base:ReturnType<typeof loadSkyArena>,done:(ok:boolean)=>void){
-  const time={value:0}, canal=paintCanal(time), runoff=paintRunoff(time);
-  const skies=atmosphere(scene,camera);
+export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCamera,base:ReturnType<typeof loadSkyArena>,done:(ok:boolean)=>void,direction?:ObservatoryDirection,continuous=false){
+  const time={value:0}, canal=paintCanal(time,direction), runoff=paintRunoff(time);
+  const tones=direction?colorDirection(direction):undefined;
+  const skies=continuous?undefined:atmosphere(scene,camera);
   const assets=new Set<T.BufferGeometry|T.Material>();
+  const horizonMaterials=new Set<T.MeshStandardMaterial>();
   const horizon:T.Mesh[]=[],foundation:T.Mesh[]=[],ornaments:T.Mesh[]=[],falls:T.Mesh[]=[],farFalls:T.Mesh[]=[];
   const towers:{model:T.Object3D;anchor:string}[]=[];
   let root:T.Group|undefined,texture:T.Texture|undefined,grass:ReturnType<typeof detailsOfGrass>|undefined,shadows:ReturnType<typeof contacts>|undefined;
@@ -140,7 +143,7 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
       if(disposed)texture.dispose();
       else {
         texture.colorSpace=T.SRGBColorSpace;
-        skies.attach(texture);stamp=-1;
+        skies?.attach(texture);stamp=-1;
         shadows=contacts(texture);scene.add(shadows.mesh);
       }
     }
@@ -159,6 +162,15 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
           (node.name.startsWith('V6_Skyline_falls')?farFalls:falls).push(node);
         }else if(/^V6_(Skyline|Horizon)_/.test(node.name)){
           horizon.push(node);
+          if(continuous){
+            const original=node.material as T.MeshStandardMaterial;
+            const distance=node.name.startsWith('V6_Horizon')?.66:.43;
+            const paint=original.clone();
+            paint.color.setHex(0xb9c0c6);
+            tintPigment(paint,[tones?.deeperFog??0x9daaaa,distance,.95]);
+            horizonMaterials.add(paint);assets.add(paint);
+            node.material=paint;
+          }
         }else if(node.name.startsWith('V6_Island_foundation')){
           foundation.push(node);
         }else{
@@ -171,6 +183,18 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
       });
       if(disposed){for(const resource of assets)resource.dispose();assets.clear();}
       else{
+        if(tones)for(const resource of assets){
+          if(!(resource instanceof T.MeshStandardMaterial)||horizonMaterials.has(resource))continue;
+          if(resource.name.startsWith('V6 Forged gold')||resource.name.startsWith('Buffed brass')){
+            tintPigment(resource,[tones.brass,.57,.86]);resource.roughness=.46;
+          }else if(resource.name.startsWith('Limewash')){
+            tintPigment(resource,[tones.stone,.62,.96]);
+          }else if(resource.name.startsWith('Leafy canopy')||resource.name.startsWith('Meadow crown')){
+            tintPigment(resource,[tones.foliage,.56,.88]);
+          }else if(resource.name.startsWith('Flower pigments')){
+            tintPigment(resource,[0xa99588,.36,.74]);
+          }
+        }
         for(const [name,anchors] of towerSlots){
           const slot=root.getObjectByName(T.PropertyBinding.sanitizeNodeName(name));
           if(!slot)continue;
@@ -203,7 +227,7 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
       if(root)root.visible=decor;
       if(stamp!==time.value||previousSky!==distant||previousLow!==low){
         stamp=time.value;previousSky=distant;previousLow=low;
-        skies.update(distant,time.value,low);
+        skies?.update(distant,time.value,low);
       }
       base.setWaterDetail(water?canal:undefined);
       if(grass)grass.mesh.visible=decor&&!low;
@@ -227,7 +251,7 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
       root?.removeFromParent();
       for(const resource of assets)resource.dispose();
       assets.clear();
-      shadows?.dispose();grass?.dispose();skies.dispose();texture?.dispose();
+      shadows?.dispose();grass?.dispose();skies?.dispose();texture?.dispose();
       canal.dispose();runoff.dispose();
     },
   };
