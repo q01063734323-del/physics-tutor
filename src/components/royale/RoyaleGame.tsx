@@ -112,16 +112,11 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    if(cancelled)return;
    const {hand,botHand,units}=battleRef.current!;
    const startingFigures=[...hand,...botHand,...units.map(unit=>unit.card)];
-   const variant=process.env.NEXT_PUBLIC_ROYALE_HUD_PREVIEW==='1'
-    ? new URLSearchParams(window.location.search).get('hud')
-    : null;
-   const healthPreview=variant==='A'||variant==='B'||variant==='C' ? {
-    variant,
-    fontFamily: `${getComputedStyle(element).getPropertyValue('--font-display').trim() || 'system-ui'}, sans-serif`,
-   } as const : undefined;
+   const displayFont=getComputedStyle(element).getPropertyValue('--font-display').trim();
+   const healthFont=displayFont ? `${displayFont}, sans-serif` : undefined;
    const view=module.create3DView(element,overlay,match.arena,report,(ready,total)=>{
     if(!cancelled)setViewLoading((initial==='low'||ready===total)?null:Math.round(ready/total*100));
-   },initial,startingFigures,healthPreview);
+   },initial,startingFigures,healthFont);
    created=view;viewRef.current=view;audio.play('start');
    const score=scoreboard.current;
    const topBar=score?.parentElement;
@@ -129,8 +124,8 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     const box=element.getBoundingClientRect();
     const scoreBottom=score ? score.getBoundingClientRect().bottom-box.top : 0;
     // Keep clearance while the header slides into its final position.
-    const slide=healthPreview && topBar ? Math.max(0, -Number.parseFloat(getComputedStyle(topBar).translate.split(' ').at(1) ?? '0')) : 0;
-    const safeTop=score ? scoreBottom+slide+(healthPreview ? 4 : 2) : 0;
+    const slide=topBar ? Math.max(0, -Number.parseFloat(getComputedStyle(topBar).translate.split(' ').at(1) ?? '0')) : 0;
+    const safeTop=score ? scoreBottom+slide+9 : 0;
     view.resize(box.width,box.height,Math.min(devicePixelRatio||1,2),safeTop);
    };
    resize();observer=new ResizeObserver(resize);observer.observe(element);
