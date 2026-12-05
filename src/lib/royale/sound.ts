@@ -1,5 +1,5 @@
 import { createBattleAudio } from './battle-audio';
-import type { BattleCue } from './battle-cues';
+import type { BattleCue, BattleVoice } from './battle-cues';
 import { soundtrack, soundtrackPath, type Track } from './soundtrack';
 
 const transition = 1.75;
@@ -73,6 +73,7 @@ export class RoyaleSound {
         this.interfaceBus.connect(this.masterBus);
         this.masterBus.connect(limiter).connect(context.destination);
         this.arenaAudio = createBattleAudio(context, this.effectsBus);
+        this.arenaAudio.atmosphere(this.desired === 'arena');
         context.addEventListener('statechange', this.stateChanged);
       }
       const context = this.context;
@@ -99,8 +100,13 @@ export class RoyaleSound {
     if (!this.hidden && this.context) this.unlock();
   };
 
+  prepareBattle(voices: readonly BattleVoice[]) {
+    this.arenaAudio?.prepare(['tower-guard', 'tower-king', ...voices]);
+  }
+
   stopBattle() {
     this.arenaAudio?.stop();
+    this.arenaAudio?.atmosphere(false);
   }
 
   battle(cue: BattleCue) {
@@ -111,7 +117,10 @@ export class RoyaleSound {
 
   scene(track?: Track) {
     if (this.desired === track) return;
+    const leavingArena = this.desired === 'arena' && track !== 'menu';
     this.desired = track;
+    this.arenaAudio?.atmosphere(track === 'arena');
+    if (leavingArena && !this.muted && this.master > 0 && this.volume > 0) this.arenaAudio?.stinger('finish');
     this.playedResult = false;
     if (!track && this.voice && this.context) {
       for (const voice of this.voices) this.fade(voice, this.context.currentTime, .3);
@@ -243,6 +252,10 @@ export class RoyaleSound {
     const combat = kind === 'hit' || kind === 'spawn' || kind === 'collapse' || kind === 'fire' || kind === 'start' || kind === 'countdown';
     const bus = combat ? this.effectsBus : this.interfaceBus;
     if (this.hidden || this.muted || this.master <= 0 || !ctx || ctx.state !== 'running' || !bus || (combat ? this.volume : this.ui) <= 0) return;
+    if (kind === 'start' || kind === 'countdown') {
+      this.arenaAudio?.stinger(kind);
+      return;
+    }
     const now = ctx.currentTime;
     if (now - this.lastEffect < .055 && (kind === 'hit' || kind === 'spawn')) return;
     this.lastEffect = now;

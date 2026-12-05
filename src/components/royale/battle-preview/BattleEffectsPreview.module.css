@@ -16,3 +16,4 @@
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .controls .primary{background:#ebc484;color:#1c2335;font-weight:800;border-color:#ffe0a6}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.stage{height:55svh;min-height:310px}.controls{gap:9px;padding:10px}}
+.controls .layers{flex-wrap:wrap}

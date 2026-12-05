@@ -1,0 +1,435 @@
+bank,cue,variation,source files
+knight,spawn,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/drawKnife2.ogg | kenney-rpg/Audio/knifeSlice.ogg
+knight,spawn,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/drawKnife3.ogg | kenney-rpg/Audio/knifeSlice2.ogg
+knight,voice-spawn,1,male-0/RPG Male Adventurer/jump0.wav
+knight,voice-spawn,2,male-0/RPG Male Adventurer/yes0.wav
+knight,attack,1,kenney-rpg/Audio/drawKnife1.ogg | kenney-rpg/Audio/knifeSlice2.ogg | kenney-impact/Audio/impactMetal_medium_002.ogg
+knight,attack,2,kenney-rpg/Audio/drawKnife2.ogg | kenney-rpg/Audio/knifeSlice.ogg | kenney-impact/Audio/impactMetal_medium_003.ogg
+knight,attack,3,kenney-rpg/Audio/drawKnife3.ogg | kenney-rpg/Audio/knifeSlice2.ogg | kenney-impact/Audio/impactMetal_medium_004.ogg
+knight,voice-attack,1,male-0/RPG Male Adventurer/attack0.wav
+knight,voice-attack,2,male-0/RPG Male Adventurer/attack2.wav
+knight,voice-attack,3,male-0/RPG Male Adventurer/attack3.wav
+knight,impact,1,kenney-impact/Audio/impactMetal_medium_000.ogg | kenney-impact/Audio/impactPlate_light_001.ogg | kenney-rpg/Audio/knifeSlice.ogg
+knight,impact,2,kenney-impact/Audio/impactMetal_medium_001.ogg | kenney-impact/Audio/impactPlate_light_002.ogg | kenney-rpg/Audio/knifeSlice2.ogg
+knight,impact,3,kenney-impact/Audio/impactMetal_medium_002.ogg | kenney-impact/Audio/impactPlate_light_003.ogg | kenney-rpg/Audio/knifeSlice.ogg
+knight,voice-impact,1,male-0/RPG Male Adventurer/hurt1.wav
+knight,hit,1,kenney-impact/Audio/impactPlate_light_000.ogg | kenney-rpg/Audio/drawKnife2.ogg
+knight,hit,2,kenney-impact/Audio/impactPlate_light_001.ogg | kenney-rpg/Audio/drawKnife3.ogg
+knight,hit,3,kenney-impact/Audio/impactPlate_light_002.ogg | kenney-rpg/Audio/drawKnife1.ogg
+knight,voice-hit,1,male-0/RPG Male Adventurer/hurt0.wav
+knight,voice-hit,2,male-0/RPG Male Adventurer/hurt1.wav
+knight,voice-hit,3,male-0/RPG Male Adventurer/hurt3.wav
+knight,defeat,1,kenney-impact/Audio/impactPlate_light_000.ogg | kenney-impact/Audio/impactMetal_medium_001.ogg | kenney-rpg/Audio/knifeSlice.ogg | kenney-impact/Audio/impactPlate_light_003.ogg
+knight,voice-defeat,1,male-0/RPG Male Adventurer/death0.wav
+knight,move,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/drawKnife2.ogg
+knight,move,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/drawKnife3.ogg
+knight,move,3,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/drawKnife1.ogg
+archers,spawn,1,kenney-impact/Audio/footstep_grass_000.ogg | kenney-rpg/Audio/creak2.ogg | kenney-rpg/Audio/cloth3.ogg
+archers,spawn,2,kenney-impact/Audio/footstep_grass_001.ogg | kenney-rpg/Audio/creak3.ogg | kenney-rpg/Audio/cloth4.ogg
+archers,voice-spawn,1,female-0/RPG Voice Starter Pack/Type 2/jump1.wav
+archers,voice-spawn,2,female-0/RPG Voice Starter Pack/Type 2/jump3.wav
+archers,attack,1,kenney-rpg/Audio/creak1.ogg | kenney-rpg/Audio/cloth2.ogg | kenney-impact/Audio/impactWood_light_002.ogg
+archers,attack,2,kenney-rpg/Audio/creak2.ogg | kenney-rpg/Audio/cloth3.ogg | kenney-impact/Audio/impactWood_light_003.ogg
+archers,attack,3,kenney-rpg/Audio/creak3.ogg | kenney-rpg/Audio/cloth4.ogg | kenney-impact/Audio/impactWood_light_004.ogg
+archers,voice-attack,1,female-0/RPG Voice Starter Pack/Type 2/attack1.wav
+archers,voice-attack,2,female-0/RPG Voice Starter Pack/Type 2/attack2.wav
+archers,voice-attack,3,female-0/RPG Voice Starter Pack/Type 2/attack3.wav
+archers,impact,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-impact/Audio/impactGeneric_light_001.ogg | kenney-rpg/Audio/cloth3.ogg
+archers,impact,2,kenney-impact/Audio/impactWood_light_001.ogg | kenney-impact/Audio/impactGeneric_light_002.ogg | kenney-rpg/Audio/cloth4.ogg
+archers,impact,3,kenney-impact/Audio/impactWood_light_002.ogg | kenney-impact/Audio/impactGeneric_light_003.ogg | kenney-rpg/Audio/clothBelt.ogg
+archers,voice-impact,1,female-0/RPG Voice Starter Pack/Type 2/damaged2.wav
+archers,hit,1,kenney-impact/Audio/impactGeneric_light_000.ogg | kenney-rpg/Audio/creak2.ogg
+archers,hit,2,kenney-impact/Audio/impactGeneric_light_001.ogg | kenney-rpg/Audio/creak3.ogg
+archers,hit,3,kenney-impact/Audio/impactGeneric_light_002.ogg | kenney-rpg/Audio/creak1.ogg
+archers,voice-hit,1,female-0/RPG Voice Starter Pack/Type 2/damaged1.wav
+archers,voice-hit,2,female-0/RPG Voice Starter Pack/Type 2/damaged2.wav
+archers,voice-hit,3,female-0/RPG Voice Starter Pack/Type 2/damaged3.wav
+archers,defeat,1,kenney-impact/Audio/impactGeneric_light_000.ogg | kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/cloth3.ogg | kenney-impact/Audio/impactGeneric_light_003.ogg
+archers,voice-defeat,1,female-0/RPG Voice Starter Pack/Type 2/damaged3.wav
+archers,move,1,kenney-impact/Audio/footstep_grass_000.ogg | kenney-rpg/Audio/creak2.ogg
+archers,move,2,kenney-impact/Audio/footstep_grass_001.ogg | kenney-rpg/Audio/creak3.ogg
+archers,move,3,kenney-impact/Audio/footstep_grass_002.ogg | kenney-rpg/Audio/creak1.ogg
+giant,spawn,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/dropLeather.ogg | download/break_stone.wav
+giant,spawn,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/dropLeather.ogg | download/break_stone.wav
+giant,voice-spawn,1,orc-0/ORC GROWL.wav
+giant,voice-spawn,2,orc-0/ORC GRUNT 1.wav
+giant,attack,1,kenney-rpg/Audio/dropLeather.ogg | download/break_stone.wav | kenney-impact/Audio/impactMining_002.ogg
+giant,attack,2,kenney-rpg/Audio/dropLeather.ogg | download/break_stone.wav | kenney-impact/Audio/impactMining_003.ogg
+giant,attack,3,kenney-rpg/Audio/dropLeather.ogg | download/break_stone.wav | kenney-impact/Audio/impactMining_004.ogg
+giant,voice-attack,1,orc-0/ORC FIGHT.wav
+giant,voice-attack,2,orc-0/ORC FIGHT 2.wav
+giant,voice-attack,3,orc-0/ORC FIGHT 3.wav
+giant,impact,1,kenney-impact/Audio/impactMining_000.ogg | kenney-impact/Audio/impactPunch_heavy_001.ogg | download/break_stone.wav
+giant,impact,2,kenney-impact/Audio/impactMining_001.ogg | kenney-impact/Audio/impactPunch_heavy_002.ogg | download/break_stone.wav
+giant,impact,3,kenney-impact/Audio/impactMining_002.ogg | kenney-impact/Audio/impactPunch_heavy_003.ogg | download/break_stone.wav
+giant,voice-impact,1,orc-0/ORC GRUNT 3.wav
+giant,hit,1,kenney-impact/Audio/impactPunch_heavy_000.ogg | kenney-rpg/Audio/dropLeather.ogg
+giant,hit,2,kenney-impact/Audio/impactPunch_heavy_001.ogg | kenney-rpg/Audio/dropLeather.ogg
+giant,hit,3,kenney-impact/Audio/impactPunch_heavy_002.ogg | kenney-rpg/Audio/dropLeather.ogg
+giant,voice-hit,1,orc-0/ORC GRUNT 2.wav
+giant,voice-hit,2,orc-0/ORC GRUNT 3.wav
+giant,voice-hit,3,orc-0/ORC GRUNT 4.wav
+giant,defeat,1,kenney-impact/Audio/impactPunch_heavy_000.ogg | kenney-impact/Audio/impactMining_001.ogg | download/break_stone.wav | kenney-impact/Audio/impactPunch_heavy_003.ogg
+giant,voice-defeat,1,orc-0/ORC DIES.wav
+giant,move,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/dropLeather.ogg
+giant,move,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/dropLeather.ogg
+giant,move,3,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/dropLeather.ogg
+skeletons,spawn,1,kenney-impact/Audio/footstep_wood_000.ogg | kenney-rpg/Audio/metalClick.ogg | kenney-rpg/Audio/bookFlip3.ogg
+skeletons,spawn,2,kenney-impact/Audio/footstep_wood_001.ogg | kenney-rpg/Audio/metalClick.ogg | kenney-rpg/Audio/bookFlip1.ogg
+skeletons,voice-spawn,1,download/tiny-0.ogg
+skeletons,voice-spawn,2,download/tiny-3.ogg
+skeletons,attack,1,kenney-rpg/Audio/metalClick.ogg | kenney-rpg/Audio/bookFlip2.ogg | kenney-impact/Audio/impactTin_medium_002.ogg
+skeletons,attack,2,kenney-rpg/Audio/metalClick.ogg | kenney-rpg/Audio/bookFlip3.ogg | kenney-impact/Audio/impactTin_medium_003.ogg
+skeletons,attack,3,kenney-rpg/Audio/metalClick.ogg | kenney-rpg/Audio/bookFlip1.ogg | kenney-impact/Audio/impactTin_medium_004.ogg
+skeletons,voice-attack,1,download/tiny-1.ogg
+skeletons,voice-attack,2,download/tiny-2.ogg
+skeletons,voice-attack,3,download/tiny-0.ogg
+skeletons,impact,1,kenney-impact/Audio/impactTin_medium_000.ogg | kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/bookFlip3.ogg
+skeletons,impact,2,kenney-impact/Audio/impactTin_medium_001.ogg | kenney-impact/Audio/impactWood_light_002.ogg | kenney-rpg/Audio/bookFlip1.ogg
+skeletons,impact,3,kenney-impact/Audio/impactTin_medium_002.ogg | kenney-impact/Audio/impactWood_light_003.ogg | kenney-rpg/Audio/bookFlip2.ogg
+skeletons,voice-impact,1,download/tiny-0.ogg
+skeletons,hit,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-rpg/Audio/metalClick.ogg
+skeletons,hit,2,kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/metalClick.ogg
+skeletons,hit,3,kenney-impact/Audio/impactWood_light_002.ogg | kenney-rpg/Audio/metalClick.ogg
+skeletons,voice-hit,1,download/tiny-2.ogg
+skeletons,voice-hit,2,download/tiny-0.ogg
+skeletons,voice-hit,3,download/tiny-1.ogg
+skeletons,defeat,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-impact/Audio/impactTin_medium_001.ogg | kenney-rpg/Audio/bookFlip3.ogg | kenney-impact/Audio/impactWood_light_003.ogg
+skeletons,voice-defeat,1,download/tiny-3.ogg
+skeletons,move,1,kenney-impact/Audio/footstep_wood_000.ogg | kenney-rpg/Audio/metalClick.ogg
+skeletons,move,2,kenney-impact/Audio/footstep_wood_001.ogg | kenney-rpg/Audio/metalClick.ogg
+skeletons,move,3,kenney-impact/Audio/footstep_wood_002.ogg | kenney-rpg/Audio/metalClick.ogg
+dragon,spawn,1,download/dragon-0.wav | download/wind-0.wav
+dragon,spawn,2,download/dragon-0.wav | download/wind-0.wav
+dragon,voice-spawn,1,monster-0/Monster-Sounds-Volume-2/Monster-1.wav
+dragon,voice-spawn,2,monster-0/Monster-Sounds-Volume-2/Monster-3.wav
+dragon,attack,1,download/dragon-0.wav | download/wind-0.wav | kenney-impact/Audio/impactSoft_heavy_002.ogg
+dragon,attack,2,download/dragon-0.wav | download/wind-0.wav | kenney-impact/Audio/impactSoft_heavy_003.ogg
+dragon,attack,3,download/dragon-0.wav | download/wind-0.wav | kenney-impact/Audio/impactSoft_heavy_004.ogg
+dragon,voice-attack,1,monster-0/Monster-Sounds-Volume-2/Monster-5.wav
+dragon,voice-attack,2,monster-0/Monster-Sounds-Volume-2/Monster-6.wav
+dragon,voice-attack,3,monster-0/Monster-Sounds-Volume-2/Monster-7.wav
+dragon,impact,1,kenney-impact/Audio/impactSoft_heavy_000.ogg | kenney-impact/Audio/impactGlass_light_001.ogg | download/wind-0.wav
+dragon,impact,2,kenney-impact/Audio/impactSoft_heavy_001.ogg | kenney-impact/Audio/impactGlass_light_002.ogg | download/wind-0.wav
+dragon,impact,3,kenney-impact/Audio/impactSoft_heavy_002.ogg | kenney-impact/Audio/impactGlass_light_003.ogg | download/wind-0.wav
+dragon,voice-impact,1,monster-0/Monster-Sounds-Volume-2/monster-10.wav
+dragon,hit,1,kenney-impact/Audio/impactGlass_light_000.ogg | download/dragon-0.wav
+dragon,hit,2,kenney-impact/Audio/impactGlass_light_001.ogg | download/dragon-0.wav
+dragon,hit,3,kenney-impact/Audio/impactGlass_light_002.ogg | download/dragon-0.wav
+dragon,voice-hit,1,monster-0/Monster-Sounds-Volume-2/monster-9.wav
+dragon,voice-hit,2,monster-0/Monster-Sounds-Volume-2/monster-10.wav
+dragon,voice-hit,3,monster-0/Monster-Sounds-Volume-2/monster-11.wav
+dragon,defeat,1,kenney-impact/Audio/impactGlass_light_000.ogg | kenney-impact/Audio/impactSoft_heavy_001.ogg | download/wind-0.wav | kenney-impact/Audio/impactGlass_light_003.ogg
+dragon,voice-defeat,1,monster-0/Monster-Sounds-Volume-2/Monster-8.wav
+dragon,move,1,download/dragon-0.wav
+dragon,move,2,download/dragon-0.wav
+dragon,move,3,download/dragon-0.wav
+mage,spawn,1,kenney-impact/Audio/footstep_grass_000.ogg | kenney-rpg/Audio/bookFlip2.ogg | download/spell-1.ogg
+mage,spawn,2,kenney-impact/Audio/footstep_grass_001.ogg | kenney-rpg/Audio/bookFlip3.ogg | download/spell-1.ogg
+mage,voice-spawn,1,female-0/RPG Voice Starter Pack/Type 3/jump2.wav
+mage,voice-spawn,2,female-0/RPG Voice Starter Pack/Type 3/jump3.wav
+mage,attack,1,kenney-rpg/Audio/bookFlip1.ogg | download/spell-1.ogg | kenney-impact/Audio/impactBell_heavy_002.ogg
+mage,attack,2,kenney-rpg/Audio/bookFlip2.ogg | download/spell-1.ogg | kenney-impact/Audio/impactBell_heavy_003.ogg
+mage,attack,3,kenney-rpg/Audio/bookFlip3.ogg | download/spell-1.ogg | kenney-impact/Audio/impactBell_heavy_004.ogg
+mage,voice-attack,1,female-0/RPG Voice Starter Pack/Type 3/attack1.wav
+mage,voice-attack,2,female-0/RPG Voice Starter Pack/Type 3/attack2.wav
+mage,voice-attack,3,female-0/RPG Voice Starter Pack/Type 3/attack3.wav
+mage,impact,1,kenney-impact/Audio/impactBell_heavy_000.ogg | kenney-impact/Audio/impactGlass_medium_001.ogg | download/spell-1.ogg
+mage,impact,2,kenney-impact/Audio/impactBell_heavy_001.ogg | kenney-impact/Audio/impactGlass_medium_002.ogg | download/spell-1.ogg
+mage,impact,3,kenney-impact/Audio/impactBell_heavy_002.ogg | kenney-impact/Audio/impactGlass_medium_003.ogg | download/spell-1.ogg
+mage,voice-impact,1,female-0/RPG Voice Starter Pack/Type 3/damaged2.wav
+mage,hit,1,kenney-impact/Audio/impactGlass_medium_000.ogg | kenney-rpg/Audio/bookFlip2.ogg
+mage,hit,2,kenney-impact/Audio/impactGlass_medium_001.ogg | kenney-rpg/Audio/bookFlip3.ogg
+mage,hit,3,kenney-impact/Audio/impactGlass_medium_002.ogg | kenney-rpg/Audio/bookFlip1.ogg
+mage,voice-hit,1,female-0/RPG Voice Starter Pack/Type 3/damaged1.wav
+mage,voice-hit,2,female-0/RPG Voice Starter Pack/Type 3/damaged2.wav
+mage,voice-hit,3,female-0/RPG Voice Starter Pack/Type 3/damaged3.wav
+mage,defeat,1,kenney-impact/Audio/impactGlass_medium_000.ogg | kenney-impact/Audio/impactBell_heavy_001.ogg | download/spell-1.ogg | kenney-impact/Audio/impactGlass_medium_003.ogg
+mage,voice-defeat,1,female-0/RPG Voice Starter Pack/Type 3/damaged2.wav
+mage,move,1,kenney-impact/Audio/footstep_grass_000.ogg | kenney-rpg/Audio/bookFlip2.ogg
+mage,move,2,kenney-impact/Audio/footstep_grass_001.ogg | kenney-rpg/Audio/bookFlip3.ogg
+mage,move,3,kenney-impact/Audio/footstep_grass_002.ogg | kenney-rpg/Audio/bookFlip1.ogg
+fireball,spawn,1,download/wind-0.wav | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_002.ogg
+fireball,spawn,2,download/wind-0.wav | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_003.ogg
+fireball,voice-spawn,1,monster-0/Monster-Sounds-Volume-2/monster-12.wav
+fireball,voice-spawn,2,monster-0/Monster-Sounds-Volume-2/monster-11.wav
+fireball,attack,1,download/wind-0.wav | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_002.ogg
+fireball,attack,2,download/wind-0.wav | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_003.ogg
+fireball,attack,3,download/wind-0.wav | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_004.ogg
+fireball,voice-attack,1,monster-0/Monster-Sounds-Volume-2/monster-10.wav
+fireball,voice-attack,2,monster-0/Monster-Sounds-Volume-2/monster-12.wav
+fireball,voice-attack,3,monster-0/Monster-Sounds-Volume-2/monster-13.wav
+fireball,impact,1,bang/cannon_01.ogg | kenney-impact/Audio/impactWood_heavy_001.ogg | download/fire-1.wav
+fireball,impact,2,bang/cannon_02.ogg | kenney-impact/Audio/impactWood_heavy_002.ogg | download/fire-1.wav
+fireball,impact,3,bang/cannon_03.ogg | kenney-impact/Audio/impactWood_heavy_003.ogg | download/fire-1.wav
+fireball,voice-impact,1,monster-0/Monster-Sounds-Volume-2/monster-13.wav
+fireball,hit,1,kenney-impact/Audio/impactWood_heavy_000.ogg | download/wind-0.wav
+fireball,hit,2,kenney-impact/Audio/impactWood_heavy_001.ogg | download/wind-0.wav
+fireball,hit,3,kenney-impact/Audio/impactWood_heavy_002.ogg | download/wind-0.wav
+fireball,voice-hit,1,monster-0/Monster-Sounds-Volume-2/monster-12.wav
+fireball,voice-hit,2,monster-0/Monster-Sounds-Volume-2/monster-13.wav
+fireball,voice-hit,3,monster-0/Monster-Sounds-Volume-2/monster-11.wav
+fireball,defeat,1,kenney-impact/Audio/impactWood_heavy_000.ogg | bang/cannon_02.ogg | download/fire-1.wav | kenney-impact/Audio/impactWood_heavy_003.ogg
+fireball,voice-defeat,1,monster-0/Monster-Sounds-Volume-2/monster-13.wav
+fireball,move,1,download/fire-1.wav | download/wind-0.wav
+fireball,move,2,download/fire-1.wav | download/wind-0.wav
+fireball,move,3,download/fire-1.wav | download/wind-0.wav
+guardians,spawn,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-rpg/Audio/metalPot3.ogg
+guardians,spawn,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-rpg/Audio/metalPot1.ogg
+guardians,voice-spawn,1,male-0/RPG Male Adventurer/yes1.wav
+guardians,voice-spawn,2,male-0/RPG Male Adventurer/jump1.wav
+guardians,attack,1,kenney-rpg/Audio/metalLatch.ogg | kenney-rpg/Audio/metalPot2.ogg | kenney-impact/Audio/impactPlate_medium_002.ogg
+guardians,attack,2,kenney-rpg/Audio/metalLatch.ogg | kenney-rpg/Audio/metalPot3.ogg | kenney-impact/Audio/impactPlate_medium_003.ogg
+guardians,attack,3,kenney-rpg/Audio/metalLatch.ogg | kenney-rpg/Audio/metalPot1.ogg | kenney-impact/Audio/impactPlate_medium_004.ogg
+guardians,voice-attack,1,male-0/RPG Male Adventurer/attack4.wav
+guardians,voice-attack,2,male-0/RPG Male Adventurer/attack5.wav
+guardians,voice-attack,3,male-0/RPG Male Adventurer/attack6.wav
+guardians,impact,1,kenney-impact/Audio/impactPlate_medium_000.ogg | kenney-impact/Audio/impactMetal_heavy_001.ogg | kenney-rpg/Audio/metalPot3.ogg
+guardians,impact,2,kenney-impact/Audio/impactPlate_medium_001.ogg | kenney-impact/Audio/impactMetal_heavy_002.ogg | kenney-rpg/Audio/metalPot1.ogg
+guardians,impact,3,kenney-impact/Audio/impactPlate_medium_002.ogg | kenney-impact/Audio/impactMetal_heavy_003.ogg | kenney-rpg/Audio/metalPot2.ogg
+guardians,voice-impact,1,male-0/RPG Male Adventurer/hurt5.wav
+guardians,hit,1,kenney-impact/Audio/impactMetal_heavy_000.ogg | kenney-rpg/Audio/metalLatch.ogg
+guardians,hit,2,kenney-impact/Audio/impactMetal_heavy_001.ogg | kenney-rpg/Audio/metalLatch.ogg
+guardians,hit,3,kenney-impact/Audio/impactMetal_heavy_002.ogg | kenney-rpg/Audio/metalLatch.ogg
+guardians,voice-hit,1,male-0/RPG Male Adventurer/hurt4.wav
+guardians,voice-hit,2,male-0/RPG Male Adventurer/hurt5.wav
+guardians,voice-hit,3,male-0/RPG Male Adventurer/hurt6.wav
+guardians,defeat,1,kenney-impact/Audio/impactMetal_heavy_000.ogg | kenney-impact/Audio/impactPlate_medium_001.ogg | kenney-rpg/Audio/metalPot3.ogg | kenney-impact/Audio/impactMetal_heavy_003.ogg
+guardians,voice-defeat,1,male-0/RPG Male Adventurer/death1.wav
+guardians,move,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/metalLatch.ogg
+guardians,move,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalLatch.ogg
+guardians,move,3,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/metalLatch.ogg
+spears,spawn,1,kenney-impact/Audio/footstep_grass_000.ogg | download/wind-0.wav | kenney-rpg/Audio/knifeSlice.ogg
+spears,spawn,2,kenney-impact/Audio/footstep_grass_001.ogg | download/wind-0.wav | kenney-rpg/Audio/knifeSlice2.ogg
+spears,voice-spawn,1,female-0/RPG Voice Starter Pack/Type 1/jump1.wav
+spears,voice-spawn,2,female-0/RPG Voice Starter Pack/Type 1/jump2.wav
+spears,attack,1,download/wind-0.wav | kenney-rpg/Audio/knifeSlice2.ogg | kenney-impact/Audio/impactPlank_medium_002.ogg
+spears,attack,2,download/wind-0.wav | kenney-rpg/Audio/knifeSlice.ogg | kenney-impact/Audio/impactPlank_medium_003.ogg
+spears,attack,3,download/wind-0.wav | kenney-rpg/Audio/knifeSlice2.ogg | kenney-impact/Audio/impactPlank_medium_004.ogg
+spears,voice-attack,1,female-0/RPG Voice Starter Pack/Type 1/attack1.wav
+spears,voice-attack,2,female-0/RPG Voice Starter Pack/Type 1/attack2.wav
+spears,voice-attack,3,female-0/RPG Voice Starter Pack/Type 1/attack3.wav
+spears,impact,1,kenney-impact/Audio/impactPlank_medium_000.ogg | kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/knifeSlice.ogg
+spears,impact,2,kenney-impact/Audio/impactPlank_medium_001.ogg | kenney-impact/Audio/impactWood_light_002.ogg | kenney-rpg/Audio/knifeSlice2.ogg
+spears,impact,3,kenney-impact/Audio/impactPlank_medium_002.ogg | kenney-impact/Audio/impactWood_light_003.ogg | kenney-rpg/Audio/knifeSlice.ogg
+spears,voice-impact,1,female-0/RPG Voice Starter Pack/Type 1/damaged2.wav
+spears,hit,1,kenney-impact/Audio/impactWood_light_000.ogg | download/wind-0.wav
+spears,hit,2,kenney-impact/Audio/impactWood_light_001.ogg | download/wind-0.wav
+spears,hit,3,kenney-impact/Audio/impactWood_light_002.ogg | download/wind-0.wav
+spears,voice-hit,1,female-0/RPG Voice Starter Pack/Type 1/damaged1.wav
+spears,voice-hit,2,female-0/RPG Voice Starter Pack/Type 1/damaged2.wav
+spears,voice-hit,3,female-0/RPG Voice Starter Pack/Type 1/damaged3.wav
+spears,defeat,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-impact/Audio/impactPlank_medium_001.ogg | kenney-rpg/Audio/knifeSlice.ogg | kenney-impact/Audio/impactWood_light_003.ogg
+spears,voice-defeat,1,female-0/RPG Voice Starter Pack/Type 1/damaged3.wav
+spears,move,1,kenney-impact/Audio/footstep_grass_000.ogg | download/wind-0.wav
+spears,move,2,kenney-impact/Audio/footstep_grass_001.ogg | download/wind-0.wav
+spears,move,3,kenney-impact/Audio/footstep_grass_002.ogg | download/wind-0.wav
+sentinel,spawn,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/drawKnife2.ogg | download/spell-5.ogg
+sentinel,spawn,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/drawKnife3.ogg | download/spell-5.ogg
+sentinel,voice-spawn,1,monster-0/Monster-Sounds-Volume-2/monster-14.wav
+sentinel,voice-spawn,2,monster-0/Monster-Sounds-Volume-2/monster-15.wav
+sentinel,attack,1,kenney-rpg/Audio/drawKnife1.ogg | download/spell-5.ogg | kenney-impact/Audio/impactMetal_heavy_002.ogg
+sentinel,attack,2,kenney-rpg/Audio/drawKnife2.ogg | download/spell-5.ogg | kenney-impact/Audio/impactMetal_heavy_003.ogg
+sentinel,attack,3,kenney-rpg/Audio/drawKnife3.ogg | download/spell-5.ogg | kenney-impact/Audio/impactMetal_heavy_004.ogg
+sentinel,voice-attack,1,monster-0/Monster-Sounds-Volume-2/monster-15.wav
+sentinel,voice-attack,2,monster-0/Monster-Sounds-Volume-2/monster-16.wav
+sentinel,voice-attack,3,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+sentinel,impact,1,kenney-impact/Audio/impactMetal_heavy_000.ogg | kenney-impact/Audio/impactMining_001.ogg | download/spell-5.ogg
+sentinel,impact,2,kenney-impact/Audio/impactMetal_heavy_001.ogg | kenney-impact/Audio/impactMining_002.ogg | download/spell-5.ogg
+sentinel,impact,3,kenney-impact/Audio/impactMetal_heavy_002.ogg | kenney-impact/Audio/impactMining_003.ogg | download/spell-5.ogg
+sentinel,voice-impact,1,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+sentinel,hit,1,kenney-impact/Audio/impactMining_000.ogg | kenney-rpg/Audio/drawKnife2.ogg
+sentinel,hit,2,kenney-impact/Audio/impactMining_001.ogg | kenney-rpg/Audio/drawKnife3.ogg
+sentinel,hit,3,kenney-impact/Audio/impactMining_002.ogg | kenney-rpg/Audio/drawKnife1.ogg
+sentinel,voice-hit,1,monster-0/Monster-Sounds-Volume-2/monster-16.wav
+sentinel,voice-hit,2,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+sentinel,voice-hit,3,monster-0/Monster-Sounds-Volume-2/monster-14.wav
+sentinel,defeat,1,kenney-impact/Audio/impactMining_000.ogg | kenney-impact/Audio/impactMetal_heavy_001.ogg | download/spell-5.ogg | kenney-impact/Audio/impactMining_003.ogg
+sentinel,voice-defeat,1,monster-0/Monster-Sounds-Volume-2/monster-18.wav
+sentinel,move,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/drawKnife2.ogg
+sentinel,move,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/drawKnife3.ogg
+sentinel,move,3,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/drawKnife1.ogg
+rider,spawn,1,kenney-impact/Audio/footstep_wood_000.ogg | kenney-rpg/Audio/beltHandle2.ogg | kenney-rpg/Audio/dropLeather.ogg
+rider,spawn,2,kenney-impact/Audio/footstep_wood_001.ogg | kenney-rpg/Audio/beltHandle1.ogg | kenney-rpg/Audio/dropLeather.ogg
+rider,voice-spawn,1,male-0/RPG Male Adventurer/attackbig0.wav
+rider,voice-spawn,2,male-0/RPG Male Adventurer/jump1.wav
+rider,attack,1,kenney-rpg/Audio/beltHandle1.ogg | kenney-rpg/Audio/dropLeather.ogg | kenney-impact/Audio/impactMetal_light_002.ogg
+rider,attack,2,kenney-rpg/Audio/beltHandle2.ogg | kenney-rpg/Audio/dropLeather.ogg | kenney-impact/Audio/impactMetal_light_003.ogg
+rider,attack,3,kenney-rpg/Audio/beltHandle1.ogg | kenney-rpg/Audio/dropLeather.ogg | kenney-impact/Audio/impactMetal_light_004.ogg
+rider,voice-attack,1,male-0/RPG Male Adventurer/attackbig1.wav
+rider,voice-attack,2,male-0/RPG Male Adventurer/attackbig2.wav
+rider,voice-attack,3,male-0/RPG Male Adventurer/attackbig4.wav
+rider,impact,1,kenney-impact/Audio/impactMetal_light_000.ogg | kenney-impact/Audio/impactWood_heavy_001.ogg | kenney-rpg/Audio/dropLeather.ogg
+rider,impact,2,kenney-impact/Audio/impactMetal_light_001.ogg | kenney-impact/Audio/impactWood_heavy_002.ogg | kenney-rpg/Audio/dropLeather.ogg
+rider,impact,3,kenney-impact/Audio/impactMetal_light_002.ogg | kenney-impact/Audio/impactWood_heavy_003.ogg | kenney-rpg/Audio/dropLeather.ogg
+rider,voice-impact,1,male-0/RPG Male Adventurer/hurt8.wav
+rider,hit,1,kenney-impact/Audio/impactWood_heavy_000.ogg | kenney-rpg/Audio/beltHandle2.ogg
+rider,hit,2,kenney-impact/Audio/impactWood_heavy_001.ogg | kenney-rpg/Audio/beltHandle1.ogg
+rider,hit,3,kenney-impact/Audio/impactWood_heavy_002.ogg | kenney-rpg/Audio/beltHandle2.ogg
+rider,voice-hit,1,male-0/RPG Male Adventurer/hurt7.wav
+rider,voice-hit,2,male-0/RPG Male Adventurer/hurt8.wav
+rider,voice-hit,3,male-0/RPG Male Adventurer/hurt9.wav
+rider,defeat,1,kenney-impact/Audio/impactWood_heavy_000.ogg | kenney-impact/Audio/impactMetal_light_001.ogg | kenney-rpg/Audio/dropLeather.ogg | kenney-impact/Audio/impactWood_heavy_003.ogg
+rider,voice-defeat,1,male-0/RPG Male Adventurer/death1.wav
+rider,move,1,kenney-impact/Audio/footstep_wood_000.ogg | kenney-impact/Audio/footstep_wood_001.ogg | kenney-rpg/Audio/beltHandle1.ogg
+rider,move,2,kenney-impact/Audio/footstep_wood_001.ogg | kenney-impact/Audio/footstep_wood_002.ogg | kenney-rpg/Audio/beltHandle2.ogg
+rider,move,3,kenney-impact/Audio/footstep_wood_002.ogg | kenney-impact/Audio/footstep_wood_003.ogg | kenney-rpg/Audio/beltHandle1.ogg
+frost,spawn,1,kenney-impact/Audio/footstep_snow_000.ogg | kenney-rpg/Audio/cloth2.ogg | download/spell-2.ogg
+frost,spawn,2,kenney-impact/Audio/footstep_snow_001.ogg | kenney-rpg/Audio/cloth3.ogg | download/spell-2.ogg
+frost,voice-spawn,1,female-0/RPG Voice Starter Pack/Type 1/ice.wav
+frost,voice-spawn,2,female-0/RPG Voice Starter Pack/Type 1/freeze.wav
+frost,attack,1,kenney-rpg/Audio/cloth1.ogg | download/spell-2.ogg | kenney-impact/Audio/impactGlass_heavy_002.ogg
+frost,attack,2,kenney-rpg/Audio/cloth2.ogg | download/spell-2.ogg | kenney-impact/Audio/impactGlass_heavy_003.ogg
+frost,attack,3,kenney-rpg/Audio/cloth3.ogg | download/spell-2.ogg | kenney-impact/Audio/impactGlass_heavy_004.ogg
+frost,voice-attack,1,female-0/RPG Voice Starter Pack/Type 1/freeze.wav
+frost,voice-attack,2,female-0/RPG Voice Starter Pack/Type 1/ice.wav
+frost,voice-attack,3,female-0/RPG Voice Starter Pack/Type 1/blizzard.wav
+frost,impact,1,kenney-impact/Audio/impactGlass_heavy_000.ogg | kenney-impact/Audio/impactGlass_light_001.ogg | download/spell-2.ogg
+frost,impact,2,kenney-impact/Audio/impactGlass_heavy_001.ogg | kenney-impact/Audio/impactGlass_light_002.ogg | download/spell-2.ogg
+frost,impact,3,kenney-impact/Audio/impactGlass_heavy_002.ogg | kenney-impact/Audio/impactGlass_light_003.ogg | download/spell-2.ogg
+frost,voice-impact,1,female-0/RPG Voice Starter Pack/Type 1/damaged2.wav
+frost,hit,1,kenney-impact/Audio/impactGlass_light_000.ogg | kenney-rpg/Audio/cloth2.ogg
+frost,hit,2,kenney-impact/Audio/impactGlass_light_001.ogg | kenney-rpg/Audio/cloth3.ogg
+frost,hit,3,kenney-impact/Audio/impactGlass_light_002.ogg | kenney-rpg/Audio/cloth4.ogg
+frost,voice-hit,1,female-0/RPG Voice Starter Pack/Type 1/damaged3.wav
+frost,voice-hit,2,female-0/RPG Voice Starter Pack/Type 1/damaged2.wav
+frost,voice-hit,3,female-0/RPG Voice Starter Pack/Type 1/damaged1.wav
+frost,defeat,1,kenney-impact/Audio/impactGlass_light_000.ogg | kenney-impact/Audio/impactGlass_heavy_001.ogg | download/spell-2.ogg | kenney-impact/Audio/impactGlass_light_003.ogg
+frost,voice-defeat,1,female-0/RPG Voice Starter Pack/Type 1/damaged1.wav
+frost,move,1,kenney-impact/Audio/footstep_snow_000.ogg | kenney-rpg/Audio/cloth2.ogg
+frost,move,2,kenney-impact/Audio/footstep_snow_001.ogg | kenney-rpg/Audio/cloth3.ogg
+frost,move,3,kenney-impact/Audio/footstep_snow_002.ogg | kenney-rpg/Audio/cloth4.ogg
+ember,spawn,1,download/dragon-0.wav | download/fire-1.wav
+ember,spawn,2,download/dragon-0.wav | download/fire-1.wav
+ember,voice-spawn,1,download/tiny-3.ogg
+ember,voice-spawn,2,download/tiny-2.ogg
+ember,attack,1,download/dragon-0.wav | download/fire-1.wav | kenney-impact/Audio/impactTin_medium_002.ogg
+ember,attack,2,download/dragon-0.wav | download/fire-1.wav | kenney-impact/Audio/impactTin_medium_003.ogg
+ember,attack,3,download/dragon-0.wav | download/fire-1.wav | kenney-impact/Audio/impactTin_medium_004.ogg
+ember,voice-attack,1,download/tiny-0.ogg
+ember,voice-attack,2,download/tiny-2.ogg
+ember,voice-attack,3,download/tiny-1.ogg
+ember,impact,1,kenney-impact/Audio/impactTin_medium_000.ogg | kenney-impact/Audio/impactSoft_medium_001.ogg | download/fire-1.wav
+ember,impact,2,kenney-impact/Audio/impactTin_medium_001.ogg | kenney-impact/Audio/impactSoft_medium_002.ogg | download/fire-1.wav
+ember,impact,3,kenney-impact/Audio/impactTin_medium_002.ogg | kenney-impact/Audio/impactSoft_medium_003.ogg | download/fire-1.wav
+ember,voice-impact,1,download/tiny-1.ogg
+ember,hit,1,kenney-impact/Audio/impactSoft_medium_000.ogg | download/dragon-0.wav
+ember,hit,2,kenney-impact/Audio/impactSoft_medium_001.ogg | download/dragon-0.wav
+ember,hit,3,kenney-impact/Audio/impactSoft_medium_002.ogg | download/dragon-0.wav
+ember,voice-hit,1,download/tiny-2.ogg
+ember,voice-hit,2,download/tiny-1.ogg
+ember,voice-hit,3,download/tiny-0.ogg
+ember,defeat,1,kenney-impact/Audio/impactSoft_medium_000.ogg | kenney-impact/Audio/impactTin_medium_001.ogg | download/fire-1.wav | kenney-impact/Audio/impactSoft_medium_003.ogg
+ember,voice-defeat,1,download/tiny-1.ogg
+ember,move,1,download/dragon-0.wav
+ember,move,2,download/dragon-0.wav
+ember,move,3,download/dragon-0.wav
+ballista,spawn,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-rpg/Audio/creak2.ogg | kenney-rpg/Audio/metalLatch.ogg
+ballista,spawn,2,kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/creak3.ogg | kenney-rpg/Audio/metalLatch.ogg
+ballista,voice-spawn,1,monster-0/Monster-Sounds-Volume-2/Monster-4.wav
+ballista,voice-spawn,2,monster-0/Monster-Sounds-Volume-2/Monster-2.wav
+ballista,attack,1,kenney-rpg/Audio/creak1.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactWood_heavy_002.ogg
+ballista,attack,2,kenney-rpg/Audio/creak2.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactWood_heavy_003.ogg
+ballista,attack,3,kenney-rpg/Audio/creak3.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactWood_heavy_004.ogg
+ballista,voice-attack,1,monster-0/Monster-Sounds-Volume-2/Monster-2.wav
+ballista,voice-attack,2,monster-0/Monster-Sounds-Volume-2/Monster-4.wav
+ballista,voice-attack,3,monster-0/Monster-Sounds-Volume-2/Monster-6.wav
+ballista,impact,1,kenney-impact/Audio/impactWood_heavy_000.ogg | kenney-impact/Audio/impactPlank_medium_001.ogg | kenney-rpg/Audio/metalLatch.ogg
+ballista,impact,2,kenney-impact/Audio/impactWood_heavy_001.ogg | kenney-impact/Audio/impactPlank_medium_002.ogg | kenney-rpg/Audio/metalLatch.ogg
+ballista,impact,3,kenney-impact/Audio/impactWood_heavy_002.ogg | kenney-impact/Audio/impactPlank_medium_003.ogg | kenney-rpg/Audio/metalLatch.ogg
+ballista,voice-impact,1,monster-0/Monster-Sounds-Volume-2/Monster-2.wav
+ballista,hit,1,kenney-impact/Audio/impactPlank_medium_000.ogg | kenney-rpg/Audio/creak2.ogg
+ballista,hit,2,kenney-impact/Audio/impactPlank_medium_001.ogg | kenney-rpg/Audio/creak3.ogg
+ballista,hit,3,kenney-impact/Audio/impactPlank_medium_002.ogg | kenney-rpg/Audio/creak1.ogg
+ballista,voice-hit,1,monster-0/Monster-Sounds-Volume-2/Monster-4.wav
+ballista,voice-hit,2,monster-0/Monster-Sounds-Volume-2/Monster-2.wav
+ballista,voice-hit,3,monster-0/Monster-Sounds-Volume-2/Monster-3.wav
+ballista,defeat,1,kenney-impact/Audio/impactPlank_medium_000.ogg | kenney-impact/Audio/impactWood_heavy_001.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactPlank_medium_003.ogg
+ballista,voice-defeat,1,monster-0/Monster-Sounds-Volume-2/Monster-5.wav
+ballista,move,1,kenney-impact/Audio/impactWood_light_000.ogg | kenney-rpg/Audio/creak2.ogg
+ballista,move,2,kenney-impact/Audio/impactWood_light_001.ogg | kenney-rpg/Audio/creak3.ogg
+ballista,move,3,kenney-impact/Audio/impactWood_light_002.ogg | kenney-rpg/Audio/creak1.ogg
+meteor,spawn,1,download/wind-0.wav | download/break_stone.wav | kenney-impact/Audio/impactMining_002.ogg
+meteor,spawn,2,download/wind-0.wav | download/break_stone.wav | kenney-impact/Audio/impactMining_003.ogg
+meteor,voice-spawn,1,monster-0/Monster-Sounds-Volume-2/monster-18.wav
+meteor,voice-spawn,2,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+meteor,attack,1,download/wind-0.wav | download/break_stone.wav | kenney-impact/Audio/impactMining_002.ogg
+meteor,attack,2,download/wind-0.wav | download/break_stone.wav | kenney-impact/Audio/impactMining_003.ogg
+meteor,attack,3,download/wind-0.wav | download/break_stone.wav | kenney-impact/Audio/impactMining_004.ogg
+meteor,voice-attack,1,monster-0/Monster-Sounds-Volume-2/monster-18.wav
+meteor,voice-attack,2,monster-0/Monster-Sounds-Volume-2/monster-14.wav
+meteor,voice-attack,3,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+meteor,impact,1,bang/cannon_01.ogg | kenney-impact/Audio/impactMining_001.ogg | download/break_stone.wav
+meteor,impact,2,bang/cannon_02.ogg | kenney-impact/Audio/impactMining_002.ogg | download/break_stone.wav
+meteor,impact,3,bang/cannon_03.ogg | kenney-impact/Audio/impactMining_003.ogg | download/break_stone.wav
+meteor,voice-impact,1,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+meteor,hit,1,kenney-impact/Audio/impactMining_000.ogg | download/wind-0.wav
+meteor,hit,2,kenney-impact/Audio/impactMining_001.ogg | download/wind-0.wav
+meteor,hit,3,kenney-impact/Audio/impactMining_002.ogg | download/wind-0.wav
+meteor,voice-hit,1,monster-0/Monster-Sounds-Volume-2/monster-15.wav
+meteor,voice-hit,2,monster-0/Monster-Sounds-Volume-2/monster-17.wav
+meteor,voice-hit,3,monster-0/Monster-Sounds-Volume-2/monster-18.wav
+meteor,defeat,1,kenney-impact/Audio/impactMining_000.ogg | bang/cannon_02.ogg | download/break_stone.wav | kenney-impact/Audio/impactMining_003.ogg
+meteor,voice-defeat,1,monster-0/Monster-Sounds-Volume-2/monster-18.wav
+meteor,move,1,download/wind-0.wav
+meteor,move,2,download/wind-0.wav
+meteor,move,3,download/wind-0.wav
+hunters,spawn,1,kenney-impact/Audio/footstep_carpet_000.ogg | kenney-rpg/Audio/clothBelt2.ogg | kenney-rpg/Audio/creak3.ogg
+hunters,spawn,2,kenney-impact/Audio/footstep_carpet_001.ogg | kenney-rpg/Audio/clothBelt.ogg | kenney-rpg/Audio/creak1.ogg
+hunters,voice-spawn,1,male-0/RPG Male Adventurer/attack7.wav
+hunters,voice-spawn,2,male-0/RPG Male Adventurer/attack8.wav
+hunters,attack,1,kenney-rpg/Audio/clothBelt.ogg | kenney-rpg/Audio/creak2.ogg | kenney-impact/Audio/impactWood_medium_002.ogg
+hunters,attack,2,kenney-rpg/Audio/clothBelt2.ogg | kenney-rpg/Audio/creak3.ogg | kenney-impact/Audio/impactWood_medium_003.ogg
+hunters,attack,3,kenney-rpg/Audio/clothBelt.ogg | kenney-rpg/Audio/creak1.ogg | kenney-impact/Audio/impactWood_medium_004.ogg
+hunters,voice-attack,1,male-0/RPG Male Adventurer/attack7.wav
+hunters,voice-attack,2,male-0/RPG Male Adventurer/attack8.wav
+hunters,voice-attack,3,male-0/RPG Male Adventurer/attackbig5.wav
+hunters,impact,1,kenney-impact/Audio/impactWood_medium_000.ogg | kenney-impact/Audio/impactTin_medium_001.ogg | kenney-rpg/Audio/creak3.ogg
+hunters,impact,2,kenney-impact/Audio/impactWood_medium_001.ogg | kenney-impact/Audio/impactTin_medium_002.ogg | kenney-rpg/Audio/creak1.ogg
+hunters,impact,3,kenney-impact/Audio/impactWood_medium_002.ogg | kenney-impact/Audio/impactTin_medium_003.ogg | kenney-rpg/Audio/creak2.ogg
+hunters,voice-impact,1,male-0/RPG Male Adventurer/hurt6.wav
+hunters,hit,1,kenney-impact/Audio/impactTin_medium_000.ogg | kenney-rpg/Audio/clothBelt2.ogg
+hunters,hit,2,kenney-impact/Audio/impactTin_medium_001.ogg | kenney-rpg/Audio/clothBelt.ogg
+hunters,hit,3,kenney-impact/Audio/impactTin_medium_002.ogg | kenney-rpg/Audio/clothBelt2.ogg
+hunters,voice-hit,1,male-0/RPG Male Adventurer/hurt8.wav
+hunters,voice-hit,2,male-0/RPG Male Adventurer/hurt6.wav
+hunters,voice-hit,3,male-0/RPG Male Adventurer/hurt5.wav
+hunters,defeat,1,kenney-impact/Audio/impactTin_medium_000.ogg | kenney-impact/Audio/impactWood_medium_001.ogg | kenney-rpg/Audio/creak3.ogg | kenney-impact/Audio/impactTin_medium_003.ogg
+hunters,voice-defeat,1,male-0/RPG Male Adventurer/hurt9.wav
+hunters,move,1,kenney-impact/Audio/footstep_carpet_000.ogg | kenney-rpg/Audio/clothBelt2.ogg
+hunters,move,2,kenney-impact/Audio/footstep_carpet_001.ogg | kenney-rpg/Audio/clothBelt.ogg
+hunters,move,3,kenney-impact/Audio/footstep_carpet_002.ogg | kenney-rpg/Audio/clothBelt2.ogg
+tower-guard,spawn,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/metalLatch.ogg | download/break_stone.wav
+tower-guard,spawn,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalLatch.ogg | download/break_stone.wav
+tower-guard,attack,1,bang/cannon_01.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactPlank_medium_002.ogg
+tower-guard,attack,2,bang/cannon_02.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactPlank_medium_003.ogg
+tower-guard,attack,3,bang/cannon_03.ogg | kenney-rpg/Audio/metalLatch.ogg | kenney-impact/Audio/impactPlank_medium_004.ogg
+tower-guard,impact,1,bang/cannon_01.ogg | kenney-impact/Audio/impactPlank_medium_001.ogg | download/break_stone.wav
+tower-guard,impact,2,bang/cannon_02.ogg | kenney-impact/Audio/impactPlank_medium_002.ogg | download/break_stone.wav
+tower-guard,impact,3,bang/cannon_03.ogg | kenney-impact/Audio/impactPlank_medium_003.ogg | download/break_stone.wav
+tower-guard,hit,1,kenney-impact/Audio/impactPlank_medium_000.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-guard,hit,2,kenney-impact/Audio/impactPlank_medium_001.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-guard,hit,3,kenney-impact/Audio/impactPlank_medium_002.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-guard,defeat,1,bang/cannon_01.ogg | download/break_stone.wav | kenney-impact/Audio/impactPlank_medium_002.ogg | bang/cannon_04.ogg
+tower-guard,move,1,kenney-impact/Audio/footstep_concrete_000.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-guard,move,2,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-guard,move,3,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/metalLatch.ogg
+tower-king,spawn,1,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalPot3.ogg | download/break_stone.wav
+tower-king,spawn,2,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/metalPot1.ogg | download/break_stone.wav
+tower-king,attack,1,bang/cannon_02.ogg | kenney-rpg/Audio/metalPot3.ogg | kenney-impact/Audio/impactMining_003.ogg
+tower-king,attack,2,bang/cannon_03.ogg | kenney-rpg/Audio/metalPot1.ogg | kenney-impact/Audio/impactMining_004.ogg
+tower-king,attack,3,bang/cannon_04.ogg | kenney-rpg/Audio/metalPot2.ogg | kenney-impact/Audio/impactMining_000.ogg
+tower-king,impact,1,bang/cannon_02.ogg | kenney-impact/Audio/impactMining_002.ogg | download/break_stone.wav
+tower-king,impact,2,bang/cannon_03.ogg | kenney-impact/Audio/impactMining_003.ogg | download/break_stone.wav
+tower-king,impact,3,bang/cannon_04.ogg | kenney-impact/Audio/impactMining_004.ogg | download/break_stone.wav
+tower-king,hit,1,kenney-impact/Audio/impactMining_001.ogg | kenney-rpg/Audio/metalPot3.ogg
+tower-king,hit,2,kenney-impact/Audio/impactMining_002.ogg | kenney-rpg/Audio/metalPot1.ogg
+tower-king,hit,3,kenney-impact/Audio/impactMining_003.ogg | kenney-rpg/Audio/metalPot2.ogg
+tower-king,defeat,1,bang/cannon_02.ogg | download/break_stone.wav | kenney-impact/Audio/impactMining_003.ogg | bang/cannon_05.ogg
+tower-king,move,1,kenney-impact/Audio/footstep_concrete_001.ogg | kenney-rpg/Audio/metalPot3.ogg
+tower-king,move,2,kenney-impact/Audio/footstep_concrete_002.ogg | kenney-rpg/Audio/metalPot1.ogg
+tower-king,move,3,kenney-impact/Audio/footstep_concrete_003.ogg | kenney-rpg/Audio/metalPot2.ogg
+arena,start,1,download/horn-0.wav | kenney-impact/Audio/impactBell_heavy_000.ogg
+arena,finish,1,kenney-impact/Audio/impactBell_heavy_002.ogg | kenney-impact/Audio/impactMetal_medium_002.ogg
+arena,countdown,1,kenney-rpg/Audio/metalClick.ogg | kenney-impact/Audio/impactTin_medium_004.ogg
+air-bed,loop,1,download/ambience-0.ogg

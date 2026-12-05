@@ -1,4 +1,4 @@
-import type { BattleVoice, CuePhase } from './battle-cues';
+import type { BattleVoice, CuePhase } from '@/lib/royale/battle-cues';
 
 type Material = 'plate'|'bow'|'stone'|'bone'|'wing'|'arc'|'flame'|'glass'|'air'|'drum'|'gear'|'bell';
 type Tone = readonly [material:Material, frequency:number, duration:number, gain:number, offset?:number, bend?:number];

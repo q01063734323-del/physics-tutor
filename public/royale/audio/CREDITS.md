@@ -9,4 +9,4 @@
 
 Files come from the original releases: `once_upon_a_time_loop.wav`, `hope_orchestral_battle_music_bpm165.flac`, `fanfare_0.ogg` and `lose music 1 - 1_0.wav`. All were transcoded to AAC without changing the arrangements. The two loops use a four-millisecond seam correction at playback. The AAC copy of Lose Music #1 is distributed under the same CC BY-SA 3.0 license. Source pages include the originals for download.
 
-The sound effects are synthesized separately by Physics Royale.
+See [Battle Audio V3 credits](v3/CREDITS.md) for the arena, vocal and Foley recordings. The V1 and V2 comparisons use the synthesized sounds from those versions.
