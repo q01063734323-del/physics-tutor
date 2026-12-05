@@ -1,7 +1,9 @@
+import { createBattleAudio } from './battle-audio';
+import type { BattleCue } from './battle-cues';
 import { soundtrack, soundtrackPath, type Track } from './soundtrack';
 
 const transition = 1.75;
-type Effect = 'hit' | 'spawn' | 'collapse' | 'fire' | 'correct' | 'wrong' | 'select' | 'start' | 'menu' | 'chest-click' | 'chest-lock' | 'chest-lid' | 'chest-reward';
+type Effect = 'hit' | 'spawn' | 'collapse' | 'fire' | 'correct' | 'wrong' | 'select' | 'start' | 'menu' | 'countdown' | 'chest-click' | 'chest-lock' | 'chest-lid' | 'chest-reward';
 type Voice = { track: Track; source: AudioBufferSourceNode; gain: GainNode; start: number; offset: number; fadeIn: number; fadeOut?: { start: number; end: number; gain: number } };
 const loops = (track: Track) => track === 'menu' || track === 'arena';
 
@@ -9,7 +11,12 @@ export class RoyaleSound {
   private context?: AudioContext;
   private musicBus?: GainNode;
   private effectsBus?: GainNode;
-  private compressor?: DynamicsCompressorNode;
+  private interfaceBus?: GainNode;
+  private masterBus?: GainNode;
+  private arenaAudio?: ReturnType<typeof createBattleAudio>;
+  private master = .85;
+  private ui = .25;
+  private hidden = false;
   private buffers = new Map<Track, Promise<AudioBuffer>>();
   private voices = new Set<Voice>();
   private voice?: Voice;
@@ -24,14 +31,16 @@ export class RoyaleSound {
   private noise?: AudioBuffer;
 
   private get playable() {
-    return !this.muted && this.music > 0;
+    return !this.muted && this.master > 0 && this.music > 0;
   }
 
-  configure(sound: boolean, volume: number, music: number) {
+  configure(sound: boolean, volume: number, music: number, master = .85, ui = volume) {
     const wasPlayable = this.playable;
     this.muted = !sound;
     this.volume = volume;
     this.music = music;
+    this.master = master;
+    this.ui = ui;
     this.updateVolume();
     if (!this.playable && wasPlayable && this.voice) {
       if (this.voice.track === 'menu') this.rememberMenu(this.voice);
@@ -42,18 +51,29 @@ export class RoyaleSound {
   }
 
   unlock = () => {
-    if (this.muted || (this.music <= 0 && this.volume <= 0)) return;
+    if (this.hidden || this.muted || this.master <= 0 || (this.music <= 0 && this.volume <= 0 && this.ui <= 0)) return;
     try {
       if (!this.context) {
         const context = new AudioContext();
         this.context = context;
         this.musicBus = context.createGain();
         this.effectsBus = context.createGain();
-        this.compressor = context.createDynamicsCompressor();
+        this.interfaceBus = context.createGain();
+        this.masterBus = context.createGain();
+        const limiter = context.createDynamicsCompressor();
+        limiter.threshold.value = -13;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 7;
         this.musicBus.gain.value = this.music * (this.ducked ? .2 : 1);
-        this.effectsBus.gain.value = this.volume;
-        this.musicBus.connect(context.destination);
-        this.effectsBus.connect(this.compressor).connect(context.destination);
+        this.effectsBus.gain.value = this.volume * (this.ducked ? .2 : 1);
+        this.interfaceBus.gain.value = this.ui;
+        this.masterBus.gain.value = this.master;
+        this.musicBus.connect(this.masterBus);
+        this.effectsBus.connect(this.masterBus);
+        this.interfaceBus.connect(this.masterBus);
+        this.masterBus.connect(limiter).connect(context.destination);
+        this.arenaAudio = createBattleAudio(context, this.effectsBus);
+        context.addEventListener('statechange', this.stateChanged);
       }
       const context = this.context;
       const resume = context.state === 'running' ? Promise.resolve() : context.resume();
@@ -64,6 +84,26 @@ export class RoyaleSound {
       // Audio is optional on devices without Web Audio.
     }
   };
+
+  private stateChanged = () => {
+    if (this.context?.state === 'running') void this.sync();
+  };
+
+  visibility = () => {
+    this.hidden = document.visibilityState === 'hidden';
+    this.updateVolume();
+    this.restore();
+  };
+
+  restore = () => {
+    if (!this.hidden && this.context) this.unlock();
+  };
+
+  battle(cue: BattleCue) {
+    if (!this.hidden && !this.muted && this.master > 0 && this.volume > 0 && this.context?.state === 'running') {
+      this.arenaAudio?.play(cue);
+    }
+  }
 
   scene(track?: Track) {
     if (this.desired === track) return;
@@ -83,10 +123,12 @@ export class RoyaleSound {
   }
 
   private updateVolume() {
-    if (!this.context || !this.musicBus || !this.effectsBus) return;
+    if (!this.context || !this.musicBus || !this.effectsBus || !this.masterBus || !this.interfaceBus) return;
     const now = this.context.currentTime;
     this.musicBus.gain.setTargetAtTime(this.playable ? this.music * (this.ducked ? .2 : 1) : 0, now, .06);
-    this.effectsBus.gain.setTargetAtTime(this.muted ? 0 : this.volume, now, .025);
+    this.effectsBus.gain.setTargetAtTime(this.volume * (this.ducked ? .2 : 1), now, .045);
+    this.interfaceBus.gain.setTargetAtTime(this.ui, now, .025);
+    this.masterBus.gain.setTargetAtTime(this.hidden || this.muted ? 0 : this.master, now, .045);
   }
 
   private load(track: Track, context: AudioContext) {
@@ -142,11 +184,11 @@ export class RoyaleSound {
   private async sync() {
     const context = this.context;
     const track = this.desired;
-    if (!context || context.state !== 'running' || !this.musicBus || !track || !this.playable ||
+    if (this.hidden || !context || context.state !== 'running' || !this.musicBus || !track || !this.playable ||
         this.voice?.track === track || (!loops(track) && this.playedResult)) return;
     try {
       const buffer = await this.load(track, context);
-      if (this.context !== context || this.desired !== track || !this.musicBus || !this.playable ||
+      if (this.hidden || context.state !== 'running' || this.context !== context || this.desired !== track || !this.musicBus || !this.playable ||
           this.voice?.track === track || (!loops(track) && this.playedResult)) return;
 
       const previous = this.voice;
@@ -194,7 +236,9 @@ export class RoyaleSound {
 
   play(kind: Effect) {
     const ctx = this.context;
-    if (this.muted || !ctx || ctx.state !== 'running' || !this.effectsBus || this.volume <= 0) return;
+    const combat = kind === 'hit' || kind === 'spawn' || kind === 'collapse' || kind === 'fire' || kind === 'start' || kind === 'countdown';
+    const bus = combat ? this.effectsBus : this.interfaceBus;
+    if (this.hidden || this.muted || this.master <= 0 || !ctx || ctx.state !== 'running' || !bus || (combat ? this.volume : this.ui) <= 0) return;
     const now = ctx.currentTime;
     if (now - this.lastEffect < .055 && (kind === 'hit' || kind === 'spawn')) return;
     this.lastEffect = now;
@@ -202,7 +246,7 @@ export class RoyaleSound {
     const tones: Record<Effect, [number, number, number]> = {
       hit: [133, 75, .09], spawn: [330, 510, .14], collapse: [108, 39, .32],
       fire: [420, 64, .21], correct: [480, 820, .22], wrong: [200, 98, .16],
-      select: [415, 290, .07], start: [220, 360, .20], menu: [370, 470, .08],
+      select: [415, 290, .07], start: [220, 360, .20], countdown: [620, 560, .12], menu: [370, 470, .08],
       'chest-click': [482, 388, .075], 'chest-lock': [740, 330, .14],
       'chest-lid': [100, 185, .36], 'chest-reward': [523, 784, .34],
     };
@@ -216,7 +260,7 @@ export class RoyaleSound {
     gain.gain.setValueAtTime(.0001, start);
     gain.gain.exponentialRampToValueAtTime(.33, start + .009);
     gain.gain.exponentialRampToValueAtTime(.0001, start + length);
-    oscillator.connect(gain).connect(this.effectsBus);
+    oscillator.connect(gain).connect(bus);
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
     oscillator.start(start);
     oscillator.stop(start + length);
@@ -235,7 +279,7 @@ export class RoyaleSound {
       filter.frequency.value = kind === 'hit' ? 1800 : 620;
       envelope.gain.setValueAtTime(.15, now);
       envelope.gain.exponentialRampToValueAtTime(.0001, now + length);
-      noise.connect(filter).connect(envelope).connect(this.effectsBus);
+      noise.connect(filter).connect(envelope).connect(bus);
       noise.onended = () => { noise.disconnect(); filter.disconnect(); envelope.disconnect(); };
       noise.start(now);
       noise.stop(now + length);
@@ -247,7 +291,11 @@ export class RoyaleSound {
     this.context = undefined;
     this.musicBus = undefined;
     this.effectsBus = undefined;
-    this.compressor = undefined;
+    this.interfaceBus = undefined;
+    this.masterBus = undefined;
+    this.arenaAudio?.dispose();
+    this.arenaAudio = undefined;
+    context?.removeEventListener('statechange', this.stateChanged);
     this.buffers.clear();
     this.voices.clear();
     this.voice = undefined;

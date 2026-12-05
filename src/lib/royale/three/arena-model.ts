@@ -12,7 +12,7 @@ const lookupNames=new Map(anchors.map(name=>[T.PropertyBinding.sanitizeNodeName(
 type LoadedArena={
  root:T.Group;
  mixer:T.AnimationMixer;
- towers:Map<string,T.Object3D>;
+ towers:Map<string,{mesh:T.Object3D;y:number;scale:number}>;
  flowing:Map<T.Texture,{u:number;v:number}>;
  resources:Set<T.BufferGeometry|T.Material|T.Texture>;
 };
@@ -52,7 +52,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
    let alpha:T.Texture|undefined;
    gltf.scene.traverse(node=>{
     const anchor=lookupNames.get(node.name);
-    if(anchor){model.towers.set(anchor,node);roots.add(node);}
+    if(anchor){model.towers.set(anchor,{mesh:node,y:node.position.y,scale:node.scale.y});roots.add(node);}
     if(!(node instanceof T.Mesh))return;
     model.resources.add(node.geometry);
     let p:T.Object3D|null=node.parent;
@@ -111,11 +111,16 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   setQuality(next:ArenaQuality){if(next!==requested||!active)void loadQuality(next);},
   active(){return Boolean(active);},
   consumeShadowChange(){const dirty=shadowsDirty;shadowsDirty=false;return dirty;},
-  setTower(t:Tower){
+  setTower(t:Tower, recoil=0, hit=0, collapse=0){
    const team=t.side==='player'?'Blue':'Red';
    const key=t.kind==='king'?'04 '+team+' keep':'05 '+team+(t.x<210?' left':' right')+' turret';
    const tower=active?.towers.get(key);
-   if(tower&&tower.visible!==(t.hp>0)){tower.visible=t.hp>0;shadowsDirty=true;}
+   if(!tower)return;
+   const visible=t.hp>0||collapse>0&&collapse<1;
+   if(tower.mesh.visible!==visible){tower.mesh.visible=visible;shadowsDirty=true;}
+   if(!visible)return;
+   tower.mesh.position.y=tower.y+.038*recoil-.65*collapse;
+   tower.mesh.scale.y=tower.scale*(1-.035*hit-.45*collapse);
   },
   update(seconds:number,reduced:boolean){
    if(!active)return;

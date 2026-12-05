@@ -30,25 +30,32 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
  const [loadRevision,setLoadRevision]=useState(0);
  const [checkedAt,setCheckedAt]=useState(()=>Date.now());useEffect(()=>{const timer=setInterval(()=>setCheckedAt(Date.now()),30000);return()=>clearInterval(timer);},[]);
  const [audio]=useState(()=>new RoyaleSound());
- const sound=preferences.sound, volume=preferences.volume, music=preferences.music;
+ const sound=preferences.sound, volume=preferences.volume, music=preferences.music, master=preferences.master, interfaceVolume=preferences.interfaceVolume;
  useEffect(()=>()=>audio.dispose(),[audio]);
  useEffect(()=>{
   if(!preferencesReady)return;
-  audio.configure(sound,volume,music);
- },[audio,preferencesReady,sound,volume,music]);
+  audio.configure(sound,volume,music,master,interfaceVolume);
+ },[audio,preferencesReady,sound,volume,music,master,interfaceVolume]);
  useEffect(()=>{
   if(!preferencesReady)return;
   // Safari grants Web Audio playback from an actual touch or keyboard gesture.
   window.addEventListener('click',audio.unlock,true);
   window.addEventListener('keydown',audio.unlock,true);
+  document.addEventListener('visibilitychange',audio.visibility);
+  window.addEventListener('pageshow',audio.visibility);
+  window.addEventListener('focus',audio.restore);
+  audio.visibility();
   return()=>{
    window.removeEventListener('click',audio.unlock,true);
    window.removeEventListener('keydown',audio.unlock,true);
+   document.removeEventListener('visibilitychange',audio.visibility);
+   window.removeEventListener('pageshow',audio.visibility);
+   window.removeEventListener('focus',audio.restore);
   };
  },[audio,preferencesReady]);
  useEffect(()=>{if(!run){audio.duck(false);audio.scene('menu');}},[audio,run]);
  function changePreferences(patch:Partial<typeof preferences>){
-  audio.configure(patch.sound??sound,patch.volume??volume,patch.music??music);
+  audio.configure(patch.sound??sound,patch.volume??volume,patch.music??music,patch.master??master,patch.interfaceVolume??interfaceVolume);
   audio.unlock();
   updatePreferences(patch);
  }
@@ -126,7 +133,7 @@ function AccountRoyale({user,practice,onPractice,onCloud}:{user:User|null;practi
   {!practice&&!profile&&error&&<button className={k.subButton} onClick={onPractice}>Открыть локальную практику</button>}
   {profile&&tab==='home'&&<KingdomHome profile={profile} topics={catalog?.topics??[]} preferences={preferences} ready={preferencesReady} launching={busy} action={action} showSettings={()=>navigate('battle')}/>}
   {profile&&tab==='battle'&&<KingdomBattleSetup profile={profile} arena={arena} setArena={setArena} difficulty={difficulty} setDifficulty={setDifficulty}
-   fixed={Boolean(!practice&&settings.studentDifficulty[user?.uid||''])} preferences={preferences} updatePreferences={updatePreferences}
+   fixed={Boolean(!practice&&settings.studentDifficulty[user?.uid||''])} preferences={preferences} updatePreferences={changePreferences}
    action={action} onDeck={()=>{setEditDeck(true);setTab('collection');}}/>}
   {profile&&tab==='collection'&&<Suspense fallback={<p className={k.notice} role="status">Открываем коллекцию…</p>}><RoyaleCollection profile={practiceAdvancement ? { ...profile, advancement: practiceAdvancement } : profile} deck={deck} setDeck={setDeck} busy={busy} save={()=>void collection('deck')}
    upgrade={id=>void collection('upgrade',id)} advancement={progression?profile.advancement:undefined} unified={unified} advance={advanceCard} quality={preferences.quality} initialDeck={editDeck}/></Suspense>}

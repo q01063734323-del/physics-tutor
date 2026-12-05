@@ -2,7 +2,7 @@ import * as T from 'three';
 import {GLTFLoader, type GLTF} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import type {CardId,Side} from '../config';
+import {cards,type CardId,type Side} from '../config';
 import type {ModelPose} from './models';
 import type {ArenaQuality} from './arena-model';
 import {figureAsset} from './figure-assets';
@@ -136,30 +136,37 @@ export function createFigureLibrary(onProgress?: (ready:number,total:number,fail
   const mixer=new T.AnimationMixer(model);
   const clips=new Map(source.animations.map(clip=>[clip.name.toLowerCase(),clip]));
   const clip=(name:string)=>clips.get(name.toLowerCase());
-  for(const name of ['Attack','Hit','Defeat']){
+  for(const name of ['Attack','Hit','Defeat','Spawn']){
    const single=clip(name);if(single){const play=mixer.clipAction(single);play.setLoop(T.LoopOnce,1);play.clampWhenFinished=true;}
   }
   const fallback=clip('Idle')??clips.values().next().value;
   let action:T.AnimationAction|undefined;
   let last:number|undefined;
   function animate(pose:ModelPose){
-   if(id==='spears'){content.position.y=spec.height*.74+(pose.reducedMotion?0:.11*Math.sin(pose.time*5));return;}
+   if(id==='spears'){
+    const bob=pose.reducedMotion ? 0 : .095*Math.sin(pose.time*5);
+    content.position.y=spec.height*.74+bob;
+    content.rotation.x=spec.forward!-(pose.reducedMotion?0:.19*pose.attack);
+    return;
+   }
    if(!fallback)return;
-   const next=(pose.death>0?clip('Defeat'):pose.hit>.08?clip('Hit'):
-    pose.attack>.04?clip('Attack'):pose.moving?(clip(id==='dragon'||id==='ember'?'Fly':'Walk')??clip('Run')):
-    id==='dragon'?clip('Hover'):undefined)??fallback;
+   const locomotion=pose.moving ? (clip(id==='dragon'||id==='ember'?'Fly':'Walk')??clip('Run')) : undefined;
+   const next=(pose.reducedMotion?fallback:pose.death>0?clip('Defeat'):pose.attack>.04?
+    (pose.charge?clip('Charge')??clip('Attack'):clip('Attack')):pose.hit>.12?clip('Hit'):
+    (pose.spawn??0)>.05?clip('Spawn'):undefined) ?? locomotion ?? (id==='dragon'?clip('Hover'):undefined) ?? fallback;
    const active=mixer.clipAction(next);
    const dt=last===undefined||pose.reducedMotion?0:Math.min(.1,Math.max(0,pose.time-last));
    if(active!==action){
     active.reset().setEffectiveWeight(1).play();
-    if(action)active.crossFadeFrom(action,.13,false);
+    if(action)active.crossFadeFrom(action,.12,false);
     action=active;
    }
-   if(pose.death>0)active.time=Math.min(.999,pose.death)*next.duration;
+   active.setEffectiveTimeScale(next===locomotion&&!cards[id].flying ? .55+.72*(pose.gait??1) : 1);
+   if(pose.death>0&&next===clip('Defeat'))active.time=Math.min(.99,pose.death)*next.duration;
    if(pose.reducedMotion)active.time=0;
    mixer.update(dt);last=pose.time;
   }
-  const instance={root,animate,healthAnchorY:()=>spec.forward?content.position.y+spec.height*.78:spec.height,dispose(){
+  const instance={root,animate,reset(){mixer.stopAllAction();action=undefined;last=undefined;},healthAnchorY:()=>spec.forward?content.position.y+spec.height*.78:spec.height,dispose(){
    mixer.stopAllAction();
    mixer.uncacheRoot(model);
    root.removeFromParent();

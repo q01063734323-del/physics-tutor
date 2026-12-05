@@ -1,7 +1,8 @@
 'use client';
+import {battleCues} from '@/lib/royale/battle-cues';
 import{useCallback,useEffect,useLayoutEffect,useRef,useState,type PointerEvent}from'react';import type{User}from'firebase/auth';
 import{resumeTiming}from'@/lib/royale/timeline';
-import{balance,cards,arenas,isSpell,characterLevel,unifiedBattleVersion,type CardId,type RoyaleSettings,type Tier}from'@/lib/royale/config';import{createBattle,applyCommand,advanceBattle,replayBattle,canPlace,stepBattle,type GameCommand}from'@/lib/royale/engine';
+import{balance,cards,arenas,characterLevel,unifiedBattleVersion,type CardId,type RoyaleSettings,type Tier}from'@/lib/royale/config';import{createBattle,applyCommand,advanceBattle,replayBattle,canPlace,stepBattle,type GameCommand}from'@/lib/royale/engine';
 import{royaleRequest}from'@/lib/royale/client';import{normalizeProfile,rewardMatch,type RoyaleProfile,type VerifiedAnswer}from'@/lib/royale/progress';import{updateLocalRecord,writeLocalRecord}from'@/lib/blitz/storage';import type{BattleView}from'@/lib/royale/presentation';import type{RoyaleSound}from'@/lib/royale/sound';import type{TrainerCheckResult}from'@/lib/trainer-public';
 import type{GameTask,IssuedTask,MatchDescriptor,SavedRun}from'./types';import s from'./Royale.module.css';import{FrameMeter,arenaQuality,initialAutoQuality,stepDownQuality}from'@/lib/royale/quality';import{PreferenceFields,type Preferences}from'./RoyalePreferences';
 import {CardArtwork} from './CardArtwork';
@@ -37,6 +38,8 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  const [fullscreen, setFullscreen] = useState(false);
  const [theater, setTheater] = useState(false);
  const lessonOpen = panel && !hud.result;
+ const lessonOpenRef=useRef(false);
+ useLayoutEffect(()=>{lessonOpenRef.current=lessonOpen;},[lessonOpen]);
  const [localRecap,setLocalRecap]=useState<LearningRecap|null>(null);
  const [answerHistory, setAnswerHistory] = useState<VerifiedAnswer[]>(() => draft?.answers || []);
  const answerSummary = { total: answerHistory.length, correct: answerHistory.filter(answer => answer.correct).length };
@@ -117,7 +120,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const view=module.create3DView(element,overlay,match.arena,report,(ready,total)=>{
     if(!cancelled)setViewLoading((initial==='low'||ready===total)?null:Math.round(ready/total*100));
    },initial,startingFigures,healthFont);
-   created=view;viewRef.current=view;audio.play('start');
+   created=view;viewRef.current=view;
    const score=scoreboard.current;
    const topBar=score?.parentElement;
    const resize=()=>{
@@ -135,14 +138,20 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
   }).catch(fail);
   return()=>{cancelled=true;observer?.disconnect();if(viewRef.current===created)viewRef.current=null;created?.dispose();};
  },[audio,viewRevision,match.arena,hud.result]);
- useEffect(()=>{const battle=battleRef.current!;alive.current=true;window.scrollTo({top:0,left:0});const previous=new Map<number,{x:number;y:number}>();let frame=0,last=performance.now(),accumulator=0,lastHud=0,lastEffect=0,lastDraw=0,lastMeasure=0,renderCost=0,draws=0,endedAt=0;const meter=new FrameMeter();let qualityMode=preferencesRef.current.quality,qualityLow=qualityMode==='low',slowWindows=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ useEffect(()=>{const battle=battleRef.current!;alive.current=true;window.scrollTo({top:0,left:0});const previous=new Map<number,{x:number;y:number}>();let frame=0,last=performance.now(),accumulator=0,lastHud=0,lastEffect=0,lastDraw=0,lastMeasure=0,renderCost=0,draws=0,endedAt=0;const meter=new FrameMeter();let qualityMode=preferencesRef.current.quality,qualityLow=qualityMode==='low',slowWindows=0;let audible=true;const emit=battleCues(battle,cue=>{if(audible)audio.battle(cue);},()=>{if(audible)audio.play('countdown');});audio.play('start');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loop=(now:number)=>{if(qualityMode!==preferencesRef.current.quality){qualityMode=preferencesRef.current.quality;slowWindows=0;meter.reset();}const resolvedQuality=qualityMode==='auto'?autoQuality.current:arenaQuality(qualityMode);qualityLow=resolvedQuality==='low';const delta=paused.current?0:Math.max(0,now-last);last=now;let slowed=0;if(focusActive.current&&focusRemaining.current>0&&questionFocus.current<balance.focusPerQuestionSeconds&&!battle.result){slowed=Math.min(delta,focusRemaining.current*1000,(balance.focusPerQuestionSeconds-questionFocus.current)*1000);focusRemaining.current-=slowed/1000;questionFocus.current+=slowed/1000;}accumulator+=slowed*match.focusScale+(delta-slowed);let steps=0;
-   while(accumulator>=balance.tickMs&&steps++<32&&!battle.result){previous.clear();for(const unit of battle.units)previous.set(unit.id,{x:unit.x,y:unit.y});stepBattle(battle);accumulator-=balance.tickMs;}
-   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',lowQuality:qualityLow});}catch{viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
+   audible=accumulator<300;
+   if(!paused.current&&!battle.result)emit(battle);
+   while(accumulator>=balance.tickMs&&steps++<32&&!battle.result){previous.clear();for(const unit of battle.units)previous.set(unit.id,{x:unit.x,y:unit.y});stepBattle(battle);emit(battle);accumulator-=balance.tickMs;}
+   if(battle.result&&!endedAt)endedAt=now;
+   const finishTicks=endedAt?(now-endedAt)/balance.tickMs:0;
+   const finishing=endedAt>0&&!reduced&&!preferencesRef.current.reducedEffects&&!forfeit.current&&
+    battle.towers.some(t=>t.hp<=0&&battle.tick-t.hitAt<3)&&finishTicks<15;
+   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',quietEffects:preferencesRef.current.reducedEffects||lessonOpenRef.current,finishTicks,lowQuality:qualityLow});}catch(error){console.error('Physics Royale arena rendering failed',error);viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
    if(now-lastMeasure>1000){if(qualityMode==='auto'&&meter.ready&&!qualityLow){slowWindows=meter.fps<44?slowWindows+1:0;if(slowWindows>=2){autoQuality.current=stepDownQuality(autoQuality.current);slowWindows=0;meter.reset();}}setPerformanceStats({fps:meter.fps,frameMs:meter.frameMs,renderMs:draws?renderCost/draws:0,low:qualityLow,...(viewRef.current?.diagnostics?.()||{calls:0,triangles:0,geometries:0,textures:0})});lastMeasure=now;renderCost=0;draws=0;}
-   const effect=battle.effects.findLast(e=>e.id>lastEffect);if(effect){lastEffect=effect.id;audio.play(effect.kind);if(preferencesRef.current.haptics&&!reduced&&['fire','collapse'].includes(effect.kind)&&document.visibilityState==='visible')navigator.vibrate?.(18);}
-   if(now-lastHud>100){setHud({tick:battle.tick,energy:battle.energy,hand:[...battle.hand],result:battle.result,slow:slowed>0&&match.focusScale<1,focus:Math.max(0,focusRemaining.current),questionFocus:questionFocus.current,catchingUp:!battle.result&&accumulator>300,forfeit:forfeit.current,scorePlayer:battle.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:battle.towers.filter(t=>t.side==='player'&&t.hp<=0).length});lastHud=now;}
-   if(battle.result&&!endedAt)endedAt=now;if(!endedAt||now-endedAt<1000)frame=requestAnimationFrame(loop);
+   const effect=battle.effects.findLast(e=>e.id>lastEffect);if(effect){lastEffect=effect.id;if(preferencesRef.current.haptics&&!reduced&&['fire','collapse'].includes(effect.kind)&&document.visibilityState==='visible')navigator.vibrate?.(18);}
+   if(now-lastHud>100){setHud({tick:battle.tick,energy:battle.energy,hand:[...battle.hand],result:finishing?null:battle.result,slow:slowed>0&&match.focusScale<1,focus:Math.max(0,focusRemaining.current),questionFocus:questionFocus.current,catchingUp:!battle.result&&accumulator>300,forfeit:forfeit.current,scorePlayer:battle.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:battle.towers.filter(t=>t.side==='player'&&t.hp<=0).length});lastHud=now;}
+   if(!endedAt||now-endedAt<1000)frame=requestAnimationFrame(loop);
   };frame=requestAnimationFrame(loop);const save=setInterval(()=>persist.current(),2000),onHide=()=>persist.current();window.addEventListener('pagehide',onHide);
   return()=>{alive.current=false;cancelAnimationFrame(frame);clearInterval(save);window.removeEventListener('pagehide',onHide);};
  },[audio,match.focusScale]);
@@ -166,7 +175,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  },[finishResult,match.arena,match.difficulty,match.id,match.practice,onProfile,profileKey,saving,storageKey,store,user]);
  useEffect(()=>{if(hud.result&&!taskBusy&&!finishedOnce.current){finishedOnce.current=true;queueMicrotask(()=>{setAudioOpen(false);void finalize();});}},[hud.result,taskBusy,finalize]);
  function choose(card:CardId){setPlacementPending(false);const battle=battleRef.current!;if(battle.result||hud.catchingUp)return;setSelected(card);selectedRef.current=card;canvas.current?.focus({preventScroll:true});setMessage('Выберите точку на своей стороне и подтвердите размещение. Заклинания доступны по всему полю.');audio.play('select');}
- function deploy(x:number,y:number){const battle=battleRef.current!;const card=selectedRef.current;if(!card||battle.result||hud.catchingUp)return;if(battle.energy<cards[card].cost){setMessage('Недостаточно энергии. Решите задачу, чтобы пополнить запас.');return;}if(!canPlace(battle,card,x,y)){setMessage('Выберите свободное место на своей стороне, вне башен.');return;}const command:GameCommand={tick:battle.tick,kind:'deploy',card,x:Math.round(x*10)/10,y:Math.round(y*10)/10};if(applyCommand(battle,command)){commands.current.push(command);selectedRef.current=null;setSelected(null);setPlacementPending(false);setHud(previous=>({...previous,energy:battle.energy,hand:[...battle.hand]}));setMessage(`${cards[card].name}: на арене`);if(isSpell(card))audio.play('spawn');void store();}}
+ function deploy(x:number,y:number){const battle=battleRef.current!;const card=selectedRef.current;if(!card||battle.result||hud.catchingUp)return;if(battle.energy<cards[card].cost){setMessage('Недостаточно энергии. Решите задачу, чтобы пополнить запас.');return;}if(!canPlace(battle,card,x,y)){setMessage('Выберите свободное место на своей стороне, вне башен.');return;}const command:GameCommand={tick:battle.tick,kind:'deploy',card,x:Math.round(x*10)/10,y:Math.round(y*10)/10};if(applyCommand(battle,command)){commands.current.push(command);selectedRef.current=null;setSelected(null);setPlacementPending(false);setHud(previous=>({...previous,energy:battle.energy,hand:[...battle.hand]}));setMessage(`${cards[card].name}: на арене`);void store();}}
  function pick(event:PointerEvent<HTMLCanvasElement>){const rect=event.currentTarget.getBoundingClientRect();return viewRef.current?.pick(event.clientX,event.clientY,rect)||null;}
  function place(event:PointerEvent<HTMLCanvasElement>){event.preventDefault();const point=pick(event);if(!point){if(selectedRef.current)setMessage('Коснитесь игровой площадки на острове.');return;}cursor.current=point;if(selectedRef.current)setPlacementPending(true);}
  function movePreview(event:PointerEvent<HTMLCanvasElement>){if(selectedRef.current&&!placementPending){const point=pick(event);if(point)cursor.current=point;}}

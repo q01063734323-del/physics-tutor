@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {CardId,Side} from '../config';
 
-export type ModelPose={time:number;moving:boolean;attack:number;hit:number;death:number;reducedMotion:boolean};
+export type ModelPose={time:number;moving:boolean;gait?:number;stridePhase?:number;spawn?:number;charge?:boolean;attack:number;hit:number;death:number;reducedMotion:boolean};
 export type ModelRig={root:THREE.Group;body:THREE.Group;head?:THREE.Group;leftArm?:THREE.Group;rightArm?:THREE.Group;leftLeg?:THREE.Group;rightLeg?:THREE.Group;wings?:THREE.Group[];weapon?:THREE.Group;animate:(pose:ModelPose)=>void};
 type Parts={head?:THREE.Group;leftArm?:THREE.Group;rightArm?:THREE.Group;leftLeg?:THREE.Group;rightLeg?:THREE.Group;wings?:THREE.Group[];weapon?:THREE.Group;extraLegs?:THREE.Group[];tail?:THREE.Group;static?:boolean};
 const palette={steel:0xc1d2dc,steelDark:0x5a7186,gold:0xe6bd6f,skin:0xe8b78d,leather:0x6b4b43,wood:0x896342,woodLight:0xbf965d,bone:0xe8dec4,eye:0x122738,white:0xf2edda,stone:0xd4ceb8,base:0x637a83,violet:0x7866a6,ice:0xa8e8f0,fire:0xf69c52,fireLight:0xffdc87,scale:0x56b5a3,scaleDark:0x2b7e83,leaf:0x517b64,obsidian:0x4c455f};
@@ -93,8 +93,8 @@ export class ModelWorkshop {
   const baseY=body.position.y,bodyScale=body.scale.clone(),armBases=[parts.leftArm?.rotation.clone(),parts.rightArm?.rotation.clone()],weaponBase=parts.weapon?.position.clone(),wingBases=parts.wings?.map(w=>w.rotation.clone());
   return {root,body,...parts,animate:pose=>{
    const {time,moving,reducedMotion}=pose,attack=Math.max(0,Math.min(1,pose.attack)),hit=Math.max(0,Math.min(1,pose.hit)),death=Math.max(0,Math.min(1,pose.death));
-   const stride=reducedMotion?0:Math.sin(time*9)*(moving?.52:0),breath=reducedMotion?0:Math.sin(time*2)*.012;
-   body.position.y=baseY+(parts.static?0:breath+(moving&&!reducedMotion?Math.abs(Math.sin(time*9))*.035:0));body.rotation.x=(reducedMotion?0:-attack*.12+hit*.14);body.scale.copy(bodyScale);body.scale.y*=1-hit*.07;
+   const stride=reducedMotion?0:Math.sin(pose.stridePhase??time*9)*(pose.gait??Number(moving))*.52,breath=reducedMotion?0:Math.sin(time*2)*.012;
+   body.position.y=baseY+(parts.static?0:breath+Math.abs(stride)*.067);body.rotation.x=(reducedMotion?0:-attack*.12+hit*.14);body.scale.copy(bodyScale);body.scale.y*=1-hit*.07;
    if(parts.leftLeg)parts.leftLeg.rotation.x=stride;if(parts.rightLeg)parts.rightLeg.rotation.x=-stride;
    if(parts.leftArm){parts.leftArm.rotation.copy(armBases[0]!);parts.leftArm.rotation.x=-stride*.6-(reducedMotion?0:attack*.4);}
    if(parts.rightArm){parts.rightArm.rotation.copy(armBases[1]!);parts.rightArm.rotation.x=stride*.6-(reducedMotion?0:attack*1.6);parts.rightArm.rotation.z=-(reducedMotion?0:attack*.25);}
@@ -102,7 +102,7 @@ export class ModelWorkshop {
    parts.extraLegs?.forEach((leg,i)=>{leg.rotation.x=reducedMotion?0:Math.sin(time*9+(i%2)*Math.PI)*(moving?.6:0);});
    parts.wings?.forEach((wing,i)=>{wing.rotation.copy(wingBases![i]);wing.rotation.z=reducedMotion?0:Math.sin(time*7)*(i===0?1:-1)*.35;});
    if(parts.tail)parts.tail.rotation.y=reducedMotion?0:Math.sin(time*4)*.16;
-   if(parts.static&&parts.weapon&&weaponBase)parts.weapon.position.z=weaponBase.z+(reducedMotion?0:attack*.18);
+   if(parts.static&&parts.weapon&&weaponBase)parts.weapon.position.z=weaponBase.z+(reducedMotion?0:attack*.26);
    root.rotation.z=reducedMotion?0:death*1.2;root.scale.setScalar(Math.max(.1,1-death*.7));root.visible=death<1;
   }};
  }

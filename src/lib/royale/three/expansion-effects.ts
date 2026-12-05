@@ -15,9 +15,10 @@ const accents: Record<CardId, Accent> = {
  meteor:{color:0xd18aff,motion:'orbit'}, hunters:{color:0xbc9aec,motion:'wind'},
 };
 
-type EffectQuality = 'low' | 'medium' | 'high' | 'ultra';
+type EffectQuality = 'low' | 'quiet' | 'medium' | 'high' | 'ultra';
 const limits = {
  low:{particles:0,rings:12,arrivals:0,aura:0},
+ quiet:{particles:0,rings:8,arrivals:0,aura:0},
  medium:{particles:60,rings:20,arrivals:3,aura:2},
  high:{particles:108,rings:26,arrivals:6,aura:4},
  ultra:{particles:150,rings:32,arrivals:9,aura:6},
@@ -84,16 +85,29 @@ export function expansionEffects(scene:T.Scene) {
      z+radius*Math.sin(angle),.68*glow,hex,angle,glow);
    }
   },
-  aura(card:CardId,id:number,x:number,y:number,z:number,attack:number){
-   if(!enabled||attack<=.1||budget.aura===0)return;
+  strike(card:CardId,x:number,y:number,z:number,heading:number,t:number){
+   if(!enabled||t<0||t>=1||budget.aura===0)return;
    const {color:hex,motion}=accents[card];
+   const forwardX=Math.sin(heading),forwardZ=Math.cos(heading);
+   const reach=motion==='wind'?1.8:motion==='dust'?1.25:1.04;
+   const lift=motion==='spark'?.89:motion==='dust'?.34:.53;
    for(let i=0;i<budget.aura;i++){
-    const t=(current*(motion==='spark'?3.7:2.2)+i*.19+id*.31)%1;
-    const r=.26+(motion==='wind'?1.24:.76)*t,a=i*2.4+current*2;
-    const height=motion==='dust'?.20:motion==='spark'?1.15:.64;
-    const glow=fade(t)*attack;
-    dot(x+Math.cos(a)*r,y+.26+t*height,z+Math.sin(a)*r,.62*glow,hex,a,glow);
+    const spread=(i/(budget.aura-1)-.5);
+    const angle=(motion==='orbit'?t*.65:0)+spread*2;
+    const distance=reach*(.22+t)*(.88+i*.045);
+    const lateral=angle*distance;
+    dot(x-forwardX*distance+forwardZ*lateral,y+.22+Math.sin(t*Math.PI)*lift,
+     z-forwardZ*distance-forwardX*lateral,.66*(1-t),hex,-heading+angle,1.3*(1-t));
    }
+   if((motion==='dust'||motion==='orbit')&&rings<budget.rings){
+    seal(shockwaves,rings++,x-forwardX*.65,z-forwardZ*.65,y+.09,.38+t*1.03,hex,.8*(1-t));
+   }
+  },
+  towerShot(x:number,y:number,z:number,t:number,side:Side){
+   if(!enabled||t<0||t>=1)return;
+   const glow=1-t, hex=side==='player'?0xbfecff:0xffbf85;
+   dot(x,y+t*.48,z,.92*glow,hex,t*3,glow*1.45);
+   if(rings<budget.rings)seal(shockwaves,rings++,x,z,y-.14,.13+t*.91,hex,glow);
   },
   comet(card:'fireball'|'meteor',x:number,y:number,z:number,dx:number,dz:number){
    if(!enabled)return;
@@ -104,7 +118,7 @@ export function expansionEffects(scene:T.Scene) {
    }
   },
   burst(card:CardId,x:number,z:number,radius:number){
-   if(!enabled||bursts.length>=12)return;
+   if(!enabled||budget.aura===0||bursts.length>=12)return;
    bursts.push({x,z,radius,start:current,color:accents[card].color});
   },
   finish(){
