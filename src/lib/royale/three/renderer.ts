@@ -16,11 +16,12 @@ import {expansionEffects} from './expansion-effects';
 import {ModelWorkshop,type ModelRig} from './models';
 
 import {createHealthOverlay} from './health-overlay';
+import type {HealthPreview} from './health-skin';
 type Figure={rig:ModelRig;art?:NonNullable<ReturnType<ReturnType<typeof createFigureLibrary>['create']>>;height:number;unit:Unit;deadAt:number|null;knightTier?:ArenaQuality};
 type Turret={rig:ModelRig;rubble:T.Group};
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
-export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds):BattleView{
+export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthPreview?:HealthPreview):BattleView{
  let renderer:T.WebGLRenderer;
  try{renderer=new T.WebGLRenderer({canvas,antialias:initialQuality!=='low',alpha:true,powerPreference:initialQuality==='low'?'low-power':'default'});}catch{throw Error('На этом устройстве недоступен WebGL 2. Попробуйте облегчённую 3D-графику.');}
  const startLow=initialQuality==='low';
@@ -30,7 +31,7 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  renderer.shadowMap.type=T.PCFShadowMap;
  renderer.shadowMap.autoUpdate=false;
  renderer.info.autoReset=false;
- const camera=createBattleCamera(),healthOverlay=createHealthOverlay(healthCanvas,camera),world=createArena(theme),workshop=new ModelWorkshop();scene.add(world.root);
+ const camera=createBattleCamera(),healthOverlay=createHealthOverlay(healthCanvas,camera,healthPreview),world=createArena(theme),workshop=new ModelWorkshop();scene.add(world.root);
  scene.add(new T.HemisphereLight(0xb7cbff,0x6b627a,1.39));
  const sun=new T.DirectionalLight(0xffdfb8,2.92);sun.position.set(-14,29,9);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.camera.near=1;sun.shadow.camera.far=80;sun.shadow.bias=-.001;sun.shadow.normalBias=.045;sun.shadow.radius=2.7;scene.add(sun);scene.add(sun.target);
  const motes=createSkyMotes(scene);

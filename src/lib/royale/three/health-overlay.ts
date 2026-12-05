@@ -1,5 +1,6 @@
 import { Vector3, type Camera } from 'three';
 import type { Tower, Unit } from '../engine';
+import { createHealthSkin, type HealthPreview } from './health-skin';
 
 const palette = {
  player: { fill: '#36aefa', badge: '#145784', rim: '#70bce3' },
@@ -9,15 +10,15 @@ const ink = '#141a2b';
 type DisplayedHealth = { fraction: number; frame: number };
 
 /** One screen-space canvas for the whole arena. World anchors use the same camera as the models. */
-export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
+export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, preview?: HealthPreview) {
  const ctx = canvas.getContext('2d');
  if (!ctx) throw Error('Canvas 2D недоступен для индикаторов арены.');
  const anchor = new Vector3();
  const health = new Map<number, DisplayedHealth>();
  let width = 1, height = 1, time = 0, blend = 1, frame = 0, topInset = 0;
- let narrow = false;
+ let narrow = false, skin: ReturnType<typeof createHealthSkin> | undefined, skinDensity = 0;
 
- function fillWidth(entity: Tower | Unit, innerWidth: number) {
+ function displayedFraction(entity: Tower | Unit) {
   const target = Math.max(0, Math.min(1, entity.hp / entity.maxHp));
   let state = health.get(entity.id);
   if (!state) {
@@ -27,7 +28,7 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
   state.frame = frame;
   const difference = target - state.fraction;
   state.fraction = Math.abs(difference) < .001 ? target : state.fraction + difference * blend;
-  return Math.max(.65, state.fraction * innerWidth);
+  return state.fraction;
  }
 
  function draw(entity: Tower | Unit, x: number, y: number, z: number) {
@@ -35,6 +36,15 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
   anchor.set(x, y, z).project(camera);
   if (anchor.z < -1 || anchor.z > 1 || Math.abs(anchor.x) > 1 || Math.abs(anchor.y) > 1) return;
   const unit = 'level' in entity;
+  const label = String(unit ? entity.level : entity.hp).replace('.', ',');
+  const fraction = displayedFraction(entity);
+  if (skin) {
+   const x = (anchor.x + 1) * width / 2;
+   const bottom = Math.min(height - 2, (1 - anchor.y) * height / 2 + (unit ? -1 : 2));
+   const kind = unit ? 'unit' : bottom - skin.clearance < topInset ? 'inline' : entity.kind;
+   skin.draw(entity.side, kind, label, fraction, x, bottom, width, topInset);
+   return;
+  }
   const badge = unit ? (narrow ? 13 : 16) : 0;
   const bar = unit ? (narrow ? 17 : 23) : entity.kind === 'king' ? (narrow ? 42 : 62) : (narrow ? 35 : 52);
   const anchorY = (1 - anchor.y) * height / 2 - 3;
@@ -54,7 +64,7 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
   ctx.fillStyle = '#30364a';
   ctx.fillRect(barX + 1, barY + 1, bar - 2, barHeight - 2);
   ctx.fillStyle = team.fill;
-  ctx.fillRect(barX + 1, barY + 1, fillWidth(entity, bar - 2), barHeight - 2);
+  ctx.fillRect(barX + 1, barY + 1, Math.max(.65, fraction * (bar - 2)), barHeight - 2);
 
   let labelX = center, labelY = inlineHp ? barY + barHeight / 2 + .5 : barY - 2;
   if (unit) {
@@ -67,7 +77,6 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
    labelX = left + badge / 2;
    labelY = baseline - badge / 2 + .5;
   }
-  const label = String(unit ? entity.level : entity.hp).replace('.', ',');
   ctx.font = `800 ${unit ? (narrow ? 10 : 12) : (inlineHp ? 11 : narrow ? 12 : 14)}px system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = unit || inlineHp ? 'middle' : 'bottom';
@@ -83,7 +92,12 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera) {
   resize(w: number, h: number, dpr: number, safeTop = 0) {
    width = w;
    height = h;
-   narrow = w <= 480;
+   const compact = w <= 480;
+   if (preview && (!skin || compact !== narrow || dpr !== skinDensity)) {
+    skin = createHealthSkin(ctx, preview, compact, dpr);
+    skinDensity = dpr;
+   }
+   narrow = compact;
    topInset = Math.max(0, Math.min(height / 2, safeTop));
    const scale = Math.min(dpr, 2);
    canvas.width = Math.max(1, Math.round(width * scale));
