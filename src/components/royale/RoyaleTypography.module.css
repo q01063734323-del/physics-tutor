@@ -5,39 +5,11 @@
  font-display: swap;
 }
 
-@font-face {
- font-family: "Royale Boulder";
- src: url("/royale/typography/boulder.woff2") format("woff2");
- font-weight: 400;
- font-display: swap;
-}
-
-@font-face {
- font-family: "Royale Relief";
- src: url("/royale/typography/relief.woff2") format("woff2");
- font-weight: 400;
- font-display: swap;
-}
-
 .type[data-type="a"] {
  --royale-face: "Royale Marquee";
  --royale-fill: #fff8e9;
  --royale-edge: #201727;
  --royale-depth: 0 .075em #201727, 0 .12em .12em #100c14ad;
-}
-
-.type[data-type="b"] {
- --royale-face: "Royale Boulder";
- --royale-fill: #fffdf5;
- --royale-edge: #191622;
- --royale-depth: 0 .065em #191622, 0 .095em .09em #100c14ad;
-}
-
-.type[data-type="c"] {
- --royale-face: "Royale Relief";
- --royale-fill: #fff2d6;
- --royale-edge: #241a2a;
- --royale-depth: 0 .07em #ab7847, 0 .12em #593647, 0 .16em #281b2b, 0 .2em .14em #100c14b8;
 }
 
 .type[data-type] :global(:is(

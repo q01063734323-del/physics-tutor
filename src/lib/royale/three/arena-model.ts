@@ -26,7 +26,6 @@ type LoadedArena={
 };
 
 export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:ArenaDetail,style:ArenaArtStyle,ultimate=false,direction?:ObservatoryDirection) {
- const v3=style==='v3';
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const pending=new Set<ArenaDetail>();
  let disposed=false,requested=initial,active:LoadedArena|undefined,activeDetail:ArenaDetail|undefined,lastTime=-1,shadowsDirty=true;
@@ -49,7 +48,7 @@ export function loadSkyArena(scene:T.Scene,onSettled:(ok:boolean)=>void,initial:
   if(disposed||activeDetail===next||pending.has(next))return;
   pending.add(next);
   try{
-   const url='/royale/'+(v3?'observatory':ultimate?'observatory-v6':'observatory-v4')+'/arena-'+next+'.glb';
+   const url='/royale/observatory-v6/arena-'+next+'.glb';
    const gltf=await loader.loadAsync(url);
    const model:LoadedArena={root:gltf.scene,mixer:new T.AnimationMixer(gltf.scene),towers:new Map(),resources:new Set(),materials:new Set(),terraces:[],flowing:new Map(),caustics:[]};
    const roots=new Set<T.Object3D>();

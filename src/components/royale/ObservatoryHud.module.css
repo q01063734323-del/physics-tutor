@@ -17,26 +17,6 @@
   --sky-low: #3b4e59;
   --cloud-light: #d5dac629;
 }
-.shell[data-direction="arcane"] {
-  --deck-wood: url("/royale/observatory-v7/arcane-timber.webp");
-  --trim-light: #c4a47b;
-  --trim: #62473f;
-  --rim: #38252d;
-  --slot: #221921;
-  --deck-coaming: #73524b;
-  --metal: #a79178;
-  --crystal: #b48aed;
-  --crystal-hi: #e5cbff;
-  --crystal-low: #613caa;
-  --solve-light: #ead4a6;
-  --solve-middle: #bd985e;
-  --solve-shadow: #88643f;
-  --sky-high: #718198;
-  --sky-mid: #8d99a7;
-  --sky-low: #3b405f;
-  --cloud-light: #c7c9da29;
-}
-
 /* The panorama covers the viewport. The WebGL canvas contributes only scenery. */
 .shell.shell[data-horizon="v7"] {
   background: linear-gradient(180deg,var(--sky-high),var(--sky-mid) 53%,var(--sky-low));
