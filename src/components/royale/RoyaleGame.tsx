@@ -32,7 +32,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  const [timing]=useState(()=>draft?resumeTiming(draft,match.focusScale,Date.now()):{tick:0,focusRemaining:balance.focusBudgetSeconds,questionFocus:0});
  const battleRef=useRef<ReturnType<typeof createBattle>|null>(null);if(battleRef.current===null)battleRef.current=bootBattle(match,draft,timing.tick);
  const arenaFeedback=useRef<{energy:number}|undefined>(undefined),pendingArenaFeedback=useRef<{energy:number}|undefined>(undefined);
- const commands=useRef<GameCommand[]>(draft?.commands||[]),used=useRef<string[]>(draft?.used||[]),answers=useRef<VerifiedAnswer[]>(draft?.answers||[]),focusRemaining=useRef(timing.focusRemaining),questionFocus=useRef(timing.questionFocus),focusActive=useRef(false),taskRef=useRef<IssuedTask|null>(draft?.task||null),feedbackRef=useRef<TrainerCheckResult|null>(draft?.feedback||null),typedRef=useRef(draft?.typedAnswer||''),selectedRef=useRef<CardId|null>(null),pendingStorage=useRef<Promise<unknown>>(Promise.resolve()),forfeit=useRef(Boolean(draft?.forfeit)),finishedOnce=useRef(false),committed=useRef(false),alive=useRef(false),cursor=useRef({x:110,y:450}),canvas=useRef<HTMLCanvasElement>(null),healthCanvas=useRef<HTMLCanvasElement>(null),scoreboard=useRef<HTMLDivElement>(null),persist=useRef<()=>void>(()=>undefined);
+ const commands=useRef<GameCommand[]>(draft?.commands||[]),used=useRef<string[]>(draft?.used||[]),answers=useRef<VerifiedAnswer[]>(draft?.answers||[]),focusRemaining=useRef(timing.focusRemaining),questionFocus=useRef(timing.questionFocus),focusActive=useRef(false),taskRef=useRef<IssuedTask|null>(draft?.task||null),feedbackRef=useRef<TrainerCheckResult|null>(draft?.feedback||null),typedRef=useRef(draft?.typedAnswer||''),selectedRef=useRef<CardId|null>(null),pendingStorage=useRef<Promise<unknown>>(Promise.resolve()),forfeit=useRef(Boolean(draft?.forfeit)),finishedOnce=useRef(false),committed=useRef(false),alive=useRef(false),cursor=useRef({x:110,y:450}),canvas=useRef<HTMLCanvasElement>(null),healthCanvas=useRef<HTMLCanvasElement>(null),playFrame=useRef<HTMLDivElement>(null),scoreboard=useRef<HTMLDivElement>(null),persist=useRef<()=>void>(()=>undefined);
  const preferencesRef=useRef(preferences);useEffect(()=>{preferencesRef.current=preferences;},[preferences]);
  const [audioOpen,setAudioOpen]=useState(false),[performanceStats,setPerformanceStats]=useState({fps:0,frameMs:0,renderMs:0,low:false,calls:0,triangles:0,geometries:0,textures:0});
  const [hud,setHud]=useState(()=>{const state=bootBattle(match,draft,timing.tick);return{tick:state.tick,energy:state.energy,hand:[...state.hand],result:state.result,slow:false,focus:timing.focusRemaining,questionFocus:timing.questionFocus,catchingUp:false,forfeit:Boolean(draft?.forfeit),scorePlayer:state.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:state.towers.filter(t=>t.side==='player'&&t.hp<=0).length};}),[selected,setSelected]=useState<CardId|null>(null),[panel,setPanel]=useState(false),[confirmQuit,setConfirmQuit]=useState(false),[task,setTask]=useState<IssuedTask|null>(draft?.task||null),[feedback,setFeedback]=useState<TrainerCheckResult|null>(draft?.feedback||null),[input,setInput]=useState(draft?.typedAnswer||''),[taskBusy,setTaskBusy]=useState(false),[message,setMessage]=useState(''),[tier,setTier]=useState<Tier|'all'>('all'),[topic,setTopic]=useState('all'),[section,setSection]=useState('all'),[examNumber,setExamNumber]=useState<number|null>(null),[newOnly,setNewOnly]=useState(false),[earned,setEarned]=useState(0),[finishResult,setFinishResult]=useState<Finish|null>(null),[saving,setSaving]=useState(false),[finishError,setFinishError]=useState('');
@@ -109,7 +109,8 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  useEffect(()=>{
   const element=canvas.current;
   const overlay=healthCanvas.current;
-  if(!element||!overlay||hud.result)return;
+  const framing=playFrame.current;
+  if(!element||!overlay||!framing||hud.result)return;
   let cancelled=false,created:BattleView|null=null,observer:ResizeObserver|undefined;
   const capabilities=navigator as Navigator & {deviceMemory?:number};
   autoQuality.current=viewRevision?'low':initialAutoQuality(window.innerWidth,navigator.hardwareConcurrency||8,capabilities.deviceMemory);
@@ -126,7 +127,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const healthFont=displayFont ? `${displayFont}, sans-serif` : undefined;
    const view=module.create3DView(element,overlay,match.arena,report,(ready,total)=>{
     if(!cancelled)setViewLoading((initial==='low'||ready===total)?null:Math.round(ready/total*100));
-   },initial,startingFigures,healthFont,{initialUltra:!viewRevision&&preferencesRef.current.quality==='ultra',direction:'royal',continuousSky:true,revisedHealth:true});
+   },initial,startingFigures,healthFont,{initialUltra:!viewRevision&&preferencesRef.current.quality==='ultra',direction:'royal',continuousSky:true,revisedHealth:true,responsiveWorld:true});
    created=view;viewRef.current=view;
    const score=scoreboard.current;
    const topBar=score?.parentElement;
@@ -136,9 +137,12 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     // Keep clearance while the header slides into its final position.
     const slide=topBar ? Math.max(0, -Number.parseFloat(getComputedStyle(topBar).translate.split(' ').at(1) ?? '0')) : 0;
     const safeTop=score ? scoreBottom+slide+9 : 0;
-    view.resize(box.width,box.height,Math.min(devicePixelRatio||1,2),safeTop);
+    const play=framing.getBoundingClientRect();
+    view.resize(box.width,box.height,Math.min(devicePixelRatio||1,2),safeTop,{
+     left:play.left-box.left,top:play.top-box.top,width:play.width,height:play.height,
+    });
    };
-   resize();observer=new ResizeObserver(resize);observer.observe(element);
+   resize();observer=new ResizeObserver(resize);observer.observe(element);observer.observe(framing);
    if(score)observer.observe(score);
    // Low starts with the lightweight arena and does not run the preload progress callbacks.
    if(initial==='low')setViewLoading(null);
@@ -154,7 +158,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const finishTicks=endedAt?(now-endedAt)/balance.tickMs:0;
    const finishing=endedAt>0&&!reduced&&!preferencesRef.current.reducedEffects&&!forfeit.current&&
     (battle.result==='win'||battle.towers.some(t=>t.hp<=0&&battle.tick-t.hitAt<3))&&finishTicks<15;
-   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',quietEffects:preferencesRef.current.reducedEffects||lessonOpenRef.current,observatoryFeedback:arenaFeedback.current,finishTicks,lowQuality:qualityLow});}catch(error){console.error('Physics Royale arena rendering failed',error);viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
+   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',quietEffects:preferencesRef.current.reducedEffects||lessonOpenRef.current,observatoryFeedback:arenaFeedback.current,distantWorld:preferencesRef.current.distantWorld,finishTicks,lowQuality:qualityLow});}catch(error){console.error('Physics Royale arena rendering failed',error);viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
    if(now-lastMeasure>1000){if(qualityMode==='auto'&&meter.ready&&!qualityLow){slowWindows=meter.fps<44?slowWindows+1:0;if(slowWindows>=2){autoQuality.current=stepDownQuality(autoQuality.current);slowWindows=0;meter.reset();}}setPerformanceStats({fps:meter.fps,frameMs:meter.frameMs,renderMs:draws?renderCost/draws:0,low:qualityLow,...(viewRef.current?.diagnostics?.()||{calls:0,triangles:0,geometries:0,textures:0})});lastMeasure=now;renderCost=0;draws=0;}
    const effect=battle.effects.findLast(e=>e.id>lastEffect);if(effect){lastEffect=effect.id;if(preferencesRef.current.haptics&&!reduced&&['fire','collapse'].includes(effect.kind)&&document.visibilityState==='visible')navigator.vibrate?.(18);}
    if(now-lastHud>100){setHud({tick:battle.tick,energy:battle.energy,hand:[...battle.hand],result:finishing?null:battle.result,slow:slowed>0&&match.focusScale<1,focus:Math.max(0,focusRemaining.current),questionFocus:questionFocus.current,catchingUp:!battle.result&&accumulator>300,forfeit:forfeit.current,scorePlayer:battle.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:battle.towers.filter(t=>t.side==='player'&&t.hp<=0).length});lastHud=now;}
@@ -267,7 +271,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  const questionSeconds = feedback || (!task && !taskBusy) ? 0 :
   Math.max(0, Math.ceil(Math.min(balance.focusPerQuestionSeconds - hud.questionFocus, hud.focus)));
  return (
-  <main ref={gameRoot} className={`${s.game} ${b.game} ${v.shell}`} data-hud="v7" data-deck="wood" data-horizon="v7" data-direction="royal" data-graphics="3d" data-task={lessonOpen}
+  <main ref={gameRoot} className={`${s.game} ${b.game} ${v.shell}`} data-hud="v7" data-deck="wood" data-horizon="v7" data-world="responsive" data-direction="royal" data-graphics="3d" data-task={lessonOpen}
     data-viewport={theater} data-card-selected={Boolean(selected)}>
    <BattleHeader seconds={seconds} scorePlayer={hud.scorePlayer} scoreBot={hud.scoreBot} scoreboard={scoreboard}
     inert={mobile&&lessonOpen} statsOpen={statsOpen} settingsOpen={audioOpen} fullscreen={fullscreen||theater}
@@ -275,6 +279,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
     onSettings={()=>{setAudioOpen(!audioOpen);setStatsOpen(false);}}
     onFullscreen={()=>void toggleFullscreen()} onPause={quit}/>
    <section className={b.battlefield} data-hud-part="field" aria-label={arena.name} inert={mobile && lessonOpen}>
+    <div ref={playFrame} data-play-frame aria-hidden="true"/>
     <canvas key={viewRevision} ref={canvas} className={b.arena} role="application" tabIndex={0}
      aria-label="Арена Physics Royale. Выберите карту; стрелками перемещайте прицел, Enter размещает войско."
      onPointerDown={place} onPointerMove={movePreview} onKeyDown={event => {
@@ -287,12 +292,12 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
       if (event.key === 'Enter') { event.preventDefault(); if(viewRef.current)deploy(cursor.current.x, cursor.current.y); }
      }}/>
     <canvas ref={healthCanvas} className={`${b.arena} ${b.healthOverlay}`} aria-hidden="true" hidden={graphicsFailure}/>
-    {viewLoading !== null && <div className={b.assetLoading} role="status">
+    {viewLoading !== null && <div className={b.assetLoading} data-field-notice role="status">
      <BattleIcon name="atom"/><div><b>Загрузка 3D-арены · {viewLoading}%</b>
       <progress max={100} value={viewLoading} aria-label="Загрузка 3D-ресурсов"/>
      </div>
     </div>}
-    {hud.catchingUp && <p className={b.battleNotice} role="status">Восстанавливаем ход боя…</p>}
+    {hud.catchingUp && <p className={b.battleNotice} data-field-notice role="status">Восстанавливаем ход боя…</p>}
    </section>
    <BattleDeck hand={hud.hand} energy={hud.energy} selected={selected} dragging={dragging?.card}
     upgraded={match.version===unifiedBattleVersion} level={card=>characterLevel(match.levels[card])}

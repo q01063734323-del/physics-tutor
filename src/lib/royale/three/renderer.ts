@@ -4,7 +4,7 @@ import {balance,cards,cardIds,isSpell,type CardId} from '../config';
 import {canPlace,type Battle,type Unit} from '../engine';
 import type {BattleView,GroundPoint,ViewFrame} from '../presentation';
 import {gameToWorld,worldToGame,WORLD_SCALE} from './coordinates';
-import {createBattleCamera,fitBattleCamera} from './camera';
+import {createBattleCamera,fitBattleCamera,fitWorldCamera} from './camera';
 import {createArena} from './arena';
 import {createSkyBloom} from './sky-bloom';
 import {createSkyMotes} from './sky-motes';
@@ -26,7 +26,7 @@ const strideLength: Partial<Record<CardId, number>> = {
  giant:42, sentinel:36, rider:58, guardians:29, skeletons:19, archers:25, hunters:26,
 };
 const scaleOf=(id:CardId)=>id==='dragon'?1:1.22;
-type ArenaViewOptions={art?:ArenaArtStyle;direction?:ObservatoryDirection;continuousSky?:boolean;revisedHealth?:boolean;living?:boolean;ultimate?:boolean;frameIsland?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number,elevation?:number]};
+type ArenaViewOptions={art?:ArenaArtStyle;responsiveWorld?:boolean;direction?:ObservatoryDirection;continuousSky?:boolean;revisedHealth?:boolean;living?:boolean;ultimate?:boolean;frameIsland?:boolean;initialUltra?:boolean;onArenaLoaded?:(loaded:boolean)=>void;focus?:readonly [x:number,y:number,z:number,span:number,elevation?:number]};
 /** The only source of combat truth is ViewFrame.battle. No timers advance game rules here. */
 export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasElement,theme:string,onFailure:(message:string)=>void,onProgress?:(ready:number,total:number)=>void,initialQuality:ArenaQuality='high',initialFigures:readonly CardId[]=cardIds,healthFont='system-ui, sans-serif',arenaOptions:ArenaViewOptions={}):BattleView{
  let renderer:T.WebGLRenderer;
@@ -120,6 +120,16 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  const disposeImported=(root:T.Object3D)=>root.traverse(node=>{if(node instanceof T.Mesh){node.geometry.dispose();for(const m of Array.isArray(node.material)?node.material:[node.material])m.dispose();}});
  new GLTFLoader().load('/royale/3d/citadel-crystal.glb',gltf=>{if(disposed){disposeImported(gltf.scene);return;}gltf.scene.traverse(node=>{if(node instanceof T.Mesh){importedGeos.add(node.geometry);for(const m of Array.isArray(node.material)?node.material:[node.material])importedMats.add(m);}});for(const [x,z] of [[-8,-16],[8,16]]){const model=gltf.scene.clone(true);model.position.set(x,.17,z);crystalRoot.add(model);const mixer=new T.AnimationMixer(model);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());mixers.push(mixer);}},undefined,()=>{if(!disposed)onFailure('Декоративная GLB-модель не загрузилась; бой доступен.');});
  const stopWatchingContext=watchContextLoss(canvas,()=>{if(!disposed)onFailure('WebGL-контекст потерян. Попробуйте восстановить 3D-кадр.');});
+ function renderSize(){
+  const detail=lastQuality||initialQuality;
+  const maxRatio=detail==='low'?1:detail==='medium'?1.5:detail==='high'?1.75:2;
+  const pixelBudget=detail==='low'?1_450_000:detail==='medium'?2_450_000:detail==='high'?2_850_000:3_450_000;
+  // Limit frame-buffer work on large or high-DPI screens without cropping the CSS viewport.
+  const limit=arenaOptions.responsiveWorld?Math.sqrt(pixelBudget/(width*height)):maxRatio;
+  const ratio=Math.min(dpr,maxRatio,limit);
+  renderer.setDrawingBufferSize(width,height,ratio);
+  bloom?.resize(width,height,ratio);
+ }
  function quality(mode:ArenaQuality,ultra=false){
   const detail:ArenaDetail=ultra&&mode==='high'?'ultra':mode;
   if(lastQuality===detail)return;
@@ -129,11 +139,10 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
   renderer.shadowMap.enabled=mode!=='low';sun.castShadow=mode!=='low';
   sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;
   renderer.shadowMap.needsUpdate=true;
-  renderer.setPixelRatio(Math.min(dpr,mode==='low'?1:detail==='ultra'?2:high?1.75:1.5));
-  renderer.setSize(width,height,false);
   if(high&&renderer.extensions.has('EXT_color_buffer_float')){
-   bloom??=createSkyBloom(renderer,scene,camera);bloom.resize(width,height,detail==='ultra'?dpr:Math.min(dpr,1.5));
+   bloom??=createSkyBloom(renderer,scene,camera);
   }
+  renderSize();
   world.setQuality(mode);sky.setQuality(detail);
   if(mode!=='low')preload();
  }
@@ -158,25 +167,39 @@ export function create3DView(canvas:HTMLCanvasElement,healthCanvas:HTMLCanvasEle
  }
  function detail(rig:ModelRig,low:boolean,key:string,factory:()=>ModelRig){rig.body.visible=!low;let mesh=lowMeshes.get(rig.root);if(low&&!mesh){mesh=lod.create(key,factory);lowMeshes.set(rig.root,mesh);rig.root.add(mesh);}if(mesh)mesh.visible=low;}
  let previousTime=0;
+ let compactWorld=false,playHalfWidth=0;
  let lastHand:Battle['hand']=[];
  let lastBotHand:Battle['botHand']=[];
  return{
- resize(w,h,pixelRatio,safeTop){width=Math.max(1,w);height=Math.max(1,h);dpr=pixelRatio;renderer.setPixelRatio(Math.min(dpr,lastQuality==='low'?1:lastQuality==='medium'?1.5:lastQuality==='high'?1.75:2));renderer.setSize(width,height,false);bloom?.resize(width,height,dpr);fitBattleCamera(camera,width/height,frameIsland);
+ resize(w,h,pixelRatio,safeTop,framing){
+  const nextWidth=Math.max(1,Math.round(w)),nextHeight=Math.max(1,Math.round(h));
+  if(width!==nextWidth||height!==nextHeight||dpr!==pixelRatio){
+   width=nextWidth;height=nextHeight;dpr=pixelRatio;
+   renderSize();
+  }
+  if(arenaOptions.responsiveWorld&&framing){
+   const fit=fitWorldCamera(camera,width,height,framing,frameIsland);
+   compactWorld=fit.compact;playHalfWidth=fit.playHalfWidth;
+  }else fitBattleCamera(camera,width/height,frameIsland);
   if(arenaOptions.focus){
    const [x,y,z,span,elevation=11]=arenaOptions.focus;
    camera.position.set(x+4,y+elevation,z+15);camera.lookAt(x,y,z);
    camera.top=span/2;camera.bottom=-span/2;camera.left=-span*width/height/2;camera.right=-camera.left;
    camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   }
-  healthOverlay.resize(width,height,dpr,safeTop);},
+  const uiDpr=arenaOptions.responsiveWorld?Math.min(dpr,Math.max(1,Math.sqrt(2_800_000/(width*height)))):dpr;
+  healthOverlay.resize(width,height,uiDpr,safeTop,arenaOptions.responsiveWorld&&height<500);
+ },
  pick(x,y,rect):GroundPoint|null{if(disposed||!rect.width||!rect.height)return null;pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);if(!ray.ray.intersectPlane(ground,intersection))return null;const result=worldToGame(intersection.x,intersection.z);return result.x>=0&&result.x<=420&&result.y>=0&&result.y<=720?result:null;},
  render(f:ViewFrame){if(disposed||renderer.getContext().isContextLost())return;const state=f.battle,time=state.tick+f.alpha+(f.finishTicks??0),seconds=time/20,resolved=f.lowQuality||f.quality==='low'?'low':f.quality==='medium'?'medium':'high';const dt=T.MathUtils.clamp(seconds-previousTime,0,.1);previousTime=seconds;quality(resolved,f.ultraEffects);healthOverlay.begin(performance.now(),f.reducedMotion);effects.begin(seconds,f.quietEffects?'quiet':f.ultraEffects&&resolved==='high'?'ultra':resolved,f.reducedMotion);sky.update(seconds,f.reducedMotion||Boolean(f.quietEffects));
   living?.update({seconds,quality:resolved,reduced:f.reducedMotion,quiet:!f.observatory&&Boolean(f.quietEffects),feedback:f.observatoryFeedback,
    minute:f.observatoryMinute??state.tick>=((balance.matchSeconds-60)*1000/balance.tickMs),won:f.observatoryWon??state.result==='win',options:f.observatory});
   if(living)sky.setOldTerraces(!living.visible());
   if(ultimate){
-   if(!arenaOptions.focus)living?.fit(camera.right);
-   ultimate.update(seconds,resolved,f.ultraEffects??false,f.reducedMotion||Boolean(f.quietEffects),f.observatory);
+   if(!arenaOptions.focus)living?.fit(arenaOptions.responsiveWorld&&compactWorld?playHalfWidth:camera.right);
+   const automaticHorizon=arenaOptions.responsiveWorld&&compactWorld&&!arenaOptions.focus;
+   const hideDistant=f.distantWorld==='hidden'||(f.distantWorld!=='visible'&&automaticHorizon);
+   ultimate.update(seconds,resolved,f.ultraEffects??false,f.reducedMotion||Boolean(f.quietEffects),f.observatory,hideDistant);
   }
   world.root.visible=!sky.active();crystalRoot.visible=!sky.active()&&resolved!=='low';if(world.root.visible)world.animate(time,f.reducedMotion);mixers.forEach(m=>m.setTime(f.reducedMotion?0:seconds));
   if(resolved!=='low'&&subscribed===totalAssets&&

@@ -40,10 +40,10 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
  }
 
  return {
-  resize(w: number, h: number, dpr: number, safeTop = 0) {
+  resize(w: number, h: number, dpr: number, safeTop = 0, compactFrame = false) {
    width = w;
    height = h;
-   const compact = w <= 480;
+   const compact = compactFrame || w <= 480;
    const scale = Math.min(dpr, 2);
    if (!skin || compact !== narrow || scale !== skinDensity) {
     skin = createHealthSkin(ctx, fontFamily, compact, scale, revised);
@@ -51,8 +51,12 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
    }
    narrow = compact;
    topInset = Math.max(0, Math.min(height / 2, safeTop));
-   canvas.width = Math.max(1, Math.round(width * scale));
-   canvas.height = Math.max(1, Math.round(height * scale));
+   const pixelWidth=Math.max(1,Math.round(width*scale));
+   const pixelHeight=Math.max(1,Math.round(height*scale));
+   if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){
+    canvas.width=pixelWidth;
+    canvas.height=pixelHeight;
+   }
    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   },
   begin(now: number, reducedMotion: boolean) {

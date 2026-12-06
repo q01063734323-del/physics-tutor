@@ -216,7 +216,7 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
     if(!disposed)done(models.status==='fulfilled'&&images.status==='fulfilled'&&towers.length===6);
   });
   return {
-    update(seconds:number,quality:ArenaQuality,ultra:boolean,quiet:boolean,options?:ObservatoryOptions){
+    update(seconds:number,quality:ArenaQuality,ultra:boolean,quiet:boolean,options?:ObservatoryOptions,hideDistant=false){
       const loaded=base.active()&&Boolean(root);
       const decor=loaded&&(options?.decor??true);
       const low=quality==='low',distant=decor&&(options?.horizon??true);
@@ -232,11 +232,11 @@ export function createUltimateObservatory(scene:T.Scene,camera:T.OrthographicCam
       base.setWaterDetail(water?canal:undefined);
       if(grass)grass.mesh.visible=decor&&!low;
       if(shadows)shadows.mesh.visible=decor;
-      for(const node of farFalls)node.visible=distant&&water;
+      for(const node of farFalls)node.visible=distant&&water&&!hideDistant;
       for(const node of falls)node.visible=water&&underside;
       for(const node of ornaments)node.visible=decor&&(options?.ornaments??true);
       for(const node of foundation)node.visible=underside;
-      for(const node of horizon)node.visible=distant&&(!low||!node.name.startsWith('V6_Horizon'));
+      for(const node of horizon)node.visible=distant&&!hideDistant&&(!low||!node.name.startsWith('V6_Horizon'));
       // Attach to the live tower anchor so scene details move and collapse with it.
       for(const {model,anchor} of towers){
         const parent=base.towerAnchor(anchor);

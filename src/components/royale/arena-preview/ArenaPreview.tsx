@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import {useRouter} from 'next/navigation';
 import { cardIds, cards, isSpell, balance, defaultSettings, type CardId, type Side } from '@/lib/royale/config';
 import { createBattle, type Unit } from '@/lib/royale/engine';
-import type { BattleView, ObservatoryFeedback, ObservatoryOptions } from '@/lib/royale/presentation';
+import type { BattleView, DistantWorld, ObservatoryFeedback, ObservatoryOptions } from '@/lib/royale/presentation';
 import { FrameMeter } from '@/lib/royale/quality';
 import type {ObservatoryDirection} from '@/lib/royale/three/observatory-direction';
 import {BattleDeck,BattleHeader} from '../BattleHud';
@@ -39,8 +39,15 @@ const views = {
 } as const;
 type Shot = keyof typeof views;
 const v6Shots=new Set<Shot>(['composition','foundation','horizon','paving']);
+const formats=[
+  ['desktop','Desktop · 1920 × 1080'],
+  ['laptop','Laptop · 1440 × 900'],
+  ['tablet','Tablet · 820 × 1180'],
+  ['mobile','Mobile · 390 × 844'],
+] as const;
+type Format=typeof formats[number][0];
 const versions=[['v5','V5 · Living Observatory'],['v6','V6 · Ultimate Polish'],
-  ['royal','V7 A · Royal Observatory'],['arcane','V7 B · Arcane Observatory']] as const;
+  ['royal','V7 A · Royal Observatory'],['arcane','V7 B · Arcane Observatory'],['responsive','V7.1 · Responsive World']] as const;
 type Version=typeof versions[number][0];
 const hasDirection=(version:Version): version is ObservatoryDirection=>version==='royal'||version==='arcane';
 const samples=['knight','fireball','dragon','archers'] as const;
@@ -65,10 +72,11 @@ export function ArenaPreview() {
   const router=useRouter();
   const labControls=useRef<HTMLDivElement>(null);
   const [tier, setTier] = useState<Tier>('medium');
-  const [version, setVersion] = useState<Version>('royal');
+  const [version, setVersion] = useState<Version>('responsive');
   const [shot, setShot] = useState<Shot>('field');
   const [stress, setStress] = useState(false);
-  const [phone, setPhone] = useState(false);
+  const [format,setFormat]=useState<Format>('desktop');
+  const [distantWorld,setDistantWorld]=useState<DistantWorld>('auto');
   const [comparison,setComparison]=useState(v7Comparison);
   const [energy,setEnergy]=useState(6);
   const [selected,setSelected]=useState<CardId|null>(null);
@@ -81,14 +89,16 @@ export function ArenaPreview() {
       {versions.map(([id,label]) => <button key={id} type="button" aria-pressed={version===id} onClick={()=>{
         setVersion(id);
         if(id==='v5'&&v6Shots.has(shot))setShot('field');
-        setComparison(hasDirection(id)?v7Comparison:oldComparison);
+        setComparison(hasDirection(id)||id==='responsive'?v7Comparison:oldComparison);
         setDemo({minute:false,won:false});
       }}>{label}</button>)}
     </div>
     <div ref={labControls} tabIndex={-1} className={css.controls} aria-label="Настройки сравнения">
       <div className={css.tiers} role="group" aria-label="Качество графики">{tiers.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}</div>
       <label>Ракурс<select value={shot} onChange={event => setShot(event.target.value as Shot)}>{Object.entries(views).filter(([id])=>version!=='v5'||!v6Shots.has(id as Shot)).map(([id, view]) => <option key={id} value={id}>{view.label}</option>)}</select></label>
-      <label>Композиция<select value={phone?'phone':'wide'} onChange={event=>setPhone(event.target.value==='phone')}><option value="wide">Компьютер</option><option value="phone">Смартфон · 390 px</option></select></label>
+      <label>Устройство<select aria-label="Устройство" value={format} onChange={event=>setFormat(event.target.value as Format)}>
+        {formats.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+      </select></label>
       <label className={css.option}><input type="checkbox" checked={stress} onChange={event => setStress(event.target.checked)} />56 бойцов</label>
     </div>
     <div className={css.controls} aria-label="Художественные слои">
@@ -101,7 +111,11 @@ export function ArenaPreview() {
         value={energy} onChange={event=>setEnergy(Number(event.target.value))}/><output>{energy}</output></label>}
     </div>
     <div className={css.controls} aria-label="Окружение">
-      {[...layerControls,...(version!=='v5'?ultimateLayers:[])].map(([id,label])=><label key={id} className={css.option}><input type="checkbox" checked={layers[id]??true} onChange={event=>setLayers({...layers,[id]:event.target.checked})}/>{label}</label>)}
+      {[...layerControls,...(version!=='v5'?ultimateLayers.filter(([id])=>version!=='responsive'||id!=='horizon'):[])].map(([id,label])=><label key={id} className={css.option}><input type="checkbox" checked={layers[id]??true} onChange={event=>setLayers({...layers,[id]:event.target.checked})}/>{label}</label>)}
+      {version==='responsive'&&<label>Дальнее окружение<select value={distantWorld}
+        onChange={event=>setDistantWorld(event.target.value as DistantWorld)}>
+        <option value="auto">По размеру экрана</option><option value="visible">Показывать</option><option value="hidden">Скрывать</option>
+      </select></label>}
       {layers.reactions&&<>
         <button type="button" onClick={()=>setDemo(previous=>({...previous,feedback:{energy:4}}))}>Верный ответ + энергия</button>
         <button type="button" aria-pressed={demo.minute} onClick={()=>setDemo(previous=>({...previous,minute:!previous.minute,won:false}))}>Последняя минута</button>
@@ -110,30 +124,33 @@ export function ArenaPreview() {
     </div>
     <Stage key={tier+shot+stress+version+comparison.hud+comparison.palette+comparison.sky} tier={tier}
       version={version} shot={shot} stress={stress} layers={layers} demo={demo}
-      comparison={comparison} phone={phone} showBattleControls={showBattleControls}
+      comparison={comparison} format={format} distantWorld={distantWorld} showBattleControls={showBattleControls}
       energy={energy} selected={selected} setSelected={setSelected}
       onSolve={()=>router.push('/royale')} onSettings={()=>labControls.current?.focus()} />
   </main>;
 }
 
-function Stage({tier,version,shot,stress,layers,demo,comparison,phone,showBattleControls,energy,selected,setSelected,onSolve,onSettings}: {
+function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWorld,showBattleControls,energy,selected,setSelected,onSolve,onSettings}: {
   tier:Tier;version:Version;shot:Shot;stress:boolean;layers:ObservatoryOptions;demo:Demo;
-  comparison:Comparison;phone:boolean;showBattleControls:boolean;energy:number;selected:CardId|null;
+  comparison:Comparison;format:Format;distantWorld:DistantWorld;showBattleControls:boolean;energy:number;selected:CardId|null;
   setSelected:(card:CardId|null)=>void;onSolve:()=>void;onSettings:()=>void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const scoreboard = useRef<HTMLDivElement>(null);
+  const playFrame=useRef<HTMLDivElement>(null);
   const sceneElement = useRef<HTMLDivElement>(null);
   const statsElement = useRef<HTMLOutputElement>(null);
   const {hud,palette,sky,deck}=comparison;
   const direction=hasDirection(version)?version:'royal';
+  const responsive=version==='responsive';
+  const landscape=format==='desktop'||format==='laptop';
   const equipped=shot==='field'&&showBattleControls;
   const [simulatedPause,setSimulatedPause]=useState(false);
-  const sceneOptions=useRef({layers,demo,simulatedPause});
+  const sceneOptions=useRef({layers,demo,simulatedPause,distantWorld});
   const [report,setReport]=useState('Загрузка 3D-сцены…');
   const [settled,setSettled]=useState(false);
-  useEffect(()=>{sceneOptions.current={layers,demo,simulatedPause};},[layers,demo,simulatedPause]);
+  useEffect(()=>{sceneOptions.current={layers,demo,simulatedPause,distantWorld};},[layers,demo,simulatedPause,distantWorld]);
   useEffect(() => {
     const target = canvas.current, overlay = labels.current;
     if (!target || !overlay) return;
@@ -163,7 +180,7 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,phone,showBattle
           setSettled(true);
         }
       },quality,stress?stressCards:simulate?fieldCards:[],undefined,{
-        art:'fantasy',living:true,ultimate:version!=='v5',initialUltra:tier==='ultra',
+        art:'fantasy',living:true,ultimate:version!=='v5',initialUltra:tier==='ultra',responsiveWorld:responsive,frameIsland:version!=='v5',
         direction:palette?direction:undefined,continuousSky:sky,revisedHealth:hud,
         focus:'focus' in framing?framing.focus:undefined,onArenaLoaded:ok=>{
         if(quality==='low'&&ok){loaded=true;setSettled(true);}
@@ -172,18 +189,22 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,phone,showBattle
       const resize = () => {
         const bounds=target.getBoundingClientRect();
         const header=scoreboard.current?.getBoundingClientRect();
-        view?.resize(bounds.width,bounds.height,Math.min(2,devicePixelRatio),header?header.bottom-bounds.top+8:0);
+        const frame=playFrame.current?.getBoundingClientRect();
+        view?.resize(bounds.width,bounds.height,Math.min(2,devicePixelRatio),header?header.bottom-bounds.top+8:0,frame?{
+          left:frame.left-bounds.left,top:frame.top-bounds.top,width:frame.width,height:frame.height,
+        }:undefined);
       };
       observer = new ResizeObserver(resize);
       observer.observe(target);
       if(scoreboard.current)observer.observe(scoreboard.current);
+      if(playFrame.current)observer.observe(playFrame.current);
       resize();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let prior=performance.now(), reportAt=prior, sceneTime=0;
       const draw=(now:number) => {
         const delta=now-prior;
         prior=now;
-        const {layers,demo,simulatedPause}=sceneOptions.current;
+        const {layers,demo,simulatedPause,distantWorld}=sceneOptions.current;
         if(!reduce&&!simulatedPause)sceneTime+=delta;
         const tick=Math.floor(sceneTime/50);
         battle.tick=tick;
@@ -198,7 +219,7 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,phone,showBattle
         }
         try {
           view?.render({battle,previous,quality,alpha:sceneTime/50-tick,selected:null,lowQuality:quality==='low',reducedMotion:reduce,quietEffects:!layers.motion,ultraEffects:tier==='ultra',
-            observatory:layers,observatoryFeedback:demo.feedback,observatoryMinute:demo.minute,observatoryWon:demo.won});
+            observatory:layers,distantWorld:responsive?distantWorld:undefined,observatoryFeedback:demo.feedback,observatoryMinute:demo.minute,observatoryWon:demo.won});
         } catch {
           setReport('Не удалось отрисовать арену. Проверьте поддержку WebGL 2.');
           return;
@@ -214,22 +235,26 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,phone,showBattle
       drawId=requestAnimationFrame(draw);
     }).catch(()=>{if(!cancelled)setReport('Не удалось запустить 3D. Проверьте поддержку WebGL 2.');});
     return()=>{cancelled=true;cancelAnimationFrame(drawId);observer?.disconnect();view?.dispose();};
-  },[tier,version,shot,stress,direction,hud,palette,sky]);
-  return <section className={css.stage} data-ready={settled} data-art={version} aria-label="Предпросмотр игровой арены">
-    <div ref={sceneElement} className={`${css.scene} ${battleStyle.game} ${hudStyle.shell}`}
-      data-lab-size={phone?'phone':'wide'} data-direction={direction}
-      data-hud={hud?'v7':'v6'} data-deck={deck?'wood':'legacy'} data-horizon={sky?'v7':'v6'}
-      data-equipped={equipped}>
-      {equipped&&<BattleHeader scoreboard={scoreboard} seconds={demo.minute?38:153} scorePlayer={0} scoreBot={0}
-        practice onPause={()=>setSimulatedPause(!simulatedPause)}
-        onSettings={onSettings} onStats={()=>statsElement.current?.focus()}
-        onFullscreen={()=>void sceneElement.current?.requestFullscreen?.()?.catch(()=>undefined)}/>}
-      <div className={battleStyle.battlefield} data-hud-part="field">
-        <canvas className={battleStyle.arena} ref={canvas} aria-label="3D-арена" />
-        <canvas className={`${battleStyle.arena} ${battleStyle.healthOverlay}`} ref={labels} aria-hidden="true" />
+  },[tier,version,shot,stress,direction,hud,palette,sky,responsive]);
+  return <section className={css.stage} data-lab-format={format} data-ready={settled} data-art={version} aria-label="Предпросмотр игровой арены">
+    <div className={css.previewFrame}>
+      <div ref={sceneElement} className={`${css.scene} ${battleStyle.game} ${hudStyle.shell}`}
+        data-graphics="3d" data-lab-size={format==='mobile'?'phone':format} data-lab-landscape={landscape}
+        data-world={responsive?'responsive':'legacy'} data-direction={direction}
+        data-hud={hud?'v7':'v6'} data-deck={deck?'wood':'legacy'} data-horizon={sky?'v7':'v6'}
+        data-equipped={equipped}>
+        {equipped&&<BattleHeader scoreboard={scoreboard} seconds={demo.minute?38:153} scorePlayer={0} scoreBot={0}
+          practice onPause={()=>setSimulatedPause(!simulatedPause)}
+          onSettings={onSettings} onStats={()=>statsElement.current?.focus()}
+          onFullscreen={()=>void sceneElement.current?.requestFullscreen?.()?.catch(()=>undefined)}/>}
+        <div className={battleStyle.battlefield} data-hud-part="field">
+          {responsive&&<div ref={playFrame} data-play-frame aria-hidden="true"/>}
+          <canvas className={battleStyle.arena} ref={canvas} aria-label="3D-арена" />
+          <canvas className={`${battleStyle.arena} ${battleStyle.healthOverlay}`} ref={labels} aria-hidden="true" />
+        </div>
+        {equipped&&<BattleDeck hand={samples} energy={energy} selected={selected} rewards={defaultSettings.rewards}
+          cardProps={card=>({onClick:()=>setSelected(selected===card?null:card)})} onSolve={onSolve}/>}
       </div>
-      {equipped&&<BattleDeck hand={samples} energy={energy} selected={selected} rewards={defaultSettings.rewards}
-        cardProps={card=>({onClick:()=>setSelected(selected===card?null:card)})} onSolve={onSolve}/>}
     </div>
     <output ref={statsElement} tabIndex={-1} className={css.stats} data-metrics>{report}</output>
   </section>;
