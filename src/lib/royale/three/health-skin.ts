@@ -1,4 +1,5 @@
 import type { Side } from '../config';
+import { battleTypography, type BattleTypography } from '../typography';
 
 type Track = 'unit' | 'guard' | 'king' | 'inline';
 
@@ -38,12 +39,20 @@ function bake(width: number, height: number, density: number, paint: (ctx: Canva
 }
 
 /** Bakes the frame and enamel once per size band. Each HP update only crops the enamel strip. */
-export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: string, narrow: boolean, density: number, revised = false) {
+export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: string, narrow: boolean, density: number, revised = false, typography?: BattleTypography) {
  const badge = narrow ? 13 : 15;
  const guard = narrow ? 29 : 43;
  const king = narrow ? 35 : 51;
  const fontSize = revised ? narrow ? 10.5 : 12 : narrow ? 9.5 : 11;
- const font = `800 ${fontSize}px ${fontFamily}`;
+ const legacyFont = `800 ${fontSize}px ${fontFamily}`;
+ let design: (typeof battleTypography)[BattleTypography] | undefined;
+ let font = legacyFont;
+
+ function setTypography(style?: BattleTypography) {
+  design = style ? battleTypography[style] : undefined;
+  font = design ? `400 ${fontSize}px "${design.family}", sans-serif` : legacyFont;
+ }
+ setTypography(typography);
  const frameHeight = narrow ? 6 : 7;
  const join = 1;
  const tracks = {
@@ -98,6 +107,7 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
  const teams = { player: chrome('player'), bot: chrome('bot') };
 
  return {
+  setTypography,
   // Separate labels have more air; a cramped king marker puts its number inside the track.
   clearance: frameHeight + fontSize + 2,
   draw(side: Side, kind: Track, label: string, fraction: number, x: number, bottom: number, width: number, safeTop: number) {
@@ -123,9 +133,10 @@ export function createHealthSkin(ctx: CanvasRenderingContext2D, fontFamily: stri
    ctx.textBaseline = unit || inline ? 'middle' : 'bottom';
    ctx.lineJoin = 'round';
    ctx.lineWidth = unit ? 1.5 : 2.2;
-   ctx.strokeStyle = unit ? ink : revised?'#20222a':'#090e19';
+   ctx.strokeStyle = design?.edge ?? (unit ? ink : revised?'#20222a':'#090e19');
+   if (design) ctx.strokeText(label, labelX, labelY + design.depth * (unit ? .64 : 1), maxWidth);
    ctx.strokeText(label, labelX, labelY, maxWidth);
-   ctx.fillStyle = unit ? '#fffcf3' : revised?'#fff7e8':'#fff';
+   ctx.fillStyle = design?.fill ?? (unit ? '#fffcf3' : revised?'#fff7e8':'#fff');
    ctx.fillText(label, labelX, labelY, maxWidth);
   },
  };

@@ -16,6 +16,8 @@ import { KingdomScene } from './KingdomScene';
 import { RoyaleIcon } from './RoyaleIcon';
 import type { Preferences } from './RoyalePreferences';
 import k from './Kingdom.module.css';
+import typeStyle from './RoyaleTypography.module.css';
+import { defaultBattleTypography } from '@/lib/royale/typography';
 
 export const kingdomTabs = [
  ['collection','Коллекция'],['battle','Битва'],['progress','Путь развития'],['stats','Статистика'],
@@ -28,7 +30,7 @@ export function KingdomShell({tab,profile,practice,name,portrait,onProfile,onNav
  onNavigate:(tab:KingdomTab)=>void; onSettings:()=>void; children:ReactNode; afterNavigation?:ReactNode;
 }){
  const league=profile?leagueProgress(profile.trophies).current:null;
- return <main className={k.shell} data-tab={tab}>
+ return <main className={`${k.shell} ${typeStyle.type}`} data-type={defaultBattleTypography} data-tab={tab}>
   <div className={k.app}>
    <header className={k.topbar}>
     <button type="button" onClick={()=>onNavigate('home')} className={k.brand} aria-label="Главное меню Physics Royale">
@@ -36,15 +38,15 @@ export function KingdomShell({tab,profile,practice,name,portrait,onProfile,onNav
     </button>
     {profile&&league&&onProfile&&<button type="button" className={k.player+' '+k.profileButton} aria-label="Профиль и награды" onClick={onProfile}>
      <span className={k.profileAvatar}><ProfileAvatar frame={profile.advancement?.frame} portrait={portrait}/></span>
-     <span><b>{name||'Игрок'}</b><small>{profile.advancement?.title?titles[profile.advancement.title].name:'Уровень '+playerLevel(profile.xp)+' · '+league.name}</small></span>
+     <span><b>{name||'Игрок'}</b><small data-game-type="accent">{profile.advancement?.title?titles[profile.advancement.title].name:'Уровень '+playerLevel(profile.xp)+' · '+league.name}</small></span>
     </button>}
     {profile&&league&&!onProfile&&<div className={k.player} aria-label="Профиль игрока">
      <div className={k.avatar}><CardArtwork id="knight"/></div>
-     <div><b>{name||'Игрок'}</b><small>Уровень {playerLevel(profile.xp)} · {league.name}</small></div>
+     <div><b>{name||'Игрок'}</b><small data-game-type="accent">Уровень {playerLevel(profile.xp)} · {league.name}</small></div>
     </div>}
     <div className={k.topRight}>
-     {profile&&<><span className={k.currency} data-new={profile.trophies!==0}><img src="/royale/trophy.svg" alt=""/><b key={profile.trophies}>{ru.format(profile.trophies)}</b><span className={k.srOnly}>кубков</span></span>
-      <span className={k.currency} data-currency="coins"><i>✦</i><b>{ru.format(profile.coins)}</b><span className={k.srOnly}>монет</span></span></>}
+     {profile&&<><span className={k.currency} data-new={profile.trophies!==0}><img src="/royale/trophy.svg" alt=""/><b data-game-type="number" key={profile.trophies}>{ru.format(profile.trophies)}</b><span className={k.srOnly}>кубков</span></span>
+      <span className={k.currency} data-currency="coins"><i>✦</i><b data-game-type="number">{ru.format(profile.coins)}</b><span className={k.srOnly}>монет</span></span></>}
      <button type="button" className={k.iconButton} onClick={onSettings} aria-label="Настройки Physics Royale"><RoyaleIcon name="settings"/></button>
     </div>
    </header>

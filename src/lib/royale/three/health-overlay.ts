@@ -1,6 +1,7 @@
 import { Vector3, type Camera } from 'three';
 import type { Tower, Unit } from '../engine';
 import { createHealthSkin } from './health-skin';
+import type { BattleTypography } from '../typography';
 
 type DisplayedHealth = { fraction: number; frame: number };
 
@@ -11,6 +12,7 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
  const anchor = new Vector3();
  const health = new Map<number, DisplayedHealth>();
  let width = 1, height = 1, time = 0, blend = 1, frame = 0, topInset = 0;
+ let typography: BattleTypography | undefined;
  let narrow = false, skin: ReturnType<typeof createHealthSkin> | undefined, skinDensity = 0;
 
  function displayedFraction(entity: Tower | Unit) {
@@ -46,7 +48,7 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
    const compact = compactFrame || w <= 480;
    const scale = Math.min(dpr, 2);
    if (!skin || compact !== narrow || scale !== skinDensity) {
-    skin = createHealthSkin(ctx, fontFamily, compact, scale, revised);
+    skin = createHealthSkin(ctx, fontFamily, compact, scale, revised, typography);
     skinDensity = scale;
    }
    narrow = compact;
@@ -59,7 +61,11 @@ export function createHealthOverlay(canvas: HTMLCanvasElement, camera: Camera, f
    }
    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   },
-  begin(now: number, reducedMotion: boolean) {
+  begin(now: number, reducedMotion: boolean, style?: BattleTypography) {
+   if (style !== typography) {
+    typography = style;
+    skin?.setTypography(style);
+   }
    blend = reducedMotion ? 1 : 1 - Math.exp(-Math.max(0, now - time) / 62);
    time = now;
    frame++;

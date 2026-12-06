@@ -123,9 +123,9 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,advance
      const stats=cardCombatStats(id,unified ? (ranks?.[id] ?? profile.levels[id]) : profile.levels[id],version);
      return <button type="button" className={css.card} data-rank={Boolean(advancement)} data-card={id} key={id} aria-pressed={selected===id}
      aria-label={cards[id].name} onClick={()=>pick(id)} draggable={editing&&!busy&&owned.includes(id)} onDragStart={event=>beginDrag(event,id)} onDragEnd={()=>setDragSlot(null)}>
-     <CardArtwork id={id}/><span className={css.cost}>{cards[id].cost}</span>
+     <CardArtwork id={id}/><span className={css.cost} data-game-type="number">{cards[id].cost}</span>
      {!owned.includes(id)&&<span className={css.lock}><CollectionGlyph name="shield"/>{cards[id].unlockXp} XP</span>}
-     <span className={css.cardLabel}><strong>{cards[id].name}</strong><small>Ур. {advancement?.levels[id]??(unified ? ranks?.[id] : undefined)??profile.levels[id]}</small>
+     <span className={css.cardLabel}><strong data-game-type="accent">{cards[id].name}</strong><small data-game-type="accent">Ур. {advancement?.levels[id]??(unified ? ranks?.[id] : undefined)??profile.levels[id]}</small>
       {advancement&&<small className={css.upgradeLabel}>
        {number.format(stats.damage)} урон{cards[id].hp?(' · '+number.format(stats.hp)+' HP'):''}
        <span data-can-upgrade={owned.includes(id)&&advancement.points>=(advancementPrice(advancement.levels[id],unified)??Infinity)}>
@@ -143,15 +143,15 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,advance
   </div>
   <aside className={css.inspector} aria-label={'Характеристики · '+card.name}>
    <div className={css.inspectorBody} key={selected} data-card-details={selected}>
-    <header className={css.characterName}><span className={css.cost}>{card.cost}</span><h2>{card.name}</h2></header>
+    <header className={css.characterName}><span className={css.cost} data-game-type="number">{card.cost}</span><h2>{card.name}</h2></header>
     <div className={css.grade}><CollectionGlyph name="atom"/>{card.rarity} <span>·</span> {displayType}</div>
     <p>{card.description}</p>
     {(advancement||unified)&&<div className={css.rank} key={rank} aria-live="polite">
-      <strong>{rank===maxCharacterLevel?'Максимальный уровень':'Уровень '+rank+' / '+maxCharacterLevel}</strong>
+      <strong data-game-type="accent">{rank===maxCharacterLevel?'Максимальный уровень':'Уровень '+rank+' / '+maxCharacterLevel}</strong>
       {advancement&&<Points amount={advancement.points}/>}
     </div>}
     <dl className={css.stats}>
-     {cardStats(selected,unified ? rank : level,version).map(({label,value,icon})=><div key={label}><dt><CollectionGlyph name={icon}/>{label}</dt><dd>{typeof value==='number'?number.format(value):value}</dd></div>)}
+     {cardStats(selected,unified ? rank : level,version).map(({label,value,icon})=><div key={label}><dt><CollectionGlyph name={icon}/>{label}</dt><dd data-game-type={typeof value==='number'?'number':undefined}>{typeof value==='number'?number.format(value):value}</dd></div>)}
     </dl>
     {advancement&&nextCost!==undefined&&<section className={css.nextStats} aria-label="Характеристики следующего уровня">
      <strong>{unified ? 'На уровне ' : 'Прогноз для уровня '}{rank+1}</strong>
@@ -194,7 +194,7 @@ export function RoyaleCollection({profile,deck,setDeck,busy,save,upgrade,advance
        <button type="button" className={css.deckCard} aria-label={replacing?'Заменить слот '+(index+1):id?cards[id].name:'Пустой слот '+(index+1)}
         aria-pressed={Boolean(id&&id===selected)&&!replacing} draggable={Boolean(id&&editing&&!busy)} onDragStart={event=>{if(id)beginDrag(event,id);}}
         onDragEnd={()=>setDragSlot(null)} onClick={()=>{if(replacing||!id&&editing)assign(index,selected);else if(id)pick(id);}}>
-        {id?<><CardArtwork id={id}/><span className={css.cost}>{cards[id].cost}</span></>:<span className={css.empty}>+</span>}
+        {id?<><CardArtwork id={id}/><span className={css.cost} data-game-type="number">{cards[id].cost}</span></>:<span className={css.empty}>+</span>}
         <span className={css.slotNumber}>{index+1}</span>
        </button>
        {id&&editing&&<div className={css.slotActions}>

@@ -113,7 +113,7 @@ export function RoyaleTaskPanel({
         <BattleIcon name="clock"/>
         <div>
           <div className={b.focusText}><span>{slow ? 'Замедление матча' : 'Матч идёт в обычном темпе'}</span>
-            <b>{String(questionSeconds).padStart(2, '0')} / {balance.focusPerQuestionSeconds} с</b>
+            <b data-game-type="accent">{String(questionSeconds).padStart(2, '0')} / {balance.focusPerQuestionSeconds} с</b>
           </div>
           <progress value={questionSeconds} max={balance.focusPerQuestionSeconds} aria-label="Доступное время замедления на задачу"/>
           <small>Остаток на матч · {matchSeconds} с</small>
@@ -123,8 +123,8 @@ export function RoyaleTaskPanel({
         {feedback && <div ref={rewardRef} className={b.feedback} data-correct={Boolean(feedback.correct)} role="status">
           <BattleIcon name={feedback.correct ? 'check' : 'close'}/>
           <div>
-            <strong>{feedback.correct ? earned > 0 ? 'Верно!' : 'Верно! Запас энергии полный' : 'Ответ неверный'}</strong>
-            <p>{feedback.correct && earned > 0 ? `+${earned} энергии` : feedback.correct ? feedback.feedback : 'Энергия не начислена'}</p>
+            <strong data-game-type="accent">{feedback.correct ? earned > 0 ? 'Верно!' : 'Верно! Запас энергии полный' : 'Ответ неверный'}</strong>
+            <p data-game-type={feedback.correct && earned > 0 ? "accent" : undefined}>{feedback.correct && earned > 0 ? `+${earned} энергии` : feedback.correct ? feedback.feedback : 'Энергия не начислена'}</p>
           </div>
         </div>}
         {question && <article className={b.paper} key={question.id} aria-label={`Условие задачи № ${question.source.taskLabel}`}>
@@ -195,7 +195,7 @@ export function RoyaleTaskPanel({
             }}>{number}</button>)}
         </fieldset>}
         <div className={b.answerActions}>
-          <div className={b.reward}><BattleIcon name="energy"/><span>Награда · {tierLabels[task.tier]}<b>+{task.reward} энергии</b></span></div>
+          <div className={b.reward}><BattleIcon name="energy"/><span>Награда · {tierLabels[task.tier]}<b data-game-type="accent">+{task.reward} энергии</b></span></div>
           <button type="submit" className={b.goldButton} disabled={!input.trim() || busy || ended}>
             <BattleIcon name="check"/>{busy ? 'Проверяем…' : 'Проверить ответ'}
           </button>

@@ -1,0 +1,137 @@
+@font-face {
+ font-family: "Royale Marquee";
+ src: url("/royale/typography/marquee.woff2") format("woff2");
+ font-weight: 400;
+ font-display: swap;
+}
+
+@font-face {
+ font-family: "Royale Boulder";
+ src: url("/royale/typography/boulder.woff2") format("woff2");
+ font-weight: 400;
+ font-display: swap;
+}
+
+@font-face {
+ font-family: "Royale Relief";
+ src: url("/royale/typography/relief.woff2") format("woff2");
+ font-weight: 400;
+ font-display: swap;
+}
+
+.type[data-type="a"] {
+ --royale-face: "Royale Marquee";
+ --royale-fill: #fff8e9;
+ --royale-edge: #201727;
+ --royale-depth: 0 .075em #201727, 0 .12em .12em #100c14ad;
+}
+
+.type[data-type="b"] {
+ --royale-face: "Royale Boulder";
+ --royale-fill: #fffdf5;
+ --royale-edge: #191622;
+ --royale-depth: 0 .065em #191622, 0 .095em .09em #100c14ad;
+}
+
+.type[data-type="c"] {
+ --royale-face: "Royale Relief";
+ --royale-fill: #fff2d6;
+ --royale-edge: #241a2a;
+ --royale-depth: 0 .07em #ab7847, 0 .12em #593647, 0 .16em #281b2b, 0 .2em .14em #100c14b8;
+}
+
+.type[data-type] :global(:is(
+ [data-hud-part="clock"] > span,
+ [data-hud-part="scoreboard"] [data-team] > b,
+ [data-hud-part="popover"] dd,
+ [data-deck-part="cost"],
+ [data-deck-part="level"],
+ [data-deck-part="number"] > *,
+ [data-deck-part="solve"] span > *,
+ [data-card] > b,
+ [data-game-type],
+ [data-field-notice],
+ [data-field-notice] b,
+ [data-deck-part="notice"]
+)) {
+ font-family: var(--royale-face), system-ui, sans-serif;
+ font-weight: 400;
+ font-synthesis: none;
+ font-variant-numeric: tabular-nums;
+ letter-spacing: 0;
+}
+
+.type[data-type] :global(:is(
+ [data-hud-part="clock"] > span,
+ [data-hud-part="scoreboard"] [data-team] > b,
+ [data-deck-part="cost"],
+ [data-deck-part="number"] > b,
+ [data-deck-part="solve"] span > b,
+ [data-game-type="number"],
+ [data-field-notice],
+ [data-deck-part="notice"]
+)) {
+ color: var(--royale-fill);
+ paint-order: stroke fill;
+ -webkit-text-stroke: .095em var(--royale-edge);
+ text-shadow: var(--royale-depth);
+}
+
+.type[data-type] :global([data-hud-part="clock"] > span) {
+ font-size: .94em;
+}
+
+.type[data-type] :global([data-hud-part="clock"][data-urgent="true"] > span) {
+ color: #ffd2be;
+}
+
+.type[data-type] :global(:is([data-card] > b, [data-deck-part="level"])) {
+ paint-order: stroke fill;
+ -webkit-text-stroke: .06em var(--royale-edge);
+ text-shadow: 0 1px var(--royale-edge);
+}
+
+/* Keep two lines of type underneath the existing cost and level badges. */
+.type[data-type] :global([data-deck-part="hand"] button[data-card] > b) {
+ font-size: clamp(.55rem, 2.53vw, .6875rem);
+ line-height: .98;
+}
+
+.type[data-type] :global([data-deck-part="solve"] span > b) {
+ font-size: .94em;
+}
+
+.type[data-type] :global([data-result] h1[data-game-type="result"]) {
+ color: var(--royale-fill);
+ paint-order: stroke fill;
+ -webkit-text-stroke: .085em var(--royale-edge);
+ text-shadow: var(--royale-depth);
+}
+
+.type[data-type] :global([data-result] [data-ornate="true"] h1[data-game-type="result"]) {
+ font-size: clamp(1.3rem, 5vw, 4.65rem);
+}
+
+.type[data-type] :global([data-result="loss"] [data-ornate="true"] h1[data-game-type="result"]) {
+ font-size: clamp(1rem, 4.4vw, 3.9rem);
+}
+
+@media (max-width: 650px) {
+ .type[data-type] :global([data-result] [data-ornate="true"] h1[data-game-type="result"]) {
+  font-size: clamp(1.33rem, 7.8vw, 2.8rem);
+ }
+ .type[data-type] :global([data-result="loss"] [data-ornate="true"] h1[data-game-type="result"]) {
+  font-size: clamp(1.08rem, 6.45vw, 2.45rem);
+ }
+}
+
+@media (max-width: 500px) {
+ .type[data-type] :global([data-deck-part="solve"] span > b) { font-size: .88em; }
+ .type[data-type] :global([data-hud-part="popover"] dd) { font-size: .88em; }
+}
+
+/* These two names have unusually wide words at the narrowest deck widths. */
+.type[data-type] :global([data-deck-part="hand"] :is(button[data-card="sentinel"], button[data-card="hunters"]) > b) {
+ flex: 0 0 131%;
+ transform: scaleX(.76);
+}

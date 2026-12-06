@@ -8,6 +8,8 @@ import type{GameTask,IssuedTask,MatchDescriptor,SavedRun}from'./types';import s 
 import {CardArtwork} from './CardArtwork';
 import {BattleDeck,BattleHeader} from './BattleHud';
 import v from './ObservatoryHud.module.css';
+import typeStyle from './RoyaleTypography.module.css';
+import {defaultBattleTypography} from '@/lib/royale/typography';
 import { BattleIcon } from './RoyaleBattleIcon';
 import { RoyaleTaskPanel } from './RoyaleTaskPanel';
 import { BattleEnergyBurst } from './BattleEnergyBurst';
@@ -158,7 +160,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
    const finishTicks=endedAt?(now-endedAt)/balance.tickMs:0;
    const finishing=endedAt>0&&!reduced&&!preferencesRef.current.reducedEffects&&!forfeit.current&&
     (battle.result==='win'||battle.towers.some(t=>t.hp<=0&&battle.tick-t.hitAt<3))&&finishTicks<15;
-   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',quietEffects:preferencesRef.current.reducedEffects||lessonOpenRef.current,observatoryFeedback:arenaFeedback.current,distantWorld:preferencesRef.current.distantWorld,finishTicks,lowQuality:qualityLow});}catch(error){console.error('Physics Royale arena rendering failed',error);viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
+   if(viewRef.current&&(!qualityLow||now-lastDraw>=32||battle.result)){const renderStarted=performance.now();if(lastDraw)meter.push(now-lastDraw);lastDraw=now;try{viewRef.current.render({battle,selected:selectedRef.current,alpha:Math.min(1,accumulator/balance.tickMs),previous,reducedMotion:reduced,cursor:selectedRef.current?cursor.current:undefined,quality:resolvedQuality,ultraEffects:qualityMode==='ultra',quietEffects:preferencesRef.current.reducedEffects||lessonOpenRef.current,observatoryFeedback:arenaFeedback.current,distantWorld:preferencesRef.current.distantWorld,finishTicks,typography:defaultBattleTypography,lowQuality:qualityLow});}catch(error){console.error('Physics Royale arena rendering failed',error);viewRef.current=null;setViewLoading(null);setGraphicsFailure(true);}renderCost+=performance.now()-renderStarted;draws++;}
    if(now-lastMeasure>1000){if(qualityMode==='auto'&&meter.ready&&!qualityLow){slowWindows=meter.fps<44?slowWindows+1:0;if(slowWindows>=2){autoQuality.current=stepDownQuality(autoQuality.current);slowWindows=0;meter.reset();}}setPerformanceStats({fps:meter.fps,frameMs:meter.frameMs,renderMs:draws?renderCost/draws:0,low:qualityLow,...(viewRef.current?.diagnostics?.()||{calls:0,triangles:0,geometries:0,textures:0})});lastMeasure=now;renderCost=0;draws=0;}
    const effect=battle.effects.findLast(e=>e.id>lastEffect);if(effect){lastEffect=effect.id;if(preferencesRef.current.haptics&&!reduced&&['fire','collapse'].includes(effect.kind)&&document.visibilityState==='visible')navigator.vibrate?.(18);}
    if(now-lastHud>100){setHud({tick:battle.tick,energy:battle.energy,hand:[...battle.hand],result:finishing?null:battle.result,slow:slowed>0&&match.focusScale<1,focus:Math.max(0,focusRemaining.current),questionFocus:questionFocus.current,catchingUp:!battle.result&&accumulator>300,forfeit:forfeit.current,scorePlayer:battle.towers.filter(t=>t.side==='bot'&&t.hp<=0).length,scoreBot:battle.towers.filter(t=>t.side==='player'&&t.hp<=0).length});lastHud=now;}
@@ -271,7 +273,7 @@ export function RoyaleGame({audio,preferences,updatePreferences,user,match,draft
  const questionSeconds = feedback || (!task && !taskBusy) ? 0 :
   Math.max(0, Math.ceil(Math.min(balance.focusPerQuestionSeconds - hud.questionFocus, hud.focus)));
  return (
-  <main ref={gameRoot} className={`${s.game} ${b.game} ${v.shell}`} data-hud="v7" data-deck="wood" data-horizon="v7" data-world="responsive" data-direction="royal" data-graphics="3d" data-task={lessonOpen}
+  <main ref={gameRoot} className={`${s.game} ${b.game} ${v.shell} ${typeStyle.type}`} data-type={defaultBattleTypography} data-hud="v7" data-deck="wood" data-horizon="v7" data-world="responsive" data-direction="royal" data-graphics="3d" data-task={lessonOpen}
     data-viewport={theater} data-card-selected={Boolean(selected)}>
    <BattleHeader seconds={seconds} scorePlayer={hud.scorePlayer} scoreBot={hud.scoreBot} scoreboard={scoreboard}
     inert={mobile&&lessonOpen} statsOpen={statsOpen} settingsOpen={audioOpen} fullscreen={fullscreen||theater}

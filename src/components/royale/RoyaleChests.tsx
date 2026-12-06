@@ -20,7 +20,7 @@ function RewardMetric({ kind, amount, label }: { kind: 'coin' | 'xp' | 'points';
   return <div className={s.metric} data-kind={kind}>
     {/* eslint-disable-next-line @next/next/no-img-element -- Small local transparent icons. */}
     <img src={frameArt + kind + '.webp'} alt="" width="44" height="44"/>
-    <strong>+{amount} <span>{label}</span></strong>
+    <strong data-game-type="number">+{amount} <span>{label}</span></strong>
   </div>;
 }
 

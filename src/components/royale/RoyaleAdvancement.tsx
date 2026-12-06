@@ -38,14 +38,14 @@ export function RoyaleAdvancement({ profile, unified, name, portrait, busy, erro
       <div><h2>{name || 'Игрок'}</h2><p>{data.title ? titles[data.title].name : 'Без титула'}</p><small>{league.name}</small></div>
     </div>
     <dl className={s.balance}>
-      <div><dt>Уровень аккаунта</dt><dd>{playerLevel(profile.xp)}</dd></div>
-      <div><dt>Кубки</dt><dd>{number.format(profile.trophies)}</dd></div>
-      <div><dt>Монеты</dt><dd>{number.format(profile.coins)}</dd></div>
+      <div><dt>Уровень аккаунта</dt><dd data-game-type="number">{playerLevel(profile.xp)}</dd></div>
+      <div><dt>Кубки</dt><dd data-game-type="number">{number.format(profile.trophies)}</dd></div>
+      <div><dt>Монеты</dt><dd data-game-type="number">{number.format(profile.coins)}</dd></div>
       <div><dt>Прокачка</dt><dd><Points amount={data.points}/></dd></div>
     </dl>
     {unified && <details className={s.achievements}>
       <summary>Уровни персонажей</summary>
-      <dl className={s.levelList}>{cardIds.map(id => <div key={id}><dt>{cards[id].name}</dt><dd>{data.levels[id]} / 10</dd></div>)}</dl>
+      <dl className={s.levelList}>{cardIds.map(id => <div key={id}><dt>{cards[id].name}</dt><dd data-game-type="number">{data.levels[id]} / 10</dd></div>)}</dl>
     </details>}
     {(profile.achievements.length > 0 || data.titles.length > 0) && <details className={s.achievements}>
       <summary>Достижения и полученные титулы</summary>

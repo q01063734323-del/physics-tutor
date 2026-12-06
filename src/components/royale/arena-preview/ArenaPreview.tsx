@@ -11,6 +11,9 @@ import {BattleDeck,BattleHeader} from '../BattleHud';
 import battleStyle from '../RoyaleBattle.module.css';
 import hudStyle from '../ObservatoryHud.module.css';
 import css from './ArenaPreview.module.css';
+import typeStyle from '../RoyaleTypography.module.css';
+import { KingdomResult } from '../KingdomResult';
+import { battleTypography, defaultBattleTypography, type BattleTypography } from '@/lib/royale/typography';
 
 const views = {
   field: { label: 'Вся арена' },
@@ -66,6 +69,10 @@ const initialLayers:ObservatoryOptions={decor:true,motion:true,particles:true,re
 type Demo = {feedback?:ObservatoryFeedback; minute:boolean; won:boolean};
 const tiers = [ ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] as const;
 type Tier = typeof tiers[number][0];
+const typographyOptions = Object.entries(battleTypography);
+const resultSample = {
+  energy:14, attempts:4, correct:3, topics:{'Механика':{attempts:4,correct:3}}, missedIds:[],
+};
 const stressCards = cardIds.filter(card => !isSpell(card));
 
 export function ArenaPreview() {
@@ -83,7 +90,11 @@ export function ArenaPreview() {
   const [showBattleControls,setShowBattleControls]=useState(true);
   const [layers,setLayers]=useState(initialLayers);
   const [demo,setDemo]=useState<Demo>({minute:false,won:false});
-  return <main className={css.page}>
+  const [typography,setTypography]=useState<BattleTypography | ''>(defaultBattleTypography);
+  const [outcome,setOutcome]=useState<'win'|'loss'|null>(null);
+  const style=version==='responsive'&&typography ? typography : undefined;
+  const closeResult=()=>setOutcome(null);
+  return <main className={`${css.page} ${typeStyle.type}`} data-type={style}>
     <header className={css.header}><div><h1>Обсерватория</h1><p>Лаборатория художественных вариантов</p></div><a href="/royale">В игру</a></header>
     <div className={css.styles} role="group" aria-label="Версия арены">
       {versions.map(([id,label]) => <button key={id} type="button" aria-pressed={version===id} onClick={()=>{
@@ -99,6 +110,11 @@ export function ArenaPreview() {
       <label>Устройство<select aria-label="Устройство" value={format} onChange={event=>setFormat(event.target.value as Format)}>
         {formats.map(([id,label])=><option key={id} value={id}>{label}</option>)}
       </select></label>
+      {version==='responsive'&&<label>Типографика<select aria-label="Типографика" value={typography}
+        onChange={event=>setTypography(event.target.value as BattleTypography | '')}>
+        <option value="">V7.1 · Исходная</option>
+        {typographyOptions.map(([id,{label}])=><option key={id} value={id}>{label}</option>)}
+      </select></label>}
       <label className={css.option}><input type="checkbox" checked={stress} onChange={event => setStress(event.target.checked)} />56 бойцов</label>
     </div>
     <div className={css.controls} aria-label="Художественные слои">
@@ -122,18 +138,29 @@ export function ArenaPreview() {
         <button type="button" aria-pressed={demo.won} onClick={()=>setDemo(previous=>({...previous,won:!previous.won}))}>Победа</button>
       </>}
     </div>
+    {version==='responsive'&&showBattleControls&&shot==='field'&&<div className={css.controls} aria-label="Примеры экрана итогов">
+      <button type="button" onClick={()=>setOutcome('win')}>Итоги · Победа</button>
+      <button type="button" onClick={()=>setOutcome('loss')}>Итоги · Поражение</button>
+    </div>}
     <Stage key={tier+shot+stress+version+comparison.hud+comparison.palette+comparison.sky} tier={tier}
       version={version} shot={shot} stress={stress} layers={layers} demo={demo}
       comparison={comparison} format={format} distantWorld={distantWorld} showBattleControls={showBattleControls}
-      energy={energy} selected={selected} setSelected={setSelected}
+      energy={energy} selected={selected} setSelected={setSelected} typography={style}
       onSolve={()=>router.push('/royale')} onSettings={()=>labControls.current?.focus()} />
+    {outcome&&<KingdomResult outcome={outcome} forfeit={false}
+      score={outcome==='win'?[2,1]:[1,2]} quality="low" trophies={1767}
+      record={{id:'preview',at:0,arena:'academy',difficulty:'normal',outcome,correct:3,attempts:4,
+        crowns:outcome==='win'?2:1,xp:75,coins:40,trophies:outcome==='win'?28:-12,forfeit:false}}
+      pending={resultSample} saving={false} error="" saved catalog={[]}
+      onRetry={closeResult} onMenu={closeResult} onStats={closeResult}
+      onLeague={closeResult} onDeck={closeResult} onRematch={closeResult}/>}
   </main>;
 }
 
-function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWorld,showBattleControls,energy,selected,setSelected,onSolve,onSettings}: {
+function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWorld,showBattleControls,energy,selected,setSelected,typography,onSolve,onSettings}: {
   tier:Tier;version:Version;shot:Shot;stress:boolean;layers:ObservatoryOptions;demo:Demo;
   comparison:Comparison;format:Format;distantWorld:DistantWorld;showBattleControls:boolean;energy:number;selected:CardId|null;
-  setSelected:(card:CardId|null)=>void;onSolve:()=>void;onSettings:()=>void;
+  typography?:BattleTypography;setSelected:(card:CardId|null)=>void;onSolve:()=>void;onSettings:()=>void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
@@ -147,10 +174,10 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWo
   const landscape=format==='desktop'||format==='laptop';
   const equipped=shot==='field'&&showBattleControls;
   const [simulatedPause,setSimulatedPause]=useState(false);
-  const sceneOptions=useRef({layers,demo,simulatedPause,distantWorld});
+  const sceneOptions=useRef({layers,demo,simulatedPause,distantWorld,typography});
   const [report,setReport]=useState('Загрузка 3D-сцены…');
   const [settled,setSettled]=useState(false);
-  useEffect(()=>{sceneOptions.current={layers,demo,simulatedPause,distantWorld};},[layers,demo,simulatedPause,distantWorld]);
+  useEffect(()=>{sceneOptions.current={layers,demo,simulatedPause,distantWorld,typography};},[layers,demo,simulatedPause,distantWorld,typography]);
   useEffect(() => {
     const target = canvas.current, overlay = labels.current;
     if (!target || !overlay) return;
@@ -204,7 +231,7 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWo
       const draw=(now:number) => {
         const delta=now-prior;
         prior=now;
-        const {layers,demo,simulatedPause,distantWorld}=sceneOptions.current;
+        const {layers,demo,simulatedPause,distantWorld,typography}=sceneOptions.current;
         if(!reduce&&!simulatedPause)sceneTime+=delta;
         const tick=Math.floor(sceneTime/50);
         battle.tick=tick;
@@ -219,7 +246,7 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWo
         }
         try {
           view?.render({battle,previous,quality,alpha:sceneTime/50-tick,selected:null,lowQuality:quality==='low',reducedMotion:reduce,quietEffects:!layers.motion,ultraEffects:tier==='ultra',
-            observatory:layers,distantWorld:responsive?distantWorld:undefined,observatoryFeedback:demo.feedback,observatoryMinute:demo.minute,observatoryWon:demo.won});
+            typography,observatory:layers,distantWorld:responsive?distantWorld:undefined,observatoryFeedback:demo.feedback,observatoryMinute:demo.minute,observatoryWon:demo.won});
         } catch {
           setReport('Не удалось отрисовать арену. Проверьте поддержку WebGL 2.');
           return;
@@ -252,7 +279,7 @@ function Stage({tier,version,shot,stress,layers,demo,comparison,format,distantWo
           <canvas className={battleStyle.arena} ref={canvas} aria-label="3D-арена" />
           <canvas className={`${battleStyle.arena} ${battleStyle.healthOverlay}`} ref={labels} aria-hidden="true" />
         </div>
-        {equipped&&<BattleDeck hand={samples} energy={energy} selected={selected} rewards={defaultSettings.rewards}
+        {equipped&&<BattleDeck hand={samples} energy={energy} selected={selected} upgraded={responsive} level={()=>5} rewards={defaultSettings.rewards}
           cardProps={card=>({onClick:()=>setSelected(selected===card?null:card)})} onSolve={onSolve}/>}
       </div>
     </div>

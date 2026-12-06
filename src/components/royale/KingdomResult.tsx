@@ -68,29 +68,29 @@ export function KingdomResult({outcome,forfeit,score,record,trophies,quality,pen
     <header className={r.banner}>
      <div className={r.regalia} data-ornate={result==='win'||result==='loss'}>
       {result==='win'||result==='loss'?<ResultRegalia win={result==='win'}/>:<div className={r.emblem}><KingdomMark name="atom" size={62}/></div>}
-      <h1>{title}</h1>
+      <h1 data-game-type="result">{title}</h1>
      </div>
-     <div className={r.score} aria-label={`Счёт ${score[0]} : ${score[1]}`}><b>{score[0]}</b><RoyaleIcon name="swords"/><b>{score[1]}</b></div>
+     <div className={r.score} aria-label={`Счёт ${score[0]} : ${score[1]}`}><b data-game-type="number">{score[0]}</b><RoyaleIcon name="swords"/><b data-game-type="number">{score[1]}</b></div>
      {result==='loss'&&<p>Следующий бой можно начать с разбора трудных задач.</p>}
     </header>
     <div className={r.rewards}>
-     <div className={r.delta}><BattleIcon name="crown"/><div><small>Изменение кубков</small><b><TrophyCount key={record?.trophies??'pending'} total={record?.trophies??null} skip={skip}/></b></div></div>
+     <div className={r.delta}><BattleIcon name="crown"/><div><small>Изменение кубков</small><b data-game-type="number"><TrophyCount key={record?.trophies??'pending'} total={record?.trophies??null} skip={skip}/></b></div></div>
      {standing&&<div className={r.rank}>
-      <LeagueBadge {...standing.current}/><div><small>{trophies?.toLocaleString('ru-RU')} кубков всего</small><b>{standing.current.name}</b></div>
+      <LeagueBadge {...standing.current}/><div><small>{trophies?.toLocaleString('ru-RU')} кубков всего</small><b data-game-type="number">{standing.current.name}</b></div>
      </div>}
-     {record&&<div className={r.experience}><small>Опыт за бой</small><b>+{record.xp} XP</b></div>}
+     {record&&<div className={r.experience}><small>Опыт за бой</small><b data-game-type="number">+{record.xp} XP</b></div>}
     </div>
     {promotion&&<aside className={r.promotion} role="status">
      <span className={r.leagueArtwork} style={{backgroundImage:`url(/royale/cinematic/league-${standing.index}.webp)`}} aria-hidden="true"/>
-     <LeagueBadge {...standing.current}/><div><small>Новая лига</small><b>{standing.current.name}</b><p>{trophies} кубков · порог {standing.current.trophies}</p></div>
+     <LeagueBadge {...standing.current}/><div><small>Новая лига</small><b data-game-type="number">{standing.current.name}</b><p>{trophies} кубков · порог {standing.current.trophies}</p></div>
      <button type="button" onClick={onLeague}>К карте лиг</button>
     </aside>}
     <section className={r.learning} aria-label="Учебные итоги">
-     <div><span><BattleIcon name="stats"/>Точность</span><b>{percent===null?'—':percent+'%'}</b>{percent!==null&&<progress aria-label="Точность ответов" value={percent} max={100}/>}</div>
-     <div><span><BattleIcon name="book"/>Верные ответы</span><b>{correct} <small>/ {attempts}</small></b><small>С ошибкой: {attempts-correct}</small></div>
-     <div className={r.energy}><span><BattleIcon name="energy"/>Энергия за задачи</span><b>+{report.energy}</b><small>за этот бой</small></div>
+     <div><span><BattleIcon name="stats"/>Точность</span><b data-game-type="number">{percent===null?'—':percent+'%'}</b>{percent!==null&&<progress aria-label="Точность ответов" value={percent} max={100}/>}</div>
+     <div><span><BattleIcon name="book"/>Верные ответы</span><b data-game-type="number">{correct} <small>/ {attempts}</small></b><small>С ошибкой: {attempts-correct}</small></div>
+     <div className={r.energy}><span><BattleIcon name="energy"/>Энергия за задачи</span><b data-game-type="number">+{report.energy}</b><small>за этот бой</small></div>
     </section>
-    {subjects.length>0?<section className={r.topics}><h2>Итоги по темам</h2><ul>{subjects.map(([topic,v])=><li key={topic}><span>{topic}</span><b>{v.correct} / {v.attempts}</b></li>)}</ul>
+    {subjects.length>0?<section className={r.topics}><h2>Итоги по темам</h2><ul>{subjects.map(([topic,v])=><li key={topic}><span>{topic}</span><b data-game-type="number">{v.correct} / {v.attempts}</b></li>)}</ul>
      {mistakes.length>0&&<p>Стоит повторить: {mistakes[0][0]}</p>}</section>:
      <p className={r.empty}>В этом бою не было проверенных ответов. Открой статистику или попробуй решить задачу в следующем матче.</p>}
     {saving&&<p role="status">Сохраняем результат боя…</p>}
